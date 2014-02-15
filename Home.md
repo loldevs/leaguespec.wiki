@@ -6,7 +6,7 @@ Come visit us on IRC: ##loldev (freenode)
 * [Keyframe Specification](./Keyframe-Specification)
 * [Chunk specification](./Chunk-Specification)
 
-## License ![cc-by-sa](http://i.creativecommons.org/l/by-sa/3.0/88x31.png)
+## License ![cc-by-sa](http://i.creativecommons.org/l/by-sa/3.0/88x31.png) more information : [licence.txt](https://github.com/loldevs/leaguespec/blob/master/license.txt)
 
 ### You are free to:
 
