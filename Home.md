@@ -2,6 +2,12 @@ Come visit us on IRC: ##loldev (freenode)
 
 # Entries
 
+## PVP.Net Lobby Client
+
+* [Chat](./XMPP)
+
+## Spectating
+
 * [REST Service](./REST-Service)
 
 ### Data Structure
