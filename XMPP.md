@@ -2,6 +2,12 @@
 
 This is a specification of the various nuances of the implementation in Riot's official client. For more information about the XMPP protocol as a whole, refer to the [XMPP Standards Foundation](http://xmpp.org/xmpp-protocols/) and [RFC6120](http://xmpp.org/rfcs/rfc6120.html), [RFC6121](http://xmpp.org/rfcs/rfc6121.html) and [RFC6122](http://xmpp.org/rfcs/rfc6122.html).
 
+## Logging in
+
+When logging in to Riot's XMPP servers, SSL must be enabled, but the certificate that is sent is invalid. This is normal and should be accepted anyway.
+
+Username and password for logging in is the same as the user's username and password, except the password is prefixed with `AIR_`. 
+
 ## Status
 
 To set a status, when sending a presence you need to modify the `show` variable to indicate the status of the user.
