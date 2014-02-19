@@ -93,7 +93,7 @@ Some extra data will need to be included with different game statuses:
 
 # Groups
 
-On rostering a user to the client, you reading the `outerXml` will give you the group name if they belong to one, otherwise it will return `**Default`
+On rostering a user to the client, reading the `outerXml` will give you the group name if they belong to one, otherwise it will return `**Default`
 
 # Chatroom name generation
 
@@ -229,3 +229,16 @@ Notes:
 ### Any Queue Information
 
 To change queues/maps on the fly, first send a `GAME_INVITE_ACCEPT_ACK` (with all the new queue changes) to all clients with a `queueId` of 0 (since this is unused) and then send a `GAME_INVITE_ACCEPT_ACK` with the proper `queueId`.
+
+## Invitation Status
+
+The format for a `GAME_INVITE_LIST_STATUS` is:
+
+```xml
+<body>
+    <invitelist>
+        <invitee status=\"ACCEPTED\" name=\"Snowl\" />
+        <invitee status=\"DECLINED\" name=\"Amec\" />
+    </invitelist>
+</body>
+```
