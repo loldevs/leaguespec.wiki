@@ -166,11 +166,11 @@ The inviteId is a random int from 0 -> Int32.MaxValue.
 
 To send (and accept a invite) to a game the message structure goes something like this:
 
-[H]->[I] GAME_INVITE -> [I]->[H] GAME_INVITE_ACCEPT -> [H]->[I] GAME_INVITE_ACCEPT_ACK
+[H]->[I] `GAME_INVITE` -> [I]->[H] `GAME_INVITE_ACCEPT` -> [H]->[I] `GAME_INVITE_ACCEPT_ACK`
 
 To start a game it goes:
 
-[H]->[I] VERIFY_INVITEE -> [I]->[H] VERIFY_INVITEE_ACK
+[H]->[I] `VERIFY_INVITEE` -> [I]->[H] `VERIFY_INVITEE_ACK`
 
 ***
 
