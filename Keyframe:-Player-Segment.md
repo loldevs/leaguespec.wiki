@@ -30,21 +30,31 @@
 
 # Header
 - **offset:** ``0x00``
-- **length:** ``0x17``
+- **length:** ``0x17`` OR ``0x20``
 
+There are 4 possible sequences for the beginning of the header.
 ```
-B3
-!! C3 4B 00                 // Marker #1
+B3 00 C3 4B 00
+```
+```
+B3 01 C3 4B 00
+```
+```
+93 00 C3 4B 00 00 00 00
+```
+```
+93 01 C3 4B 00 00 00 00
+```
+This is followed by the rest of the header. (the structure of this is consistent)
+```
 ++ ++ ++ 40                 // Entity ID
 !! 00 00 00                 // Player number
 40 00 XX 00
 XX FF XX 00
 00 00
 ```
-
-- **Marker #1** can only be ``0x00`` or ``0x01``, could possibly refer to whether the player is dead or not
 - **Entity ID** is incremented in the order which players are in the file
-- **Entity ID** is usually increased by **1** for each player, however, some IDs may be skipped
+- **Entity ID** is usually increased by **1** for each player, however, some IDs may be skipped for unknown reasons
 - **Player number** is a unique number assigned to each player, ranging from ``0x00`` to ``0x09`` for a 5v5 game
 - Ordering of **player number** is unknown
 
@@ -101,6 +111,8 @@ XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 
 - **offset:** ``0xD3``
 - **length:** ``0x78``
+
+- sometimes the runes appear out of order (needs to be confirmed)
 
 ## Marks
 
@@ -195,7 +207,7 @@ A8 6E 49 06
   - ``0x74`` = Offense
   - ``0x75`` = Defense
   - ``0x76`` = Utility
-- **Points spent** referse to the number of points in specific mastery, with a maximum of ``0x04``
+- **Points spent** refers to the number of points in specific mastery, with a maximum of ``0x04``
 
 **Example: **
 
@@ -287,7 +299,7 @@ D1 07 00 00
 ```
 
 - Default value of each row is ``00 00 80 BF`` (-1.0)
-  - Value of 2nd row can sometimes be ``00 0E 8E 40`` (4.439209)
+- Value of 2nd row can sometimes be ``00 0E 8E 40`` (4.439209)
 
 # Unknown data
 
@@ -306,7 +318,7 @@ A3 00 28 01
 0F 00 00 00  // 15
 01 00 00 00  // 1
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
-F8 26 1C 46  // 9993.742188
+F8 26 1C 46  // 9993.742188 - total gold earned
 00 6C 02 46  // 8347
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
@@ -372,37 +384,61 @@ AD 6A BA 44  // 1491.333618
 - **offset:** ``0x00``
 - **length:** ``0x04``
 
+One of the following
 ```
 B3 00 03 15
 ```
-
+```
+B3 01 03 15
+```
 ## Ability entry
 
 - **offset:** ``0x04``
-- **length:** ``0x07``
+- **length:** ``variable``
 
+Each of the ability entries starts with 4 bytes
 ```
 00  
-!!  //Ability number
-!!  //Ability level
-00 
-!!  //Marker #1
-00 
-!!  //Marker #2
+!!  // Ability number
+!!  // Ability level
+00
 ```
-
 - **Ability number** refers to ability number, ranging from ``0x00`` to ``0x03``
 - **Ability level** refers to ability level
-- **Marker #1** is always ``0xF3``, except for the last ability, where it is ``0xB3``
-- **Marker #2** is the same for each one, except for the last one
+
+The first 3 abilities have two different (discovered thus far) structures, depending on the value of the first byte.
+
+**F3**:
+```
+F3 00 03
+```
+**73**:
+```
+73 XX XX XX XX 03
+```
+
+- the ```XX XX XX XX``` is a float
+
+With the last ability always ending in
+```
+B3 00 09
+```
+- not sure if the ```B3 00 09``` is part of the next section or not; it kinda looks like a header.
 
 **Example:**
-
 ```
 00 00 00 01  F3 00 03
 00 01 00 01  F3 00 03
 00 02 00 01  F3 00 03
 00 03 00 01  B3 00 15
+```
+
+**Example:**
+```
+00 00 01 00  73 F0 0F 70 42 03
+00 01 00 00  F3 00 03
+00 02 00 00  F3 00 03
+00 03 00 00  B3 00 09
 ```
 
 # String data
@@ -442,21 +478,25 @@ F3 00 17 00 32 01
 **Example:**
 
 ```
-B3 00  09 84 00 40  00 FE 4C 40  00 00 80
-BF F3  00 09 00 43  C0 DD C5 41  00 00 80
-BF F3  00 09 00 05  00 DC 9D 40  00 00 80
-BF F3  00 09 00 0A  00 DA 1E 40  00 00 80
-BF F3  00 09 00 40  D0 CE B8 42  00 00 80
-BF F3  00 09 00 41  80 BB 1F 42  00 00 80
-BF B3  00 01 EF 00  01 93 00 07  FE 00 00
+B3 00 09 84
+00 40 00 FE 4C 40
+00 00 80 BF  F3  00 09 00 43  C0 DD C5 41
+00 00 80 BF  F3  00 09 00 05  00 DC 9D 40
+00 00 80 BF  F3  00 09 00 0A  00 DA 1E 40
+00 00 80 BF  F3  00 09 00 40  D0 CE B8 42
+00 00 80 BF  F3  00 09 00 41  80 BB 1F 42
+00 00 80 BF  B3  00 01 EF 00  01 93 00 07
+FE 00 00 
 ```
 
 **Example:**
 
 ```
-B3 00  09 84 00 40  E0 85 2E 43  00 00 80
-BF F3  00 09 00 41  58 B1 85 43  00 00 80
-BF B3  00 01 EF 00  01 93 00 07  FE 00 00
+B3 00 09 84
+00 40 E0 85 2E 43
+00 00 80 BF  F3  00 09 00 41  58 B1 85 43
+00 00 80 BF  B3  00 01 EF 00  01 93 00 07
+FE 00 00
 ```
 
 - Many of these seem to be floats
