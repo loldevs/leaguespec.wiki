@@ -172,12 +172,11 @@ To start a game it goes:
 
 [H]->[I] `VERIFY_INVITEE` -> [I]->[H] `VERIFY_INVITEE_ACK`
 
-***
+The chatroom for a invite is 'ag', with no password, but the postfix `@conference.pvp.net`.
 
+***
 ### Any Queue Information
 
 To change queues/maps on the fly, first send a GAME_INVITE_ACCEPT_ACK (with all the new queue changes) to all clients with a QueueId of 0 (since this is unused) and then send a GAME_INVITE_ACCEPT_ACK with the proper queueId.
 
 ***
-
-The chatroom for a invite is 'ag', with no password, but the postfix `@conference.pvp.net`.
