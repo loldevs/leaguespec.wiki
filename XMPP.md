@@ -43,7 +43,7 @@ Include `<timeStamp>1386460142847</timeStamp>` with a timestamp being JavaTimeSt
 Include `<dropInSpectateGameId>featured_game_23446097</dropInSpectateGameId><featuredGameData>{&quot;gameType&quot;:&quot;MATCHED_GAME&quot;,&quot;encryptionKey&quot;:&quot;COrsDwe1UL91/PRvChtljDqnLdJtllil&quot;,&quot;gameId&quot;:23446097,&quot;mapId&quot;:1,&quot;platformId&quot;:&quot;OC1&quot;}</featuredGameData>` (example data)
 
 `inGame`:
-Include `<skinname>Ziggs</skinname><gameQueueType>NONE</gameQueueType><isObservable>ALL</isObservable>`
+Include `<skinname>Ziggs</skinname><gameQueueType>NONE</gameQueueType><isObservable>ALL</isObservable><timeStamp>1386460142847</timeStamp>`
 
 Sometimes skinname will be transmitted even if they aren't in a game - this is rubbish data and can be ignored.
 
@@ -144,3 +144,40 @@ A list of subjects are:
 * RANKED_TEAM_UPDATE
 * INVITE_STATUS_CHANGED
 
+## Game Invitations
+
+All game messages are accompanied with invitation data.
+
+```
+<body>
+<inviteId>0</inviteId>
+<userName>Snowl</userName>
+<profileIconId>1</profileIconId>
+<gameType>NORMAL_GAME</gameType>
+<groupId></groupId>
+<seasonRewards>-1</seasonRewards>
+<mapId>14</mapId>
+<queueId>1</queueId>
+<gameMode>Normal<gameMode>
+<gameDifficulty></gameDifficulty></body>
+```
+
+The inviteId is a random int from 0 -> Int32.MaxValue.
+
+To send (and accept a invite) to a game the message structure goes something like this:
+
+[H]->[I] GAME_INVITE -> [I]->[H] GAME_INVITE_ACCEPT -> [H]->[I] GAME_INVITE_ACCEPT_ACK
+
+To start a game it goes:
+
+[H]->[I] VERIFY_INVITEE -> [I]->[H] VERIFY_INVITEE_ACK
+
+***
+
+### Any Queue Information
+
+To change queues/maps on the fly, first send a GAME_INVITE_ACCEPT_ACK (with all the new queue changes) to all clients with a QueueId of 0 (since this is unused) and then send a GAME_INVITE_ACCEPT_ACK with the proper queueId.
+
+***
+
+The chatroom for a invite is 'ag', with no password, but the postfix `@conference.pvp.net`.
