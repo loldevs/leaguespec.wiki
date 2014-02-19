@@ -92,7 +92,7 @@ URL: **.../consumer/getKeyFrame/&lt;platformId&gt;/&lt;gameID&gt;/&lt;keyFrameId
 
 Retrieves a key frame for the given game.
 
-## Plattforms
+## Platform IDs
 * NA1
 * EUW1
 * EUN1
