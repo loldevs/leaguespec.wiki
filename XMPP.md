@@ -7,7 +7,7 @@ This is a full documentation of the XMPP protocol and the various nuances of the
 To set a status, when sending a presence you need to modify the `show` variable to indicate the status of the user.
 
 The various types of statuses that are implemented are:
-* null (or anything not listed here) -> This will show your status with a yellow circle
+* `null` (or anything not listed here) -> This will show your status with a yellow circle
 * `chat` -> This will show your status with a green circle
 * `away`, `dnd`, `xa` -> This will have a red status with the word "Away" and a yellow circle
 * `chatMobile` -> same as null, but presumably implemented later (in client files)
@@ -16,40 +16,78 @@ The various types of statuses that are implemented are:
 
 The general format of the presence status to be sent is:
 
-`<body><profileIcon>1</profileIcon><level>30</level><wins>1</wins>`
+```xml
+<body>
+    <profileIcon>1</profileIcon>
+    <level>30</level>
+    <wins>1</wins>
+```
 
 If the player is ranked then include this in the status:
-`<queueType /><rankedLeagueName>Urgot's Patriots</rankedLeagueName><rankedLeagueDivision>SILVER</rankedLeagueDivision><rankedLeagueTier>I</rankedLeagueTier><rankedLeagueQueue>RANKED_SOLO_5x5</rankedLeagueQueue><rankedWins>999</rankedWins>`
+```xml
+    <queueType />
+    <rankedLeagueName>Urgot's Patriots</rankedLeagueName>
+    <rankedLeagueDivision>SILVER</rankedLeagueDivision>
+    <rankedLeagueTier>I</rankedLeagueTier>
+    <rankedLeagueQueue>RANKED_SOLO_5x5</rankedLeagueQueue>
+    <rankedWins>999</rankedWins>
+```
 
 Then after:
-`<gameStatus>outOfGame</gameStatus><statusMsg>My Status</statusMsg></body>`
+```xml
+    <gameStatus>outOfGame</gameStatus>
+    <statusMsg>My Status</statusMsg>
+</body>
+```
 
 You can fudge all the data here without any verification. Note fudging the League Name, Division or Tier to something non-standard will result in some rendering errors. Any non ascii characters or after a length of 28 characters will be stripped from the official client, but the entire presence will be sent.
 
 Game status's include:
-* outOfGame -> When not doing any actions
-* inQueue -> While in queue
-* spectating -> Spectating
-* championSelect -> While in champion select
-* inGame -> While in-game
-* hostingPracticeGame -> While in a custom game
+* `outOfGame` -> When not doing any actions
+* `inQueue` -> While in queue
+* `spectating` -> Spectating
+* `championSelect` -> While in champion select
+* `inGame` -> While in-game
+* `hostingPracticeGame` -> While in a custom game
 
-Some extra data will need to be included with different game status's.
+Some extra data will need to be included with different game statuses:
 
 `inQueue` & `championSelect`:
-Include `<timeStamp>1386460142847</timeStamp>` with a timestamp being JavaTimeStamp
+
+```xml
+    <timeStamp>1386460142847</timeStamp>
+```
 
 `spectating`:
-Include `<dropInSpectateGameId>featured_game_23446097</dropInSpectateGameId><featuredGameData>{&quot;gameType&quot;:&quot;MATCHED_GAME&quot;,&quot;encryptionKey&quot;:&quot;COrsDwe1UL91/PRvChtljDqnLdJtllil&quot;,&quot;gameId&quot;:23446097,&quot;mapId&quot;:1,&quot;platformId&quot;:&quot;OC1&quot;}</featuredGameData>` (example data)
+
+```xml
+    <dropInSpectateGameId>featured_game_23446097</dropInSpectateGameId>
+    <featuredGameData>
+        {
+            "gameType" : "MATCHED_GAME",
+            "encryptionKey" : "COrsDwe1UL91/PRvChtljDqnLdJtllil",
+            "gameId" : 23446097,
+            "mapId" : 1,
+            "platformId" : "OC1"
+        }
+    </featuredGameData>
+```
 
 `inGame`:
-Include `<skinname>Ziggs</skinname><gameQueueType>NONE</gameQueueType><isObservable>ALL</isObservable><timeStamp>1386460142847</timeStamp>`
 
-Sometimes skinname will be transmitted even if they aren't in a game - this is rubbish data and can be ignored.
+```xml
+    <skinname>Ziggs</skinname>
+    <gameQueueType>NONE</gameQueueType>
+    <isObservable>ALL</isObservable>
+    <timeStamp>1386460142847</timeStamp>
+```
+
+ * Sometimes `skinname` will be transmitted even if they aren't in a game - this is rubbish data and can be ignored.
+ * `timestamp` is JavaTimeStamp
 
 # Groups
 
-On rostering a user to the client, you reading the outerXml will give you the group name if they belong to one, otherwise it will return `**Default`
+On rostering a user to the client, you reading the `outerXml` will give you the group name if they belong to one, otherwise it will return `**Default`
 
 # Chatroom name generation
 
@@ -72,7 +110,7 @@ The most common one is `ap`.
 
 Some chatrooms (not all!) are generated using SHA-1. The implementation in C# is:
 
-```
+```C#
 internal static string GetObfuscatedChatroomName(string Subject, string Type)
 {
     int bitHack = 0;
@@ -96,7 +134,7 @@ internal static string GetObfuscatedChatroomName(string Subject, string Type)
 ```
 
 They are postfixed with a domain at the end. The code in C# to append them:
-```
+```C#
 internal static string GetChatroomJID(string ObfuscatedChatroomName, string password, bool IsTypePublic)
 {
     if (!IsTypePublic)
@@ -111,72 +149,80 @@ internal static string GetChatroomJID(string ObfuscatedChatroomName, string pass
 
 ## Chat Subjects
 
-Some special messages are given a ChatSubject so the client knows what to do with the message.
+Some special messages are given a `ChatSubject` so the client knows what to do with the message.
 
 A list of subjects are:
-* PRACTICE_GAME_OWNER_CHANGE
-* GAME_INVITE_REJECT
-* NORMAL_GAME_USER_QUIT
-* VERIFY_INVITEE
-* GAME_INVITE_ACCEPT_ACK
-* PRACTICE_GAME_INVITE_ACCEPT_ACK
-* GAME_INVITE_SUGGEST
-* RANKED_GAME_USER_QUIT
-* SYSTEM_ALERT
-* GAME_INVITE_ALLOW_SUGGESTIONS
-* GAME_INVITE_DISALLOW_SUGGESTIONS
-* VERIFY_INVITEE_ACK
-* GAME_INVITE_REJECT_GAME_FULL
-* GAME_MSG_OUT_OF_SYNC
-* VERIFY_INVITEE_RESET
-* GAME_INVITE_OWNER_CANCEL
-* PRACTICE_GAME_JOIN
-* VERIFY_INVITEE_NAK
-* GAME_INVITE_CANCEL
-* GAME_INVITE_ACCEPT
-* PRACTICE_GAME_INVITE
-* CHAMPION_SELECTION_TRADE
-* PRACTICE_GAME_INVITE_ACCEPT
-* GAME_INVITE
-* AAS_NOTIFICATION
-* GAME_INVITE_LIST_STATUS
-* PRACTICE_GAME_JOIN_ACK
-* RANKED_TEAM_UPDATE
-* INVITE_STATUS_CHANGED
+* `PRACTICE_GAME_OWNER_CHANGE`
+* `GAME_INVITE_REJECT`
+* `NORMAL_GAME_USER_QUIT`
+* `VERIFY_INVITEE`
+* `GAME_INVITE_ACCEPT_ACK`
+* `PRACTICE_GAME_INVITE_ACCEPT_ACK`
+* `GAME_INVITE_SUGGEST`
+* `RANKED_GAME_USER_QUIT`
+* `SYSTEM_ALERT`
+* `GAME_INVITE_ALLOW_SUGGESTIONS`
+* `GAME_INVITE_DISALLOW_SUGGESTIONS`
+* `VERIFY_INVITEE_ACK`
+* `GAME_INVITE_REJECT_GAME_FULL`
+* `GAME_MSG_OUT_OF_SYNC`
+* `VERIFY_INVITEE_RESET`
+* `GAME_INVITE_OWNER_CANCEL`
+* `PRACTICE_GAME_JOIN`
+* `VERIFY_INVITEE_NAK`
+* `GAME_INVITE_CANCEL`
+* `GAME_INVITE_ACCEPT`
+* `PRACTICE_GAME_INVITE`
+* `CHAMPION_SELECTION_TRADE`
+* `PRACTICE_GAME_INVITE_ACCEPT`
+* `GAME_INVITE`
+* `AAS_NOTIFICATION`
+* `GAME_INVITE_LIST_STATUS`
+* `PRACTICE_GAME_JOIN_ACK`
+* `RANKED_TEAM_UPDATE`
+* `INVITE_STATUS_CHANGED`
 
 ## Game Invitations
 
 All game messages are accompanied with invitation data.
 
-```
+```xml
 <body>
-<inviteId>0</inviteId>
-<userName>Snowl</userName>
-<profileIconId>1</profileIconId>
-<gameType>NORMAL_GAME</gameType>
-<groupId></groupId>
-<seasonRewards>-1</seasonRewards>
-<mapId>14</mapId>
-<queueId>1</queueId>
-<gameMode>Normal<gameMode>
-<gameDifficulty></gameDifficulty></body>
+    <inviteId>0</inviteId>
+    <userName>Snowl</userName>
+    <profileIconId>1</profileIconId>
+    <gameType>NORMAL_GAME</gameType>
+    <groupId></groupId>
+    <seasonRewards>-1</seasonRewards>
+    <mapId>14</mapId>
+    <queueId>1</queueId>
+    <gameMode>Normal<gameMode>
+    <gameDifficulty></gameDifficulty>
+</body>
 ```
 
-The inviteId is a random int from 0 -> Int32.MaxValue.
+The `inviteId` is a random int from `0 ... 2^32 - 1`.
 
 To send (and accept a invite) to a game the message structure goes something like this:
 
-[H]->[I] `GAME_INVITE` -> [I]->[H] `GAME_INVITE_ACCEPT` -> [H]->[I] `GAME_INVITE_ACCEPT_ACK`
+ * H -> I `GAME_INVITE`
+ * I -> H `GAME_INVITE_ACCEPT`
+ * H -> I `GAME_INVITE_ACCEPT_ACK`
 
 To start a game it goes:
 
-[H]->[I] `VERIFY_INVITEE` -> [I]->[H] `VERIFY_INVITEE_ACK`
+ * H -> I `VERIFY_INVITEE` 
+ * I -> H `VERIFY_INVITEE_ACK`
 
-The chatroom for a invite is 'ag', with no password, but the postfix `@conference.pvp.net`.
+Notes:
+
+ * "H" stands for "host"
+ * "I" stands for "invitee"
+ * The chatroom for a invite is `ag`, with no password, but the postfix `@conference.pvp.net`.
 
 ***
 ### Any Queue Information
 
-To change queues/maps on the fly, first send a GAME_INVITE_ACCEPT_ACK (with all the new queue changes) to all clients with a QueueId of 0 (since this is unused) and then send a GAME_INVITE_ACCEPT_ACK with the proper queueId.
+To change queues/maps on the fly, first send a `GAME_INVITE_ACCEPT_ACK` (with all the new queue changes) to all clients with a `queueId` of 0 (since this is unused) and then send a `GAME_INVITE_ACCEPT_ACK` with the proper `queueId`.
 
 ***
