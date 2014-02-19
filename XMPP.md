@@ -47,4 +47,100 @@ Include `<skinname>Ziggs</skinname><gameQueueType>NONE</gameQueueType><isObserva
 
 Sometimes skinname will be transmitted even if they aren't in a game - this is rubbish data and can be ignored.
 
-to be continued
+# Groups
+
+On rostering a user to the client, you reading the outerXml will give you the group name if they belong to one, otherwise it will return `**Default`
+
+# Chatroom name generation
+
+Chatrooms have prefixes when generating (also known as Type). Some are not in use. They are 2-3 letter prefixes.
+
+* Arranging_Practice: `ap`
+* Ranked_Team: `tm`
+* Champion_Select1: `c1`
+* Champion_Select2: `c2`
+* Private: `pr`
+* Arranging_Game: `ag`
+* Global: `gl`
+* Public: `pu`
+* Cap: `cp`
+* Queued: `aq`
+* CTA: `cta`
+* Post_Game: `pg`
+
+The most common one is `ap`.
+
+Some chatrooms (not all!) are generated using SHA-1. The implementation in C# is:
+
+```
+internal static string GetObfuscatedChatroomName(string Subject, string Type)
+{
+    int bitHack = 0;
+    byte[] data = System.Text.Encoding.UTF8.GetBytes(Subject);
+    byte[] result;
+    SHA1 sha = new SHA1CryptoServiceProvider();
+    result = sha.ComputeHash(data);
+    string obfuscatedName = "";
+    int incrementValue = 0;
+    while (incrementValue < result.Length)
+    {
+        bitHack = result[incrementValue];
+        obfuscatedName = obfuscatedName + Convert.ToString(((uint)(bitHack & 240) >> 4), 16);
+        obfuscatedName = obfuscatedName + Convert.ToString(bitHack & 15, 16);
+        incrementValue = incrementValue + 1;
+    }
+    obfuscatedName = Regex.Replace(obfuscatedName, @"/\s+/gx", "");
+    obfuscatedName = Regex.Replace(obfuscatedName, @"/[^a-zA-Z0-9_~]/gx", "");
+    return Type + "~" + obfuscatedName;
+}
+```
+
+They are postfixed with a domain at the end. The code in C# to append them:
+```
+internal static string GetChatroomJID(string ObfuscatedChatroomName, string password, bool IsTypePublic)
+{
+    if (!IsTypePublic)
+        return ObfuscatedChatroomName + "@sec.pvp.net";
+
+    if (String.IsNullOrEmpty(password))
+        return ObfuscatedChatroomName + "@lvl.pvp.net";
+
+    return ObfuscatedChatroomName + "@conference.pvp.net";
+}
+```
+
+## Chat Subjects
+
+Some special messages are given a ChatSubject so the client knows what to do with the message.
+
+A list of subjects are:
+* PRACTICE_GAME_OWNER_CHANGE
+* GAME_INVITE_REJECT
+* NORMAL_GAME_USER_QUIT
+* VERIFY_INVITEE
+* GAME_INVITE_ACCEPT_ACK
+* PRACTICE_GAME_INVITE_ACCEPT_ACK
+* GAME_INVITE_SUGGEST
+* RANKED_GAME_USER_QUIT
+* SYSTEM_ALERT
+* GAME_INVITE_ALLOW_SUGGESTIONS
+* GAME_INVITE_DISALLOW_SUGGESTIONS
+* VERIFY_INVITEE_ACK
+* GAME_INVITE_REJECT_GAME_FULL
+* GAME_MSG_OUT_OF_SYNC
+* VERIFY_INVITEE_RESET
+* GAME_INVITE_OWNER_CANCEL
+* PRACTICE_GAME_JOIN
+* VERIFY_INVITEE_NAK
+* GAME_INVITE_CANCEL
+* GAME_INVITE_ACCEPT
+* PRACTICE_GAME_INVITE
+* CHAMPION_SELECTION_TRADE
+* PRACTICE_GAME_INVITE_ACCEPT
+* GAME_INVITE
+* AAS_NOTIFICATION
+* GAME_INVITE_LIST_STATUS
+* PRACTICE_GAME_JOIN_ACK
+* RANKED_TEAM_UPDATE
+* INVITE_STATUS_CHANGED
+
