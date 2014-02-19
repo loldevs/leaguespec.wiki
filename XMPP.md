@@ -1,6 +1,6 @@
 #XMPP Documentation
 
-This is a full documentation of the XMPP protocol and the various nuances of the implementation in Riot's offical client.
+This is a specification of the various nuances of the implementation in Riot's official client. For more information about the XMPP protocol as a whole, refer to the [XMPP Standards Foundation](http://xmpp.org/xmpp-protocols/) and [RFC6120](http://xmpp.org/rfcs/rfc6120.html), [RFC6121](http://xmpp.org/rfcs/rfc6121.html) and [RFC6122](http://xmpp.org/rfcs/rfc6122.html).
 
 ## Status
 
