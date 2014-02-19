@@ -1,4 +1,4 @@
-Come visit us on IRC: ##loldev (freenode)
+Come visit us on IRC: `##loldev` (freenode)
 
 # Entries
 
