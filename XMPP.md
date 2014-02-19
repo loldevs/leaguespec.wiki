@@ -247,7 +247,7 @@ The format for a `GAME_INVITE_LIST_STATUS` is:
 
 The server for each chat realm is in the following format. You must resolve the host and connect through IP, not hostname:
 
-`chat.<server>.lol.riotgames.com`
+`chat.<server>.lol.riotgames.com:5223`
 
  * BR: `br`
  * EUN: `eun1`
