@@ -93,9 +93,15 @@ URL: **.../consumer/getKeyFrame/&lt;platformId&gt;/&lt;gameID&gt;/&lt;keyFrameId
 Retrieves a key frame for the given game.
 
 ## Plattforms
-* NA
+* NA1
 * EUW1
 * EUN1
+* OC1
+* BR1
+* LA1
+* LA2
+* TR
+* PBE1
 
 ## Server Names & Ports
 * **NA**:  spectator.na.lol.riotgames.com:80
