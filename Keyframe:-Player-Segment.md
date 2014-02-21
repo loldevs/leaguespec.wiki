@@ -29,6 +29,7 @@
 - Offsets are relative to their parent sections/segments
 
 # Header
+
 - **offset:** ``0x00``
 - **length:** ``0x17`` OR ``0x20``
 
@@ -45,7 +46,9 @@ B3 01 C3 4B 00
 ```
 93 01 C3 4B 00 00 00 00
 ```
+
 This is followed by the rest of the header. (the structure of this is consistent)
+
 ```
 ++ ++ ++ 40                 // Entity ID
 !! 00 00 00                 // Player number
@@ -57,6 +60,7 @@ XX FF XX 00
 - **Entity ID** is usually increased by **1** for each player, however, some IDs may be skipped for unknown reasons
 - **Player number** is a unique number assigned to each player, ranging from ``0x00`` to ``0x09`` for a 5v5 game
 - Ordering of **player number** is unknown
+- Further **offsets** will be calculated assuming header length of ``0x17`` bytes
 
 # Summoner Name
 
