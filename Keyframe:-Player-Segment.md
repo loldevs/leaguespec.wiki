@@ -16,7 +16,7 @@
   - [Items](#wiki-items)
     - [Header](#wiki-header-2)
     - **9** [Item entries](#wiki-item-entries)
-    - [Unknown data (padding?)](#wiki-unknown-data-padding)
+    - **9** [Item cooldown](#wiki-9x-item-cooldown)
   - [Unknown data](#wiki-unknown-data-1)
   - [Abilities](#wiki-abilities)
     - [Header](#wiki-header-3)
@@ -283,7 +283,7 @@ D1 07 00 00
 00
 ```
 
-## Item cooldow
+## 9x Item cooldown
 
 - **offset:** ``N/A``
 - **length:** ``0x24``
