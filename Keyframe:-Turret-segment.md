@@ -1,14 +1,12 @@
-#\[WIP\]
-
 # Table of content:
- - [Notes](#wiki-)
- - [Header](#wiki-)
- - [Name string](#wiki-)
- - [Interesting bytes](#wiki-)
- - [Items](#wiki-)
-   - [Item header](#wiki-)
-   - **9** [item entries](#wiki-)
- - [Padding](#wiki-)
+ - [Notes](#wiki-notes)
+ - [Header](#wiki-header)
+ - [Name string](#wiki-name-string)
+ - [Interesting bytes](#wiki-interesting-bytes)
+ - [Items](#wiki-items)
+   - [Item header](#wiki-header-1)
+   - **9** [item entries](#wiki-item-entries)
+ - [Padding](#wiki-padding)
 
 # Notes
 
@@ -79,7 +77,33 @@
 B3 !! 65 FE  00 0C 01        // Marker #1
 ````
 
-- Similar to item section header in [Player Segment](./Keyframe:-Player-Segment)
+- Similar to item section header in [Player Segment](./Keyframe:-Player-Segment#wiki-items)
 - **Marker #1** is usually ``0x00``, sometimes ``0x01``
 
-## Item entry
+## Item entries
+
+- **offset:** ``0x07``
+- **length:** ``0x07``
+
+```
+++ ++ 00 00             // Item ID
+!!                      // Index (slot)
+!!                      // Quantity
+!!                      // Charges
+```
+
+- There are **9** item entries
+- Index refers to the slot in which the item is placed, ranging ``0x00 ... 0x08`` 
+
+# Padding
+
+- **offset:** ``0x90``
+- **length:** ``0x24``
+
+```
+00 00 80 BF  00 00 80 BF
+00 00 80 BF  00 00 80 BF
+00 00 80 BF  00 00 80 BF
+00 00 80 BF  00 00 80 BF
+00 00 80 BF
+```
