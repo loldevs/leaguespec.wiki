@@ -15,8 +15,8 @@
     - [Padding](#wiki-padding)
   - [Items](#wiki-items)
     - [Header](#wiki-header-2)
-    - **9** [Item entries](#wiki-item-entries)
-    - **9** [Item cooldown](#wiki-9x-item-cooldown)
+    - **9** [Item entries](#wiki-item-entry)
+    - **9** [Item cooldown](#wiki-item-cooldown)
   - [Unknown data](#wiki-unknown-data-1)
   - [Abilities](#wiki-abilities)
     - [Header](#wiki-header-3)
@@ -31,7 +31,7 @@
 # Header
 
 - **offset:** ``0x00``
-- **length:** ``0x17`` OR ``0x20``
+- **length:** ``0x17`` or ``0x20``
 
 There are 4 possible sequences for the beginning of the header.
 ```
@@ -236,7 +236,7 @@ To get the **talentId** from this entry, one can use this formula:
 # Items 
 
 - **offset:** ``0x2E3``
-- **length:** ``N/A``
+- **length:** ``0x6C``
 
 ## Header
 
@@ -247,10 +247,11 @@ To get the **talentId** from this entry, one can use this formula:
 1E XX B3 00 65 FE 00 0C 01
 ```
 
-## Item Entries
+## Item Entry
 
 - **offset:** ``0x09``
 - **length:** ``0x07``
+- **quantity:** 9
 
 ```
 ++ ++ 00 00             // Item ID
@@ -259,7 +260,6 @@ To get the **talentId** from this entry, one can use this formula:
 !!                      // Charges
 ```
 
-- There are **9** item entries
 - **Index** refers to the slot in which the item is placed, ranging from ``0x00`` to ``0x08``
 - 8th and 9th item entries are always the same
 
@@ -283,19 +283,16 @@ D1 07 00 00
 00
 ```
 
-## 9x Item cooldown
+## Item cooldown
 
-- **offset:** ``N/A``
-- **length:** ``0x24``
-
-Represents the cool down timer for each item as a four byte float in seconds. 
-
--1.0 seems to mean "Item ready". 
+- **offset:** ``0x46``
+- **length:** ``0x04``
+- **quantity:** 9
 
 **Example:**
 
 ```
-00 00 80 BF   // -1.0  (no cd)
+00 00 80 BF   // -1.0
 00 0E 8E 40   // 4.44 Secounds
 00 00 80 BF 
 00 00 80 BF
@@ -306,10 +303,13 @@ Represents the cool down timer for each item as a four byte float in seconds.
 00 00 80 BF
 ```
 
+- Represents the **cooldown timer** for each item as a float in seconds. 
+- **1.0** seems to mean "item ready"
+
 # Unknown data
 
-- **offset:** ``N/A``
-- **length:** ``0x130``
+- **offset:** ``0x34F``
+- **length:** ``L1`` (variable)
 
 Example:
 
@@ -381,7 +381,7 @@ AD 6A BA 44  // 1491.333618
 
 # Abilities
 
-- **offset:** ``N/A``
+- **offset:** ``0x34F + L1``
 - **length:** ``N/A``
 
 ## Header
@@ -399,7 +399,7 @@ B3 01 03 15
 ## Ability entry
 
 - **offset:** ``0x04``
-- **length:** ``variable``
+- **length:** ``0x07`` or ``0x0A``
 
 Each of the ability entries starts with 4 bytes
 ```
