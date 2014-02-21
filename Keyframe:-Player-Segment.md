@@ -283,17 +283,21 @@ D1 07 00 00
 00
 ```
 
-## Unknown data (padding?)
+## Item cooldow
 
 - **offset:** ``N/A``
-- **length:** ``N/A``
+- **length:** ``0x24``
+
+Represents the cool down timer for each item as a four byte float in seconds. 
+
+-1.0 seems to mean "Item ready". 
 
 **Example:**
 
 ```
-00 00 80 BF  
-00 0E 8E 40 
-00 00 80 BF
+00 00 80 BF   // -1.0  (no cd)
+00 0E 8E 40   // 4.44 Secounds
+00 00 80 BF 
 00 00 80 BF
 00 00 80 BF
 00 00 80 BF
@@ -301,9 +305,6 @@ D1 07 00 00
 00 00 80 BF
 00 00 80 BF
 ```
-
-- Default value of each row is ``00 00 80 BF`` (-1.0)
-- Value of 2nd row can sometimes be ``00 0E 8E 40`` (4.439209)
 
 # Unknown data
 
