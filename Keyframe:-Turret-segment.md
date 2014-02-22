@@ -6,7 +6,7 @@
  - [Items](#wiki-items)
    - [Item header](#wiki-header-1)
    - **9** [item entries](#wiki-item-entry)
- - [Padding](#wiki-padding)
+   - **9** [item cooldowns](#wiki-item-cooldown)
 
 # Notes
 
@@ -68,6 +68,8 @@
 - **offset:** ``0x4E``
 - **length:** ``0x46``
 
+- This section is similar to corresponding section in [Player Segments](./Keyframe:-Player-Segment#wiki-items)
+
 ## Header 
 
 - **offset:** ``0x00``
@@ -77,13 +79,13 @@
 B3 !! 65 FE  00 0C 01        // Marker #1
 ````
 
-- Similar to item section header in [Player Segment](./Keyframe:-Player-Segment#wiki-items)
 - **Marker #1** is usually ``0x00``, sometimes ``0x01``
 
 ## Item entry
 
 - **offset:** ``0x07``
 - **length:** ``0x07``
+- **quantity:** 9
 
 ```
 ++ ++ 00 00             // Item ID
@@ -92,13 +94,13 @@ B3 !! 65 FE  00 0C 01        // Marker #1
 !!                      // Charges
 ```
 
-- There are **9** item entries
 - Index refers to the slot in which the item is placed, ranging ``0x00 ... 0x08`` 
 
-# Padding
+## Item cooldown
 
 - **offset:** ``0x90``
-- **length:** ``0x24``
+- **length:** ``0x04``
+- **quantity:** 9
 
 ```
 00 00 80 BF  00 00 80 BF
@@ -107,3 +109,5 @@ B3 !! 65 FE  00 0C 01        // Marker #1
 00 00 80 BF  00 00 80 BF
 00 00 80 BF
 ```
+
+- **Item cooldown** is ``-1.0f`` for each item for turrets
