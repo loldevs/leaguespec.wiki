@@ -5,7 +5,7 @@
  - [Interesting bytes](#wiki-interesting-bytes)
  - [Items](#wiki-items)
    - [Item header](#wiki-header-1)
-   - **9** [item entries](#wiki-item-entries)
+   - **9** [item entries](#wiki-item-entry)
  - [Padding](#wiki-padding)
 
 # Notes
@@ -80,7 +80,7 @@ B3 !! 65 FE  00 0C 01        // Marker #1
 - Similar to item section header in [Player Segment](./Keyframe:-Player-Segment#wiki-items)
 - **Marker #1** is usually ``0x00``, sometimes ``0x01``
 
-## Item entries
+## Item entry
 
 - **offset:** ``0x07``
 - **length:** ``0x07``
