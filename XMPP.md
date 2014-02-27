@@ -188,6 +188,10 @@ A list of subjects are:
 * `RANKED_TEAM_UPDATE`
 * `INVITE_STATUS_CHANGED`
 
+```
+Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS
+```
+
 ## Game Invitations
 
 All game messages are accompanied with invitation data.
