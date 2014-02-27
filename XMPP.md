@@ -188,11 +188,11 @@ A list of subjects are:
 * `RANKED_TEAM_UPDATE`
 * `INVITE_STATUS_CHANGED`
 
+## Game Invitations
+
 ```
 Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS
 ```
-
-## Game Invitations
 
 All game messages are accompanied with invitation data.
 
@@ -232,9 +232,17 @@ Notes:
 
 ### Any Queue Information
 
+```
+Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS
+```
+
 To change queues/maps on the fly, first send a `GAME_INVITE_ACCEPT_ACK` (with all the new queue changes) to all clients with a `queueId` of 0 (since this is unused) and then send a `GAME_INVITE_ACCEPT_ACK` with the proper `queueId`.
 
 ## Invitation Status
+
+```
+Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS
+```
 
 The format for a `GAME_INVITE_LIST_STATUS` is:
 
