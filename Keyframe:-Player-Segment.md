@@ -406,7 +406,7 @@ A3 01 28 01 00 00 45 00 28 01 00 00
 23 AA 7F F7 44 28 01 00 00 45 00 28 01 00 00 
 ```
 
-- Further **offsets** will be calculated assuming header length of ``0x17`` bytes
+- Further **offsets** will be calculated assuming header length of ``0x0C`` bytes
 
 ## Assists
 Integer
