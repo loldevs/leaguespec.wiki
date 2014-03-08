@@ -323,9 +323,9 @@ Example:
 A3 00 28 01
 00 00 45 00 
 28 01 00 00  // 296
-06 00 00 00  // 6
+06 00 00 00  // 6 - assists
 00 00 00 00  // 0
-07 00 00 00  // 7
+07 00 00 00  // 7 - kills
 0F 00 00 00  // 15
 01 00 00 00  // 1
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
@@ -344,12 +344,12 @@ CB 0A 26 44  // 664.168640
 08 A0 6C 45  // 3786.001953
 C4 CC 7F 43  // 255.799866
 CC 13 E5 45  // 7330.474609
-17 00 00 00  // 23
+17 00 00 00  // 23 - minions
 00 00
 4B 00 00 00  // 75
 05 00 00 00  // 5
 46 00 00 00  // 70
-04 00 00 00  // 4
+04 00 00 00  // 4 - deaths
 00 00 00 00  // 0
 8B AA AF 47  // 89941.085938
 48 23 42 46  // 12424.820312
@@ -385,6 +385,10 @@ AD 6A BA 44  // 1491.333618
 00 00
 ```
 
+## Header:
+
+- **offset:** ``0x00``
+- **length:** ``0x0C`` or ``0x0F``
 There are at least 3 possible headers:
 ```
 A3 00 28 01 00 00 45 00 28 01 00 00
@@ -396,6 +400,34 @@ A3 01 28 01 00 00 45 00 28 01 00 00
 23 AA 7F F7 44 28 01 00 00 45 00 28 01 00 00 
 ```
 
+- Further **offsets** will be calculated assuming header length of ``0x17`` bytes
+
+## Assist
+Integer
+- **offset:** ``0x0C``
+- **length:** ``0x4``
+
+## Kills
+Integer
+- **offset:** ``0x14``
+- **length:** ``0x4``
+
+## Total Gold Earned:
+Float
+- **offset:** ``0x30``
+- **length:** ``0x4``
+
+## Minions Slain:
+Integer
+- **offset:** ``0x84``
+- **length:** ``0x4``
+
+## Deaths:
+Integer
+- **offset:** ``0x96``
+- **length:** ``0x4``
+
+###
 # Abilities
 
 - **offset:** ``0x34F + L1``
