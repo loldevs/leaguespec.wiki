@@ -18,6 +18,12 @@
     - **9** [Item entries](#wiki-item-entry)
     - **9** [Item cooldown](#wiki-item-cooldown)
   - [Unknown data](#wiki-unknown-data-1)
+    - [Header](#wiki-header-3)  
+    - [Assists](#wiki-assists)  
+    - [Kills](#wiki-kills)  
+    - [Total gold earned](#wiki-total-gold-earned)  
+    - [Minions slain](#wiki-minions-slain)  
+    - [Deaths](#wiki-deaths)  
   - [Abilities](#wiki-abilities)
     - [Header](#wiki-header-3)
     - [Ability entities](#wiki-ability-entry)
@@ -402,7 +408,7 @@ A3 01 28 01 00 00 45 00 28 01 00 00
 
 - Further **offsets** will be calculated assuming header length of ``0x17`` bytes
 
-## Assist
+## Assists
 Integer
 - **offset:** ``0x0C``
 - **length:** ``0x4``
