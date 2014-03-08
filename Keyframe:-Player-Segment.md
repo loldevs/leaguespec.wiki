@@ -385,6 +385,9 @@ AD 6A BA 44  // 1491.333618
 00 00
 ```
 
+This seems to be a header:
+A3 00 28 01 00 00 45 00 28 01 00 00
+
 # Abilities
 
 - **offset:** ``0x34F + L1``
