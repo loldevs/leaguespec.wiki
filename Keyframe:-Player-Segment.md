@@ -25,7 +25,7 @@
     - [Minions slain](#wiki-minions-slain)  
     - [Deaths](#wiki-deaths)  
   - [Abilities](#wiki-abilities)
-    - [Header](#wiki-header-3)
+    - [Header](#wiki-header-4)
     - [Ability entities](#wiki-ability-entry)
   - [String data](#wiki-string-data)
   - [Unknown data](#wiki-unknown-data-2)
