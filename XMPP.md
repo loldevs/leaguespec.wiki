@@ -153,6 +153,30 @@ internal static string GetChatroomJID(string ObfuscatedChatroomName, string pass
 }
 ```
 
+## Team Builder Chatrooms
+
+```
+This section requires use of RTMPS to acquire the groupFinderId.
+```
+
+When creating a team builder lobby, RTMPS returns a `com.riotgames.platform.gameinvite.contract.LobbyStatus` item that contains a `groupFinderId`.
+
+To generate a Team Builder Chatroom, use the `groupFinderId` as the name of the lobby, the type `CAP` and the extension `conference.pvp.net`.
+
+An example chatroom JID for the groupFinderId `e4bee347-c536-4ca7-a758-f47fef771708` is  `cp~628942a26a01f74f0ca5597be0f1c646918e1488@conference.pvp.net`
+
+## Game Lobby Chatrooms
+
+```
+This section requires use of RTMPS to acquire the invitationId and chatKey. This section doesn't work yet!!!!!!!!
+```
+
+Todo... why riot why. Hidden somewhere in JoinInviteChatRoomAction/mod_ivi
+
+When creating a game lobby, RTMPS returns a `com.riotgames.platform.gameinvite.contract.LobbyStatus` item that contains a `chatKey` and `invitationId`.
+
+For example, with the `chatKey` `h0HrnkNvAm` and `invitationId` `INVID2137627`, the room would be `ag~96f56bc2e656062772f07b676e6e890c9bf5ed20@sec.pvp.net`.
+
 ## Chat Subjects
 
 Some special messages are given a `ChatSubject` so the client knows what to do with the message.
@@ -191,7 +215,7 @@ A list of subjects are:
 ## Game Invitations
 
 ```
-Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS
+Note that this information is for pre-4.3. With 4.3, Riot has moved the invitation system from XMPP to RTMPS. However, some parts are still reliant on XMPP and may be needed to be implemented.
 ```
 
 All game messages are accompanied with invitation data.
@@ -223,6 +247,8 @@ To start a game it goes:
 
  * H -> I `VERIFY_INVITEE` 
  * I -> H `VERIFY_INVITEE_ACK`
+
+If the game is not verified, official clients will hang on a Waiting from information from server and will not proceed.
 
 Notes:
 
