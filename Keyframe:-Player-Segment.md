@@ -22,6 +22,7 @@
     - [Assists](#wiki-assists)  
     - [Kills](#wiki-kills)  
     - [Total gold earned](#wiki-total-gold-earned)  
+    - [Total gold spent](#wiki-total-gold-spent)  
     - [Minions slain](#wiki-minions-slain)  
     - [Deaths](#wiki-deaths)  
   - [Abilities](#wiki-abilities)
@@ -336,7 +337,7 @@ A3 00 28 01
 01 00 00 00  // 1
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
 F8 26 1C 46  // 9993.742188 - total gold earned
-00 6C 02 46  // 8347 - gold spend
+00 6C 02 46  // 8347 - gold spent
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
 00 00 00 00  // 0
@@ -423,7 +424,7 @@ Float
 - **offset:** ``0x30``
 - **length:** ``0x4``
 
-## Total Gold Spend:
+## Total Gold Spent:
 Float
 - **offset:** ``0x34``
 - **length:** ``0x4``
