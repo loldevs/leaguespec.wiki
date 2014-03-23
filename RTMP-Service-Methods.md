@@ -45,3 +45,55 @@ Parameters:
 
 Returns: 
 `???`
+
+
+## SummonerRuneService
+
+###Methods
+|Service Name       |Method Name             |Number of Parameters|
+|-------------------|------------------------|--------------------| 
+|summonerRuneService|getSummonerRunes        |1                   |
+|summonerRuneService|getSummonerRuneInventory|1                   |
+
+###Method details
+
+**getSummonerRunes**
+
+Parameters:
+
+`1. Double  ??? | ???`
+
+Returns: 
+`???`
+***
+
+**getSummonerRuneInventory**
+
+Parameters:
+
+`1. Double  summonerId | A Summoner ID`
+
+Returns: 
+`SummonerRuneInventory`
+
+
+## RerollService
+
+###Methods
+|Service Name       |Method Name             |Number of Parameters|
+|-------------------|------------------------|--------------------| 
+|lcdsRerollService  |getPointsBalance        |0                   |
+|lcdsRerollService  |roll                    |0                   |
+
+###Method details
+
+**getPointsBalance**
+
+Returns: 
+`PointSummary`
+***
+
+**roll**
+
+Returns: 
+`???`
