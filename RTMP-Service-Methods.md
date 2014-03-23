@@ -45,8 +45,7 @@ Parameters:
 
 Returns: 
 `???`
-
-
+***
 ## SummonerRuneService
 
 ###Methods
@@ -75,8 +74,7 @@ Parameters:
 
 Returns: 
 `SummonerRuneInventory`
-
-
+***
 ## RerollService
 
 ###Methods
@@ -97,3 +95,4 @@ Returns:
 
 Returns: 
 `???`
+***
