@@ -158,6 +158,111 @@ Parameters:
 Returns: 
 `SummonerRuneInventory`
 ***
+
+## SpellbookService
+
+###Methods
+|Service Name       |Method Name             |Number of Parameters|
+|-------------------|------------------------|--------------------| 
+|spellBookService   |getSpellBook            |1                   |
+
+###Method details
+
+***getSpellBook***
+
+Parameters:
+`1. Double SummonerId | A summoner ID`
+
+Returns:
+`SpellbookDTO`
+***
+
+##MasterybookService
+
+###Methods
+|Service Name           |Method Name         |Number of Parameters|
+|-----------------------|--------------------|--------------------| 
+|masteryBookService     |saveMasteryBook     |1                   |
+
+###Method details
+
+***saveMasteryBook***
+
+Parameters:
+`1. MasteryBookDTO MasteryBookPage | The set of mastery pages you want to save to server`
+
+Returns:
+`MasteryBookDTO`
+***
+
+## SummonerService
+
+###Methods
+|Service Name     |Method Name                      |Number of Parameters|
+|-----------------|---------------------------------|--------------------| 
+|summonerService  |getAllSummonerDataByAccount      |1                   |
+|summonerService  |getSummonerByName                |1                   |
+|summonerService  |getAllPublicSummonerDataByAccount|1                   |
+|summonerService  |getSummonerInternalNameByName    |1                   |
+|summonerService  |updateProfileIconId              |1                   |
+|summonerService  |getSummonerNames                 |1                   |
+
+###Method details
+
+***getAllSummonerDataByAccount***
+
+Parameters:
+`1. Double AccountId | An account ID`
+
+Returns:
+`AllSummonerData`
+***
+
+***getSummonerByName***
+
+Parameters:
+`1. String Summoner_Name | The name of a summoner`
+
+Returns:
+`PublicSummoner`
+***
+
+***getAllPublicSummonerDataByAccount***
+
+Parameters:
+`1. Double AccountId | An account ID`
+
+Returns:
+`AllPublicSummonerDataDTO`
+***
+
+***getSummonerInternalNameByName***
+
+Parameters:
+`1. String Summoner_Name | The name of a summoner`
+
+Returns:
+`string`
+***
+
+***updateProfileIconId***
+
+Parameters:
+`1. Int32 IconId | An icon ID`
+
+Returns:
+`null`
+***
+
+***getSummonerNames***
+
+Parameters:
+`1. Double[] Summoner_IDs | An array of summoner IDs`
+
+Returns:
+`String[]`
+***
+
 ## RerollService
 
 ###Methods
@@ -390,4 +495,215 @@ Parameters:
 
 Returns: 
 `SearchingForMatchNotification`
+***
+
+## InventoryService
+
+###Methods
+|Service Name           |Method Name              |Number of Parameters|
+|-----------------------|-------------------------|--------------------| 
+|inventoryService       |getSumonerActiveBoosts   |0                   |
+|inventoryService       |getAvailableChampions    |0                   |
+
+###Method details
+
+**getSumonerActiveBoosts**
+
+Returns: 
+`SummonerActiveBoostsDTO`
+***
+
+**getAvailableChampions**
+
+Returns: 
+`ChampionDTO[]`
+***
+
+## SummonerIconService
+
+###Method details
+|Service Name              |Method Name              |Number of Parameters|
+|--------------------------|-------------------------|--------------------| 
+|summonerIconService       |getSummonerIconInventory |1                   |
+
+###Methods
+***getSummonerIconInventory***
+
+Parameters:
+`1. Double SummonerId | A summoner ID`
+
+Returns:
+`SummonerIconInventoryDTO`
+***
+
+## GameService
+
+###Method details
+|Service Name     |Method Name                 |Number of Parameters|
+|-----------------|----------------------------|--------------------| 
+|gameService      |listAllPracticeGames        |0                   |
+|gameService      |joinGame                    |2                   |
+|gameService      |observeGame                 |2                   |
+|gameService      |switchTeams                 |1                   |
+|gameService      |switchPlayerToObserver      |1                   |
+|gameService      |switchObserverToPlayer      |1                   |
+|gameService      |quitGame                    |0                   |
+|gameService      |createPracticeGame          |1                   |
+|gameService      |startChampionSelection      |2                   |
+|gameService      |setClientReceivedGameMessage|2                   |
+|gameService      |getLatestGameTimerState     |3                   |
+|gameService      |selectSpells                |2                   |
+
+###Methods
+
+***listAllPracticeGames***
+
+Returns:
+`PracticeGameSearchResult[]`
+***
+
+***joinGame***
+
+Parameters:
+`1. Double GameId | The gameId of the custom game you are joining`
+
+`2. string Password | Password of the custom game you are joining. null if empty`
+
+Returns:
+`null`
+***
+
+***observeGame***
+
+Parameters:
+`1. Double GameId | The gameId of the custom game you are spectating`
+
+`2. string Password | Password of the custom game you are spectating. null if empty`
+
+Returns:
+`null`
+***
+
+***switchTeams***
+
+Parameters:
+`1. Double GameId | The gameId of the current custom game`
+
+Returns:
+`bool`
+***
+
+***switchPlayerToObserver***
+
+Parameters:
+`1. Double GameId | The gameId of the current custom game`
+
+Returns:
+`bool`
+***
+
+***switchObserverToPlayer***
+
+Parameters:
+`1. Double GameId | The gameId of the current custom game`
+
+Returns:
+`bool`
+***
+
+***quitGame***
+
+Returns:
+`null`
+***
+
+***createPracticeGame***
+
+Parameters:
+`1. PracticeGameConfig CustomGameConfig | The configuration for the custom game`
+
+Returns:
+`GameDTO`
+***
+
+***startChampionSelection***
+
+Parameters:
+`1. Double GameId | The game id of the custom game`
+
+`2. Double OptomisticLock | The optomstic lock (provided by GameDTO)`
+
+Returns:
+`StartChampSelectDTO`
+***
+
+***setClientReceivedGameMessage***
+
+Parameters:
+`1. Double GameID | The Game ID`
+
+`2. String Argument | The argument to be passed`
+
+Returns:
+`null`
+***
+
+***getLatestGameTimerState***
+
+Parameters:
+`1. Double GameID | The game ID`
+
+`2. String GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
+
+`3. Int32 PickTurn | The current pick turn`
+
+Returns:
+`GameDTO`
+***
+
+***selectSpells***
+
+Parameters:
+`1. Int32 SpellOne | Id of the first spell`
+
+`2. Int32 SpellTwo | Id of the second spell`
+
+Returns:
+`null`
+***
+
+## LcdsChampionTradeService
+
+###Methods
+|Service Name            |Method Name              |Number of Parameters|
+|------------------------|-------------------------|--------------------| 
+|lcdsChampionTradeService|attemptTrade             |3                   |
+|lcdsChampionTradeService|dismissTrade             |0                   |
+|lcdsChampionTradeService|getPotentialTraders      |0                   |
+
+###Method details
+
+**attemptTrade***
+
+Parameters:
+`1. String Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
+
+`2. Int32 ChampionID | The champion ID that you are attempting/accepting to trade/trade with`
+
+`3. Boolean IsAcceptingTrade | True -> If you are accepting a trade from another summoner | False -> If you are sending a trade to a summoner`
+
+Returns:
+`null`
+***
+
+***dismissTrade***
+
+Returns:
+`null`
+***
+
+***getPotentialTraders***
+
+Returns:
+`PotentialTradersDTO`
 ***
