@@ -202,3 +202,18 @@ Parameters:
 Returns: 
 `ChampionStatInfo[]`
 ***
+
+## MatchmakerService
+
+###Methods
+|Service Name           |Method Name         |Number of Parameters|
+|-----------------------|--------------------|--------------------| 
+|matchmakerService      |getAvailableQueues  |0                   |
+
+###Method details
+
+**getAvailableQueues**
+
+Returns: 
+`???`
+***
