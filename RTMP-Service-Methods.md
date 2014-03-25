@@ -296,10 +296,10 @@ Returns:
 |matchmakerService      |attachTeamToQueue        |1                   |
 |matchmakerService      |purgeFromQueues          |0                   |
 |matchmakerService      |attachToQueue            |1                   |
-|~~matchmakerService~~      |~~acceptInviteForMatchmakingGame~~            |~~1~~                   |
+|~~matchmakerService~~  |~~acceptInviteForMatchmakingGame~~|~~1~~      |
 |matchmakerService      |cancelFromQueueIfPossible|1                   |
 |matchmakerService      |getAvailableQueues       |0                   |
-|matchmakerService      |cisMatchmakingEnabled    |0                   |
+|matchmakerService      |isMatchmakingEnabled     |0                   |
 |matchmakerService      |attachTeamToQueues       |1                   |
 
 ###Method details
