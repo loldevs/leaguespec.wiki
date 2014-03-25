@@ -291,17 +291,53 @@ Returns:
 ###Methods
 |Service Name           |Method Name              |Number of Parameters|
 |-----------------------|-------------------------|--------------------| 
-|matchmakerService      |getAvailableQueues       |0                   |
-|matchmakerService      |attachToQueue            |1                   |
-|matchmakerService      |cancelFromQueueIfPossible|1                   |
+|matchmakerService      |attachToQueues           |1                   |
 |matchmakerService      |getQueueInfo             |1                   |
+|matchmakerService      |attachTeamToQueue        |1                   |
+|matchmakerService      |purgeFromQueues          |0                   |
+|matchmakerService      |attachToQueue            |1                   |
+|~~matchmakerService~~      |~~acceptInviteForMatchmakingGame~~            |~~1~~                   |
+|matchmakerService      |cancelFromQueueIfPossible|1                   |
+|matchmakerService      |getAvailableQueues       |0                   |
+|matchmakerService      |cisMatchmakingEnabled    |0                   |
+|matchmakerService      |attachTeamToQueues       |1                   |
 
 ###Method details
 
-**getAvailableQueues**
+**attachToQueues**
+
+Parameters:
+
+`1. MatchMakerParams Parameters | The parameters of the queue being attached to`
 
 Returns: 
-`GameQueueConfig[]`
+`SearchingForMatchNotification`
+***
+
+**getQueueInfo**
+
+Parameters:
+
+`1. Double queueId | A queue ID`
+
+Returns:
+`QueueInfo`
+***
+
+**attachTeamToQueue**
+
+Parameters:
+
+`1. MatchMakerParams Parameters | The parameters of the queue being attached to`
+
+Returns: 
+`SearchingForMatchNotification`
+***
+
+**purgeFromQueues**
+
+Returns: 
+`???`
 ***
 
 **attachToQueue**
@@ -314,6 +350,16 @@ Returns:
 `SearchingForMatchNotification`
 ***
 
+**acceptInviteForMatchmakingGame** ~ DEPRECATED!
+
+Parameters:
+
+`1. String teamId | The team ID, the invitation comes from`
+
+Returns: 
+`void`
+***
+
 **cancelFromQueueIfPossible**
 
 Parameters:
@@ -321,15 +367,27 @@ Parameters:
 `1. Double summonerId | A summoner ID`
 
 Returns: 
-`bool`
+`boolean`
 ***
 
-**getQueueInfo**
+**getAvailableQueues**
+
+Returns: 
+`GameQueueConfig[]`
+***
+
+**isMatchmakingEnabled**
+
+Returns: 
+`boolean`
+***
+
+**attachTeamToQueues**
 
 Parameters:
 
-`1. Double queueId | A queue ID`
+`1. MatchMakerParams Parameters | The parameters of the queue being attached to`
 
-Returns:
-`QueueInfo`
+Returns: 
+`SearchingForMatchNotification`
 ***
