@@ -12,7 +12,7 @@ All types that are not on this list are League of Legends specific classes, that
 |int     |32-bit signed integer|
 |uint    |32-bit unsigned integer|
 |boolean |true or false|
-|String  |UTF8 encoded string|
+|String  |UTF8 encoded String|
 |null    |nothing|
 
 ## LoginService
@@ -49,7 +49,7 @@ Parameters:
 `4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss 'GMT-0700' format`
 
 Returns: 
-`string`
+`String`
 ***
 
 **getStoreUrl**
@@ -137,7 +137,7 @@ Returns:
 
 Parameters:
 
-`1. string  ??? | ???`
+`1. String  ??? | ???`
 
 `2. double  ??? | ???`
 
@@ -236,7 +236,7 @@ Returns:
 ***getSummonerByName***
 
 Parameters:
-`1. string Summoner_Name | The name of a summoner`
+`1. String Summoner_Name | The name of a summoner`
 
 Returns:
 `PublicSummoner`
@@ -254,10 +254,10 @@ Returns:
 ***getSummonerInternalNameByName***
 
 Parameters:
-`1. string Summoner_Name | The name of a summoner`
+`1. String Summoner_Name | The name of a summoner`
 
 Returns:
-`string`
+`String`
 ***
 
 ***updateProfileIconId***
@@ -330,7 +330,7 @@ Parameters:
 
 `1. double  accountId | An account ID`
 
-`2. string  queue     | A Queue name`
+`2. String  queue     | A Queue name`
 
 `3. int season        | The season`
 
@@ -400,7 +400,7 @@ Parameters:
 
 `1. double accountId | An account ID`
 
-`2. string gameMode  | A game mode("CLASSIC","ODIN","ARAM")`
+`2. String gameMode  | A game mode("CLASSIC","ODIN","ARAM")`
 
 Returns: 
 `ChampionStatInfo[]`
@@ -474,7 +474,7 @@ Returns:
 
 Parameters:
 
-`1. string teamId | The team ID, the invitation comes from`
+`1. String teamId | The team ID, the invitation comes from`
 
 Returns: 
 `null`
@@ -573,7 +573,7 @@ Returns:
 Parameters:
 `1. double GameMode | The game mode being used (61)`
 
-`2. string GroupFinderUUID | The generated UUID of the group finder lobby`
+`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
 
 Returns:
 `LobbyStatus`
@@ -593,7 +593,7 @@ Returns:
 Parameters:
 `1. double ??? | ???`
 
-`2. string Difficulty | ???`
+`2. String Difficulty | ???`
 
 Returns:
 `LobbyStatus`
@@ -677,7 +677,7 @@ Returns:
 Parameters:
 `1. double GameId | The gameId of the custom game you are joining`
 
-`2. string Password | Password of the custom game you are joining. null if empty`
+`2. String Password | Password of the custom game you are joining. null if empty`
 
 Returns:
 `null`
@@ -688,7 +688,7 @@ Returns:
 Parameters:
 `1. double GameId | The gameId of the custom game you are spectating`
 
-`2. string Password | Password of the custom game you are spectating. null if empty`
+`2. String Password | Password of the custom game you are spectating. null if empty`
 
 Returns:
 `null`
@@ -752,7 +752,7 @@ Returns:
 Parameters:
 `1. double GameID | The Game ID`
 
-`2. string Argument | The argument to be passed`
+`2. String Argument | The argument to be passed`
 
 Returns:
 `null`
@@ -763,7 +763,7 @@ Returns:
 Parameters:
 `1. double GameID | The game ID`
 
-`2. string GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
+`2. String GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
 
 `3. int PickTurn | The current pick turn`
 
@@ -814,7 +814,7 @@ Returns:
 **attemptTrade***
 
 Parameters:
-`1. string Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
+`1. String Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
 
 `2. int ChampionID | The champion ID that you are attempting/accepting to trade/trade with`
 
