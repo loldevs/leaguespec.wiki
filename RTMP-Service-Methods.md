@@ -1,5 +1,20 @@
 This is a (probably incomplete) list of the service methods of LoL's RTMP Server.
 
+##Types
+
+Here is a list of some Parameter types which are commonly used on this page.
+
+All types that are not on this list are League of Legends specific classes, that can be found in another article(Soon™)
+
+|Type    |Description|
+|--------|-----------|
+|double  |IEEE754 64-Bit double precision floating point number|
+|int     |32-bit signed integer|
+|uint    |32-bit unsigned integer|
+|boolean |true or false|
+|String  |UTF8 encoded string|
+|null    |nothing|
+
 ## LoginService
 
 ###Methods
@@ -25,22 +40,22 @@ Returns:
 
 Parameters:
 
-`1. Int32 AccountId | An Account ID`
+`1. int AccountId | An Account ID`
 
 `2. String SessionToken | The current users SessionToken`
 
-`3. Int32 HeartbeatCount | Incrementing count of amount of beats`
+`3. int HeartbeatCount | Incrementing count of amount of beats`
 
 `4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss 'GMT-0700' format`
 
 Returns: 
-`string`
+`String`
 ***
 
 **getStoreUrl**
 
 Returns: 
-`string`
+`String`
 ***
 
 ## AccountService
@@ -54,7 +69,7 @@ Returns:
 **getAccountStateForCurrentSession**
 
 Returns: 
-`string`
+`String`
 ***
 
 ## ClientFacadeService
@@ -100,9 +115,9 @@ Parameters:
 
 `1. String  Preference_Key | The key that is being retrieved`
 
-`2. Double  ??? | ???`
+`2. double  ??? | ???`
 
-`3. Boolean ??? | ???`
+`3. boolean ??? | ???`
 
 Returns: 
 `???`
@@ -124,7 +139,7 @@ Parameters:
 
 `1. String  ??? | ???`
 
-`2. Double  ??? | ???`
+`2. double  ??? | ???`
 
 Returns: 
 `???`
@@ -143,7 +158,7 @@ Returns:
 
 Parameters:
 
-`1. Double  ??? | ???`
+`1. double  ??? | ???`
 
 Returns: 
 `???`
@@ -153,7 +168,7 @@ Returns:
 
 Parameters:
 
-`1. Double  summonerId | A Summoner ID`
+`1. double  summonerId | A Summoner ID`
 
 Returns: 
 `SummonerRuneInventory`
@@ -171,7 +186,8 @@ Returns:
 ***getSpellBook***
 
 Parameters:
-`1. Double SummonerId | A summoner ID`
+
+`1. double SummonerId | A summoner ID`
 
 Returns:
 `SpellbookDTO`
@@ -189,6 +205,7 @@ Returns:
 ***saveMasteryBook***
 
 Parameters:
+
 `1. MasteryBookDTO MasteryBookPage | The set of mastery pages you want to save to server`
 
 Returns:
@@ -212,7 +229,8 @@ Returns:
 ***getAllSummonerDataByAccount***
 
 Parameters:
-`1. Double AccountId | An account ID`
+
+`1. double AccountId | An account ID`
 
 Returns:
 `AllSummonerData`
@@ -230,7 +248,8 @@ Returns:
 ***getAllPublicSummonerDataByAccount***
 
 Parameters:
-`1. Double AccountId | An account ID`
+
+`1. double AccountId | An account ID`
 
 Returns:
 `AllPublicSummonerDataDTO`
@@ -239,16 +258,18 @@ Returns:
 ***getSummonerInternalNameByName***
 
 Parameters:
+
 `1. String Summoner_Name | The name of a summoner`
 
 Returns:
-`string`
+`String`
 ***
 
 ***updateProfileIconId***
 
 Parameters:
-`1. Int32 IconId | An icon ID`
+
+`1. int IconId | An icon ID`
 
 Returns:
 `null`
@@ -257,7 +278,7 @@ Returns:
 ***getSummonerNames***
 
 Parameters:
-`1. Double[] Summoner_IDs | An array of summoner IDs`
+`1. double[] Summoner_IDs | An array of summoner IDs`
 
 Returns:
 `String[]`
@@ -313,11 +334,11 @@ Returns:
 
 Parameters:
 
-`1. Double  accountId | An account ID`
+`1. double  accountId | An account ID`
 
 `2. String  queue     | A Queue name`
 
-`3. Int season        | The season`
+`3. int season        | The season`
 
 Returns: 
 `AggregatedStats`
@@ -339,7 +360,7 @@ Parameters:
 
 `1. TeamId teamId | A Team ID`
 
-`2. Double gameId | A game ID`
+`2. double gameId | A game ID`
 
 Returns: 
 `EndOfGameStats`
@@ -349,9 +370,9 @@ Returns:
 
 Parameters:
 
-`1. Double accountId | An account ID`
+`1. double accountId | An account ID`
 
-`2. Int    season    | The season`
+`2. int    season    | The season`
 
 Returns: 
 `PlayerLifetimeStats`
@@ -361,9 +382,9 @@ Returns:
 
 Parameters:
 
-`1. Double accountId | An account ID`
+`1. double accountId | An account ID`
 
-`2. Int    season    | The season`
+`2. int    season    | The season`
 
 Returns: 
 `PlayerLifetimeStats`
@@ -373,7 +394,7 @@ Returns:
 
 Parameters:
 
-`1. Double accountId | An account ID`
+`1. double accountId | An account ID`
 
 Returns: 
 `RecentGames`
@@ -383,7 +404,7 @@ Returns:
 
 Parameters:
 
-`1. Double accountId | An account ID`
+`1. double accountId | An account ID`
 
 `2. String gameMode  | A game mode("CLASSIC","ODIN","ARAM")`
 
@@ -423,7 +444,7 @@ Returns:
 
 Parameters:
 
-`1. Double queueId | A queue ID`
+`1. double queueId | A queue ID`
 
 Returns:
 `QueueInfo`
@@ -462,14 +483,14 @@ Parameters:
 `1. String teamId | The team ID, the invitation comes from`
 
 Returns: 
-`void`
+`null`
 ***
 
 **cancelFromQueueIfPossible**
 
 Parameters:
 
-`1. Double summonerId | A summoner ID`
+`1. double summonerId | A summoner ID`
 
 Returns: 
 `boolean`
@@ -530,7 +551,8 @@ Returns:
 ***getSummonerIconInventory***
 
 Parameters:
-`1. Double SummonerId | A summoner ID`
+
+`1. double SummonerId | A summoner ID`
 
 Returns:
 `SummonerIconInventoryDTO`
@@ -565,9 +587,10 @@ Returns:
 ***joinGame***
 
 Parameters:
-`1. Double GameId | The gameId of the custom game you are joining`
 
-`2. string Password | Password of the custom game you are joining. null if empty`
+`1. double GameId | The gameId of the custom game you are joining`
+
+`2. String Password | Password of the custom game you are joining. null if empty`
 
 Returns:
 `null`
@@ -576,9 +599,10 @@ Returns:
 ***observeGame***
 
 Parameters:
-`1. Double GameId | The gameId of the custom game you are spectating`
 
-`2. string Password | Password of the custom game you are spectating. null if empty`
+`1. double GameId | The gameId of the custom game you are spectating`
+
+`2. String Password | Password of the custom game you are spectating. null if empty`
 
 Returns:
 `null`
@@ -587,28 +611,31 @@ Returns:
 ***switchTeams***
 
 Parameters:
-`1. Double GameId | The gameId of the current custom game`
+
+`1. double GameId | The gameId of the current custom game`
 
 Returns:
-`bool`
+`boolean`
 ***
 
 ***switchPlayerToObserver***
 
 Parameters:
-`1. Double GameId | The gameId of the current custom game`
+
+`1. double GameId | The gameId of the current custom game`
 
 Returns:
-`bool`
+`boolean`
 ***
 
 ***switchObserverToPlayer***
 
 Parameters:
-`1. Double GameId | The gameId of the current custom game`
+
+`1. double GameId | The gameId of the current custom game`
 
 Returns:
-`bool`
+`boolean`
 ***
 
 ***quitGame***
@@ -620,6 +647,7 @@ Returns:
 ***createPracticeGame***
 
 Parameters:
+
 `1. PracticeGameConfig CustomGameConfig | The configuration for the custom game`
 
 Returns:
@@ -629,9 +657,10 @@ Returns:
 ***startChampionSelection***
 
 Parameters:
-`1. Double GameId | The game id of the custom game`
 
-`2. Double OptomisticLock | The optomstic lock (provided by GameDTO)`
+`1. double GameId | The game id of the custom game`
+
+`2. double OptomisticLock | The optomstic lock (provided by GameDTO)`
 
 Returns:
 `StartChampSelectDTO`
@@ -640,7 +669,8 @@ Returns:
 ***setClientReceivedGameMessage***
 
 Parameters:
-`1. Double GameID | The Game ID`
+
+`1. double GameID | The Game ID`
 
 `2. String Argument | The argument to be passed`
 
@@ -651,11 +681,12 @@ Returns:
 ***getLatestGameTimerState***
 
 Parameters:
-`1. Double GameID | The game ID`
+
+`1. double GameID | The game ID`
 
 `2. String GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
 
-`3. Int32 PickTurn | The current pick turn`
+`3. int PickTurn | The current pick turn`
 
 Returns:
 `GameDTO`
@@ -664,9 +695,10 @@ Returns:
 ***selectSpells***
 
 Parameters:
-`1. Int32 SpellOne | Id of the first spell`
 
-`2. Int32 SpellTwo | Id of the second spell`
+`1. int SpellOne | Id of the first spell`
+
+`2. int SpellTwo | Id of the second spell`
 
 Returns:
 `null`
@@ -686,11 +718,12 @@ Returns:
 **attemptTrade***
 
 Parameters:
+
 `1. String Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
 
-`2. Int32 ChampionID | The champion ID that you are attempting/accepting to trade/trade with`
+`2. int ChampionID | The champion ID that you are attempting/accepting to trade/trade with`
 
-`3. Boolean IsAcceptingTrade | True -> If you are accepting a trade from another summoner | False -> If you are sending a trade to a summoner`
+`3. boolean IsAcceptingTrade | True -> If you are accepting a trade from another summoner | False -> If you are sending a trade to a summoner`
 
 Returns:
 `null`
