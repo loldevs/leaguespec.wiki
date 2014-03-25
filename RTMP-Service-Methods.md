@@ -406,6 +406,126 @@ Returns:
 `ChampionStatInfo[]`
 ***
 
+## lcdsServiceProxy
+
+###Methods
+|Service Name              |Method Name                   |Number of Parameters|
+|--------------------------|------------------------------|--------------------| 
+|lcdsServiceProxy          |createGroupFinderLobby        |2                   |
+|lcdsServiceProxy          |call                          |4                   |
+|lcdsServiceProxy          |    *acceptCandidateV2        |1                   |
+|lcdsServiceProxy          |    *createGroupV3            |1                   |
+|lcdsServiceProxy          |    *declineCandidateV2       |1                   |
+|lcdsServiceProxy          |    *retrieveFeatureToggles   |0                   |
+|lcdsServiceProxy          |    *pickChampionV2           |1                   |
+|lcdsServiceProxy          |    *specifyAdvertisedRoleV1  |2                   |
+|lcdsServiceProxy          |    *specifyPositionV2        |2                   |
+|lcdsServiceProxy          |    *specifyRoleV2            |2                   |
+|lcdsServiceProxy          |    *startGroupBuildingPhaseV1|0                   |
+|lcdsServiceProxy          |    *startMatchmakingPhaseV1  |0                   |
+|lcdsServiceProxy          |    *retrievePlayerInfoV3     |1                   |
+|lcdsServiceProxy          |    *startSoloSpecPhaseV2     |0                   |
+
+###Method details
+***createGroupFinderLobby***
+
+Parameters:
+`1. double ??? | ???`
+
+`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
+
+Returns:
+`LobbyStatus`
+
+***
+
+***call***
+
+Parameters:
+`1. String GroupFinderUUID | The generated UUID of the group finder lobby`
+
+`2. String GameMode | The game mode (usually "cap")`
+
+`3. String ProcedureCall | The procedure to call`
+
+`4. String Parameters | The parameters to pass in JSON encoded format`
+
+Returns:
+`null`
+***
+
+_All calls below here in the **lcdsServiceProxy** section are sent through the **call** method. None of them return values through the call but through the **cn** channel._
+
+***acceptCandidateV2***
+
+Parameters:
+`1. double slotId | The location of the candidate you want to accept`
+***
+
+***createGroupV3***
+
+Parameters:
+`1. double queueId | The queue you want to queue up for`
+***
+
+***declineCandidateV2***
+
+Parameters:
+`1. double SlotId | The location of the candidate you want to decline`
+***
+
+***retrieveFeatureToggles***
+
+***
+
+***pickChampionV2***
+
+Parameters:
+`1. double ChampionId | The champion you want to queue up with`
+***
+
+***specifyAdvertisedRoleV1***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double advertisedRole | The role you want in that slot`
+***
+
+***specifyPositionV2***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double position | The position you want in that slot`
+***
+
+***specifyPositionV2***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double role | The role you want in that slot`
+***
+
+***startGroupBuildingPhaseV1***
+
+***
+
+***startMatchmakingPhaseV1***
+
+***
+
+***retrievePlayerInfoV3***
+
+Parameters:
+`1. Double queueId | The queue id`
+***
+
+***startSoloSpecPhaseV2***
+
+***
+
 ## MatchmakerService
 
 ###Methods
