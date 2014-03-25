@@ -1,4 +1,4 @@
-This is a (probably incomplete) list of the service methods of LoL's RTMP Server.
+This is a (probably incomplete) list of the service methods of LoL's RTMP Server. All calls are sent to the destination `my-rtmps`.
 
 ##Types
 
@@ -49,7 +49,7 @@ Parameters:
 `4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss 'GMT-0700' format`
 
 Returns: 
-`String`
+`string`
 ***
 
 **getStoreUrl**
@@ -137,7 +137,7 @@ Returns:
 
 Parameters:
 
-`1. String  ??? | ???`
+`1. string  ??? | ???`
 
 `2. double  ??? | ???`
 
@@ -186,7 +186,6 @@ Returns:
 ***getSpellBook***
 
 Parameters:
-
 `1. double SummonerId | A summoner ID`
 
 Returns:
@@ -205,7 +204,6 @@ Returns:
 ***saveMasteryBook***
 
 Parameters:
-
 `1. MasteryBookDTO MasteryBookPage | The set of mastery pages you want to save to server`
 
 Returns:
@@ -229,7 +227,6 @@ Returns:
 ***getAllSummonerDataByAccount***
 
 Parameters:
-
 `1. double AccountId | An account ID`
 
 Returns:
@@ -239,7 +236,7 @@ Returns:
 ***getSummonerByName***
 
 Parameters:
-`1. String Summoner_Name | The name of a summoner`
+`1. string Summoner_Name | The name of a summoner`
 
 Returns:
 `PublicSummoner`
@@ -248,7 +245,6 @@ Returns:
 ***getAllPublicSummonerDataByAccount***
 
 Parameters:
-
 `1. double AccountId | An account ID`
 
 Returns:
@@ -258,17 +254,15 @@ Returns:
 ***getSummonerInternalNameByName***
 
 Parameters:
-
-`1. String Summoner_Name | The name of a summoner`
+`1. string Summoner_Name | The name of a summoner`
 
 Returns:
-`String`
+`string`
 ***
 
 ***updateProfileIconId***
 
 Parameters:
-
 `1. int IconId | An icon ID`
 
 Returns:
@@ -336,7 +330,7 @@ Parameters:
 
 `1. double  accountId | An account ID`
 
-`2. String  queue     | A Queue name`
+`2. string  queue     | A Queue name`
 
 `3. int season        | The season`
 
@@ -406,7 +400,7 @@ Parameters:
 
 `1. double accountId | An account ID`
 
-`2. String gameMode  | A game mode("CLASSIC","ODIN","ARAM")`
+`2. string gameMode  | A game mode("CLASSIC","ODIN","ARAM")`
 
 Returns: 
 `ChampionStatInfo[]`
@@ -480,7 +474,7 @@ Returns:
 
 Parameters:
 
-`1. String teamId | The team ID, the invitation comes from`
+`1. string teamId | The team ID, the invitation comes from`
 
 Returns: 
 `null`
@@ -551,11 +545,103 @@ Returns:
 ***getSummonerIconInventory***
 
 Parameters:
-
 `1. double SummonerId | A summoner ID`
 
 Returns:
 `SummonerIconInventoryDTO`
+***
+
+## lcdsGameInvitationService
+
+###Methods
+|Service Name              |Method Name                 |Number of Parameters|
+|--------------------------|----------------------------|--------------------| 
+|lcdsGameInvitationService |createGroupFinderLobby      |2                   |
+|lcdsGameInvitationService |createArrangedTeamLobby     |1                   |
+|lcdsGameInvitationService |createArrangedBotTeamLobby  |2                   |
+|lcdsGameInvitationService |getLobbyStatus              |0                   |
+|lcdsGameInvitationService |getPendingInvitations       |0                   |
+|lcdsGameInvitationService |grantInvitePrivileges       |1                   |
+|lcdsGameInvitationService |invite                      |1                   |
+|lcdsGameInvitationService |leave                       |0                   |
+|lcdsGameInvitationService |transferOwnership           |1                   |
+
+##Method details
+
+***createGroupFinderLobby***
+
+Parameters:
+`1. double GameMode | The game mode being used (61)`
+
+`2. string GroupFinderUUID | The generated UUID of the group finder lobby`
+
+Returns:
+`LobbyStatus`
+***
+
+***createArrangedTeamLobby***
+
+Parameters:
+`1. double QueueId | A queue Id`
+
+Returns:
+`LobbyStatus`
+***
+
+***createArrangedBotTeamLobby***
+
+Parameters:
+`1. double ??? | ???`
+
+`2. string Difficulty | ???`
+
+Returns:
+`LobbyStatus`
+***
+
+***getLobbyStatus***
+
+Returns:
+`LobbyStatus`
+***
+
+***getPendingInvitations***
+
+Returns:
+`???[]`
+***
+
+***grantInvitePrivileges***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***transferOwnership***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***invite***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***leave***
+
+Returns:
+`null`
 ***
 
 ## GameService
@@ -575,6 +661,8 @@ Returns:
 |gameService      |setClientReceivedGameMessage|2                   |
 |gameService      |getLatestGameTimerState     |3                   |
 |gameService      |selectSpells                |2                   |
+|gameService      |acceptPoppedGame            |1                   |
+|gameService      |createTutorialGame          |1                   |
 
 ###Methods
 
@@ -587,10 +675,9 @@ Returns:
 ***joinGame***
 
 Parameters:
-
 `1. double GameId | The gameId of the custom game you are joining`
 
-`2. String Password | Password of the custom game you are joining. null if empty`
+`2. string Password | Password of the custom game you are joining. null if empty`
 
 Returns:
 `null`
@@ -599,10 +686,9 @@ Returns:
 ***observeGame***
 
 Parameters:
-
 `1. double GameId | The gameId of the custom game you are spectating`
 
-`2. String Password | Password of the custom game you are spectating. null if empty`
+`2. string Password | Password of the custom game you are spectating. null if empty`
 
 Returns:
 `null`
@@ -611,31 +697,28 @@ Returns:
 ***switchTeams***
 
 Parameters:
-
 `1. double GameId | The gameId of the current custom game`
 
 Returns:
-`boolean`
+`bool`
 ***
 
 ***switchPlayerToObserver***
 
 Parameters:
-
 `1. double GameId | The gameId of the current custom game`
 
 Returns:
-`boolean`
+`bool`
 ***
 
 ***switchObserverToPlayer***
 
 Parameters:
-
-`1. double GameId | The gameId of the current custom game`
+`1. Double GameId | The gameId of the current custom game`
 
 Returns:
-`boolean`
+`bool`
 ***
 
 ***quitGame***
@@ -647,7 +730,6 @@ Returns:
 ***createPracticeGame***
 
 Parameters:
-
 `1. PracticeGameConfig CustomGameConfig | The configuration for the custom game`
 
 Returns:
@@ -657,7 +739,6 @@ Returns:
 ***startChampionSelection***
 
 Parameters:
-
 `1. double GameId | The game id of the custom game`
 
 `2. double OptomisticLock | The optomstic lock (provided by GameDTO)`
@@ -669,10 +750,9 @@ Returns:
 ***setClientReceivedGameMessage***
 
 Parameters:
-
 `1. double GameID | The Game ID`
 
-`2. String Argument | The argument to be passed`
+`2. string Argument | The argument to be passed`
 
 Returns:
 `null`
@@ -681,10 +761,9 @@ Returns:
 ***getLatestGameTimerState***
 
 Parameters:
-
 `1. double GameID | The game ID`
 
-`2. String GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
+`2. string GameState | "TERMINATED", "TERMINATED_IN_ERROR", "PRE_CHAMP_SELECT", "CHAMP_SELECT", "POST_CHAMP_SELECT", "START_REQUESTED"`
 
 `3. int PickTurn | The current pick turn`
 
@@ -695,13 +774,30 @@ Returns:
 ***selectSpells***
 
 Parameters:
-
 `1. int SpellOne | Id of the first spell`
 
 `2. int SpellTwo | Id of the second spell`
 
 Returns:
 `null`
+***
+
+***acceptPoppedGame***
+
+Parameters:
+`1. boolean Accept | If accepting queue or not`
+
+Returns:
+`null`
+***
+
+***createTutorialGame***
+
+Parameters:
+`1. double ??? | ???`
+
+Returns:
+`GameDTO`
 ***
 
 ## LcdsChampionTradeService
@@ -718,8 +814,7 @@ Returns:
 **attemptTrade***
 
 Parameters:
-
-`1. String Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
+`1. string Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
 
 `2. int ChampionID | The champion ID that you are attempting/accepting to trade/trade with`
 
