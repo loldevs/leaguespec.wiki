@@ -5,6 +5,7 @@ Come visit us on IRC: `##loldev` (freenode)
 ## PVP.Net Lobby Client
 
  * [Chat](./XMPP)
+ * [RTMPS Methods](./RTMP-Service-Methods)
 
 ## Spectating
 
