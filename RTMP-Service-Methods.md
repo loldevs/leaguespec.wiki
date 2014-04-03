@@ -426,6 +426,8 @@ Returns:
 |lcdsServiceProxy          |    *retrievePlayerInfoV3     |1                   |
 |lcdsServiceProxy          |    *startSoloSpecPhaseV2     |0                   |
 
+UUID is generated in `ClientLibCommon|com.riotgames.platform.common.utils.GUID`
+
 ###Method details
 ***createGroupFinderLobby***
 
