@@ -785,6 +785,7 @@ Returns:
 |gameService      |selectSpells                |2                   |
 |gameService      |acceptPoppedGame            |1                   |
 |gameService      |createTutorialGame          |1                   |
+|gameService      |retrieveInProgressSpectatorGameInfo|1                   |
 
 ###Methods
 
@@ -920,6 +921,15 @@ Parameters:
 
 Returns:
 `GameDTO`
+***
+
+***retrieveInProgressSpectatorGameInfo***
+
+Parameters:
+`1. String Summoner_Name | The name of a summoner`
+
+Returns:
+`PlatformGameLifecycleDTO`
 ***
 
 ## LcdsChampionTradeService
