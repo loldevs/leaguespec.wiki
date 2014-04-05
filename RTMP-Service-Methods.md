@@ -197,9 +197,19 @@ Returns:
 ###Methods
 |Service Name           |Method Name         |Number of Parameters|
 |-----------------------|--------------------|--------------------| 
+|masteryBookService     |getMasteryBook      |1                   |
 |masteryBookService     |saveMasteryBook     |1                   |
 
 ###Method details
+
+***getMasteryBook***
+
+Parameters:
+`1. double SummonerId | A summoner ID`
+
+Returns:
+`MasteryBookDTO`
+***
 
 ***saveMasteryBook***
 
