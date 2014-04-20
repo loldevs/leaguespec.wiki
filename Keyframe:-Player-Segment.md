@@ -317,7 +317,7 @@ D1 07 00 00
 ```
 
 - Represents the **cooldown timer** for each item as a float in seconds. 
-- **1.0** seems to mean "item ready"
+- **-1.0** seems to mean "item ready"
 
 # Unknown data
 
@@ -391,6 +391,9 @@ AD 6A BA 44  // 1491.333618
 00 00 00 00  // 0
 00 00
 ```
+
+- This section actually seems to have constant length of ``0x130``
+  - In some cases, there seems to be some very short sections before or after it
 
 ## Header:
 
