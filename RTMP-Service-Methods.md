@@ -382,18 +382,6 @@ Returns:
 `PlayerLifetimeStats`
 ***
 
-**retrievePlayerStatsByAccountId**
-
-Parameters:
-
-`1. double accountId | An account ID`
-
-`2. int    season    | The season`
-
-Returns: 
-`PlayerLifetimeStats`
-***
-
 **getRecentGames**
 
 Parameters:
