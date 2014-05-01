@@ -58,6 +58,8 @@ Returns:
 
 Returns: 
 `String`
+
+Note: add the parameter "lang" in the returned URL to change the store language. Lang must be to ISO format, example "fr_FR, en_US, ..." : `...&lang=fr_FR`
 ***
 
 ## AccountService
