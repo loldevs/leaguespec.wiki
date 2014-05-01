@@ -51,7 +51,7 @@ Parameters:
 `4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss, connected user GMT format (examples : "GMT-0700" or "GMT+0200")`
 
 Returns: 
-`Integer` `???`
+`Integer as String` `???`
 ***
 
 **getStoreUrl**
