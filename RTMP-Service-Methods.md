@@ -38,6 +38,8 @@ Returns:
 
 **performLCDSHeartBeat**
 
+Periodically called every 2 minutes.
+
 Parameters:
 
 `1. int AccountId | An Account ID`
@@ -46,10 +48,10 @@ Parameters:
 
 `3. int HeartbeatCount | Incrementing count of amount of beats`
 
-`4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss 'GMT-0700' format`
+`4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss, connected user GMT format (examples : "GMT-0700" or "GMT+0200")`
 
 Returns: 
-`String`
+`Integer` `???`
 ***
 
 **getStoreUrl**
