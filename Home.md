@@ -11,7 +11,7 @@ Come visit us on IRC: `##loldev` (freenode)
 
  * [REST Service](./REST-Service)
 
-### Data Structure
+### Data Structure (deprecated as of patch 4.8)
  * [Keyframe Specification](./Keyframe-Specification)
    * [Player Segment](./Keyframe:-Player-Segment)
    * [Turret Segment](./Keyframe:-Turret-Segment)
