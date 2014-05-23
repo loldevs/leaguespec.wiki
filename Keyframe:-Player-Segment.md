@@ -17,14 +17,14 @@
     - [Header](#wiki-header-2)
     - **9** [Item entries](#wiki-item-entry)
     - **9** [Item cooldown](#wiki-item-cooldown)
-  - `deprecated v.4.8.x` [Unknown data](#wiki-unknown-data-1)
+  - [Unknown data](#wiki-unknown-data-1)
     - [Header](#wiki-header-3)  
-    - `deprecated v.4.8.x` [Assists](#wiki-assists)  
-    - `deprecated v.4.8.x` [Kills](#wiki-kills)  
-    - `deprecated v.4.8.x` [Total gold earned](#wiki-total-gold-earned)  
-    - `deprecated v.4.8.x` [Total gold spent](#wiki-total-gold-spent)  
-    - `deprecated v.4.8.x` [Minions slain](#wiki-minions-slain)  
-    - `deprecated v.4.8.x` [Deaths](#wiki-deaths)  
+    - [Assists](#wiki-assists)  
+    - [Kills](#wiki-kills)  
+    - [Total gold earned](#wiki-total-gold-earned)  
+    - [Total gold spent](#wiki-total-gold-spent)  
+    - [Minions slain](#wiki-minions-slain)  
+    - [Deaths](#wiki-deaths)  
   - [Abilities](#wiki-abilities)
     - [Header](#wiki-header-4)
     - [Ability entities](#wiki-ability-entry)
@@ -33,7 +33,8 @@
   - [Footer](#wiki-footer)
 
 # Notes
-- Offsets are relative to their parent sections/segments
+- Offsets are relative to their parent sections/segments.
+- **Patch 4.8**: this patch introduce a new item (10th).
 
 # Header
 
@@ -264,7 +265,7 @@ To get the **talentId** from this entry, one can use this formula:
 
 - **offset:** ``0x09``
 - **length:** ``0x07``
-- **quantity:** 9
+- **quantity:** 10
 
 ```
 ++ ++ 00 00             // Item ID
@@ -273,8 +274,8 @@ To get the **talentId** from this entry, one can use this formula:
 !!                      // Charges
 ```
 
-- **Index** refers to the slot in which the item is placed, ranging from ``0x00`` to ``0x08``
-- 8th and 9th item entries are always the same
+- **Index** refers to the slot in which the item is placed, ranging from ``0x00`` to ``0x09``
+- 8th, 9th and 10th item entries are always the same
 
 **8th:**
 
@@ -296,11 +297,20 @@ D1 07 00 00
 00
 ```
 
+**10th:**
+
+```
+00 00 00 00
+09
+00
+00
+```
+
 ## Item cooldown
 
 - **offset:** ``0x46``
 - **length:** ``0x04``
-- **quantity:** 9
+- **quantity:** 10
 
 **Example:**
 
@@ -308,6 +318,7 @@ D1 07 00 00
 00 00 80 BF   // -1.0
 00 0E 8E 40   // 4.44 Secounds
 00 00 80 BF 
+00 00 80 BF
 00 00 80 BF
 00 00 80 BF
 00 00 80 BF
