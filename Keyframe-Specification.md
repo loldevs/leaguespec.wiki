@@ -17,10 +17,10 @@ XX 02 00 00
 
  * There is one player segment for each player in game.
 
-Refer to [Keyframe: Player Segment](./Keyframe:-Player-Segment)
+Refer to [Keyframe: Player Segment](./Keyframe-Player-Segment)
 
 # Turret Segment
 
  * There is one turret segment for each standing turret.
 
-Refer to [Keyframe: Turret Segment](./Keyframe:-Turret-Segment)
+Refer to [Keyframe: Turret Segment](./Keyframe-Turret-Segment)
