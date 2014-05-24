@@ -13,8 +13,8 @@ Come visit us on IRC: `##loldev` (freenode)
 
 ### Data Structure
  * [Keyframe Specification](./Keyframe-Specification)
-   * [Player Segment](./Keyframe:-Player-Segment)
-   * [Turret Segment](./Keyframe:-Turret-Segment)
+   * [Player Segment](./Keyframe-Player-Segment)
+   * [Turret Segment](./Keyframe-Turret-Segment)
  * [Chunk Specification](./Chunk-Specification)
 
 ## License ![cc-by-sa](http://i.creativecommons.org/l/by-sa/3.0/88x31.png) more information : [licence.txt](https://github.com/loldevs/leaguespec/blob/master/license.txt)
