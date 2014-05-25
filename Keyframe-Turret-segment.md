@@ -68,7 +68,7 @@
 - **offset:** ``0x4E``
 - **length:** ``0x46``
 
-- This section is similar to corresponding section in [Player Segments](./Keyframe:-Player-Segment#wiki-items)
+- This section is similar to corresponding section in [Player Segments](./Keyframe-Player-Segment#wiki-items)
 
 ## Header 
 
