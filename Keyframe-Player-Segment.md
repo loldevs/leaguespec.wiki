@@ -503,6 +503,13 @@ F3 00 03
 
 - the ```XX XX XX XX``` is a float
 
+**33**:
+```
+33 61 02 61 44 20
+```
+
+- not sure if it's always the same
+
 With the last ability always ending in
 ```
 B3 00 09
