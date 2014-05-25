@@ -258,8 +258,10 @@ To get the **talentId** from this entry, one can use this formula:
 - **length:** ``0x09``
 
 ```
-1E XX B3 00 65 FE 00 0C 01
+1E XX B3 !! 70 FE 00 0C 01
 ```
+
+* **Marker #1** : can be `0x00` or `0x01`
 
 ## Item Entry
 
