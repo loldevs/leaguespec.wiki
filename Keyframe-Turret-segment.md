@@ -17,11 +17,11 @@
 # Header
 
 - **offset:** ``0x00``
-- **length:** ``0x09`` or ``0x0D``
+- **length:** ``0x09`` or ``0x06``
 
 ```
 !! 00 4A 9C                  // Marker #1
-++ ++ ++ 40                  // Base entity ID 
+++ ++ ++ 40                  // Base entity ID, only for the first turret
 ++ ++ ++ 40                  // Entity ID
 40
 ```
