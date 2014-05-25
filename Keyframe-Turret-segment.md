@@ -17,16 +17,17 @@
 # Header
 
 - **offset:** ``0x00``
-- **length:** ``0x09`` or ``0x06``
+- **length:** ``0x09`` or ``0x0D``
 
 ```
-!! 00 4A 9C                  // Marker #1
+!! !! 4A 9C                  // Marker #1 & #2
 ++ ++ ++ 40                  // Base entity ID, only for the first turret
 ++ ++ ++ 40                  // Entity ID
 40
 ```
 
 - **Marker #1** is ``0x93`` for first turret and ``0xB3`` for any other
+- **Marker #2** is `0x00` or `0x01`
 - **Base entity ID** is only present for first turret
   - This might mark the **Entity ID** offset for turrets
 - **Entity ID ** is incremented in the order which turrets are in the file
