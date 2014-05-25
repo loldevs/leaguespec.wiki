@@ -44,6 +44,9 @@
 34 02 FE FF  FF FF 8C E3  BE 77 65 8E  04 77 F8 90
 ```
 
+**Turret_T1...** or **Turret_OrderTurretShrine_A** is for blue team  
+**Turret_T2...** or **Turret_ChaosTurretShrine_A** is for purple team
+
 - bytes after first ``0x00`` byte are meaningless
 
 # Interesting bytes
