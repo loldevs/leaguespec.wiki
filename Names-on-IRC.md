@@ -6,3 +6,4 @@ This page should have been created a long time ago. People tend to use different
 | themasch               | masch                  |
 | frostycpu              | antropod               |
 | Nicka101               | Nicka101               |
+| Snowl                  | Snowl                  |
