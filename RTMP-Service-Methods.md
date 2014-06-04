@@ -107,9 +107,9 @@ Returns:
 ###Methods
 |Service Name           |Method Name         |Number of Parameters|
 |-----------------------|--------------------|--------------------| 
-|playerPreferenceService|loadPreferencesByKey|3                   |
-|playerPreferenceService|savePreferences     |1                   |
-|playerPreferenceService|setEnabled          |2                   |
+|playerPreferencesService|loadPreferencesByKey|3                   |
+|playerPreferencesService|savePreferences     |1                   |
+|playerPreferencesService|setEnabled          |2                   |
 
 ###Method details
 
@@ -808,6 +808,8 @@ Returns:
 |gameService      |acceptPoppedGame            |1                   |
 |gameService      |createTutorialGame          |1                   |
 |gameService      |retrieveInProgressSpectatorGameInfo|1                   |
+|gameService      |getSkinUnlockPrice          |1                   |
+|gameService      |unlockSkinsForTeam          |1                   |
 
 ###Methods
 
@@ -952,6 +954,24 @@ Parameters:
 
 Returns:
 `PlatformGameLifecycleDTO`
+***
+
+***getSkinUlnockPrice***
+
+Parameters:
+`1. String currency | The currency (usually "RP")`
+
+Returns:
+`???`
+***
+
+***unlockSkinsForTeam***
+
+Parameters:
+`1. String currency | The currency (usually "RP")`
+
+Returns:
+`???`
 ***
 
 ## LcdsChampionTradeService
