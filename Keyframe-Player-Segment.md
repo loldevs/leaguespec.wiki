@@ -20,7 +20,7 @@
   - [Unknown data](#wiki-unknown-data-1)
     - [Header](#wiki-header-3)  
     - [Assists](#wiki-assists)  
-    - `deprecated` [Kills](#wiki-kills)  
+    - [Kills](#wiki-kills)  
     - [Total gold earned](#wiki-total-gold-earned)  
     - [Total gold spent](#wiki-total-gold-spent)  
     - [Minions slain](#wiki-minions-slain)  
@@ -431,8 +431,6 @@ Integer
 - **length:** ``0x4``
 
 ## Kills
-`deprecated - patch 4.9`
-
 Integer
 - **offset:** ``0x14``
 - **length:** ``0x4``
