@@ -785,7 +785,7 @@ Parameters:
 `1. String Invitation_ID | An invitation ID, looks like INVID158928100`
 
 Returns:
-`LobbyStatus`
+`null`
 ***
 
 ## GameService
