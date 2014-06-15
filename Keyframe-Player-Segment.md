@@ -441,6 +441,8 @@ Float
 - **length:** ``0x4``
 
 ## Total Gold Spent:
+`Sometimes, the total gold spent is greater than the total gold earned, don't know why`
+
 Float
 - **offset:** ``0x34``
 - **length:** ``0x4``
