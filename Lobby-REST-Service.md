@@ -28,7 +28,7 @@ You can add some filters : `?begIndex={start}&endIndex={end}&champion={championI
 **Parameters :**
 * `version` string, the REST version, now : `v1`
 * `region` string, the **spectator** (with the server id at the end) region, like `NA1, EUW1, ...`
-* `gameId` long int, the game id
+* `gameId` long int, the game id, the game must be ended
 
 ## Game timeline
 
@@ -37,7 +37,7 @@ You can add some filters : `?begIndex={start}&endIndex={end}&champion={championI
 **Parameters :**
 * `version` string, the REST version, now : `v1`
 * `region` string, the **spectator** (with the server id at the end) region, like `NA1, EUW1, ...`
-* `gameId` long int, the game id
+* `gameId` long int, the game id, the game must be ended
 
 **Return :**
 All game keyframes, with some data, but spectator keyframes has more data.
