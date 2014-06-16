@@ -15,7 +15,7 @@ This is a (probably incomplete) list of the service methods of LoL's REST servic
 
 **Parameters :**
 * `version` string, the REST version, now : `v1`
-* `region` string, the region unique name, like `NA, EUW, ...`
+* `region` string, the region unique name, like `NA, EUW, ...` _(note that this is the original region of the summoner if the summoner has transferred regions)_
 * `summonerAccountId` string, the summoner account id
 
 **Filter :**
