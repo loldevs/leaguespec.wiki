@@ -250,7 +250,7 @@ To get the **talentId** from this entry, one can use this formula:
 # Items 
 
 - **offset:** ``0x2E3``
-- **length:** ``0x6C``
+- **length:** ``0x77``
 
 ## Header
 
