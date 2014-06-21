@@ -17,14 +17,10 @@
     - [Header](#wiki-header-2)
     - **10** [Item entries](#wiki-item-entry)
     - **10** [Item cooldown](#wiki-item-cooldown)
-  - [Unknown data](#wiki-unknown-data-1)
+  - [Player data](#wiki-player-data)
     - [Header](#wiki-header-3)  
-    - [Assists](#wiki-assists)  
-    - [Kills](#wiki-kills)  
-    - [Total gold earned](#wiki-total-gold-earned)  
-    - [Total gold spent](#wiki-total-gold-spent)  
-    - [Minions slain](#wiki-minions-slain)  
-    - [Deaths](#wiki-deaths)  
+    - [Data](#wiki-data)  
+    - [Notes](#wiki-notes-1)  
   - [Abilities](#wiki-abilities)
     - [Header](#wiki-header-4)
     - [Ability entities](#wiki-ability-entry)
@@ -332,83 +328,12 @@ D1 07 00 00
 - Represents the **cooldown timer** for each item as a float in seconds. 
 - **-1.0** seems to mean "item ready"
 
-# Unknown data
+# Player data
 
 - **offset:** ``0x34F``
 - **length:** ``L1`` (variable)
 
-Example:
-
-```
-A3 00 28 01
-00 00 45 00 
-28 01 00 00  // 296
-06 00 00 00  // 6 - assists
-00 00 00 00  // 0
-07 00 00 00  // 7 - kills
-0F 00 00 00  // 15
-01 00 00 00  // 1
-00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
-F8 26 1C 46  // 9993.742188 - total gold earned
-00 6C 02 46  // 8347 - gold spent
-00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
-00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
-00 00 00 00  // 0
-1F 00 00 00  // 31
-03 00 00 00  // 3
-93 85 30 43  // 176.521774
-03 00 00 00  // 3
-02 00 00 00  // 2
-00 00 00 00  // 0
-CB 0A 26 44  // 664.168640
-08 A0 6C 45  // 3786.001953
-C4 CC 7F 43  // 255.799866
-CC 13 E5 45  // 7330.474609
-17 00 00 00  // 23 - minions
-00 00
-4B 00 00 00  // 75
-05 00 00 00  // 5
-46 00 00 00  // 70
-04 00 00 00  // 4 - deaths
-00 00 00 00  // 0
-8B AA AF 47  // 89941.085938
-48 23 42 46  // 12424.820312
-CF 45 0A 46  // 8849.452148
-00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00
-3E 00 00 00  // 62
-00 00 00 00  // 0
-44 00 00 00  // 68
-09 00 00 00  // 9
-04 00 00 00  // 4
-13 00 00 00  // 13
-00 00 00 00  // 0
-64 00 00 00  // 100
-00 00 00 00  00 00 00 00  00 00 00 00
-7B 7F D4 47  // 108798.960938
-CB 6F 5D 46  // 14171.948242
-EA 77 86 46  // 17211.957031
-B1 09 00 00  // 2481
-CD 04 BE 43  // 380.037506
-18 4B 00 43  // 128.293335
-01 00 00 00  // 1
-00 00 00 00  // 0
-12 80 6B 46  // 15072.017578
-AD 6A BA 44  // 1491.333618
-11 01 81 44  // 1032.033325
-00 00 00 00  // 0
-00 00 00 00  // 0
-00 00 00 00  // 0
-00 00 00 00  // 0
-07 00 00 00  // 7
-00 00 00 00  // 0
-00 00 00 00  // 0
-00 00
-```
-
-- This section actually seems to have constant length of ``0x130``
-  - In some cases, there seems to be some very short sections before or after it
-
-## Header:
+## Header
 
 - **offset:** ``0x00``
 - **length:** ``0x0C`` or ``0x0F``
@@ -420,42 +345,103 @@ A3 00 28 01 00 00 45 00 28 01 00 00
 A3 01 28 01 00 00 45 00 28 01 00 00
 ```
 ```
-23 AA 7F F7 44 28 01 00 00 45 00 28 01 00 00 
+F7 44 28 01 00 00 45 00 28 01 00 00 
 ```
 
 - Further **offsets** will be calculated assuming header length of ``0x0C`` bytes
 
-## Assists
-Integer
-- **offset:** ``0x0C``
-- **length:** ``0x4``
+## Data
 
-## Kills
-Integer
-- **offset:** ``0x14``
-- **length:** ``0x4``
+Offset | Hex | Length | Type | Value | Description | Note
+------------ | ------------- | ------------- | ------------- | ------------- | ------------- | -------------
+0x0C | 06 00 00 00 | 0x04 | integer | 6 | Assists | 
+0x10 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x14 | 07 00 00 00 | 0x04 | integer | 7 | Kills | 
+0x18 | 0F 00 00 00 | 0x04 | integer | 15 | Current killing spree | 
+0x1C | 01 00 00 00 | 0x04 | integer | 1 | Double kills | 
+0x20 | 00 00 00 00 | 0x04 | integer | 0 | Triple kills | 
+0x24 | 00 00 00 00 | 0x04 | integer | 0 | Quadra kills | 
+0x28 | 00 00 00 00 | 0x04 | integer | 0 | Penta kills | 
+0x2C | 00 00 00 00 | 0x04 | integer | 0 | Unreal kills | [view](#wiki-unreal-kills)
+0x30 | F8 26 1C 46 | 0x04 | float | 9993.742188 | Total gold earned
+0x34 | 00 6C 02 46 | 0x04 | float | 8347 | Total gold spent | [view](#wiki-total-gold-spent)
+0x38 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x3C | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x40 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x44 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x48 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x4C | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x50 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x54 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x58 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x5C | 1F 00 00 00 | 0x04 | integer | 31 |  | 
+0x60 | 03 00 00 00 | 0x04 | integer | 3 |  | 
+0x64 | 93 85 30 43 | 0x04 | float | 176.521774 | Largest critical strike | 
+0x68 | 03 00 00 00 | 0x04 | integer | 3 | Largest killing spree | 
+0x6C | 02 00 00 00 | 0x04 | integer | 2 | Largest multi kill | 
+0x70 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x74 | CB 0A 26 44 | 0x04 | float | 664.168640 | Longest time spent living | 
+0x78 | 08 A0 6C 45 | 0x04 | float | 3786.001953 | Total magic damage dealt | 
+0x7C | C4 CC 7F 43 | 0x04 | float | 255.799866 | Magic damage dealt to champion | 
+0x80 | CC 13 E5 45 | 0x04 | float | 7330.474609 | Magical damage taken | 
+0x84 | 17 00 00 00 | 0x04 | integer | 23 | Total minions killed | 
+0x88 | 00 00 | 0x02 | integer | 0 | Padding | 
+0x8A | 4B 00 00 00 | 0x04 | integer | 75 | Total neutral minions killed | 
+0x8E | 05 00 00 00 | 0x04 | integer | 5 | Neutral minnions killed in enemy jungle | 
+0x92 | 46 00 00 00 | 0x04 | integer | 70 | Neutral minions killed in team jungle | 
+0x96 | 04 00 00 00 | 0x04 | integer | 4 | Deaths | 
+0x9A | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x9E | 8B AA AF 47 | 0x04 | float | 89941.085938 | Total physical damage dealt | 
+0xA2 | 48 23 42 46 | 0x04 | float | 12424.820312 | Physical damage dealt to champions | 
+0xA6 | CF 45 0A 46 | 0x04 | float | 8849.452148 | Physical damage taken | 
+0xAA | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xAE | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xB2 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xB6 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xBA | 3E 00 00 00 | 0x04 | integer | 62 |  | 
+0xBE | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xC2 | 44 00 00 00 | 0x04 | integer | 68 |  | 
+0xC6 | 09 00 00 00 | 0x04 | integer | 9 |  | 
+0xCA | 04 00 00 00 | 0x04 | integer | 4 |  | 
+0xCE | 13 00 00 00 | 0x04 | integer | 13 |  | 
+0xD2 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xD6 | 64 00 00 00 | 0x04 | integer | 100 | Team id | [view](#wiki-team-id)
+0xDA | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xDE | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xE2 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xE6 | 7B 7F D4 47 | 0x04 | float | 108798.960938 | Total damage dealt | 
+0xEA | CB 6F 5D 46 | 0x04 | float | 14171.948242 | Total damage dealt to champions | 
+0xEE | EA 77 86 46 | 0x04 | float | 17211.957031 | Total damage taken | 
+0xF2 | B1 09 00 00 | 0x04 | integer | 2481 | Total heal | 
+0xF6 | CD 04 BE 43 | 0x04 | float | 380.037506 | Total time crowd control dealt | 
+0xFA | 18 4B 00 43 | 0x04 | float | 128.293335 | Total time spent dead | 
+0xFE | 01 00 00 00 | 0x04 | integer | 1 | Vision wards bought (green) | 
+0x102 | 00 00 00 00 | 0x04 | integer | 0 | Sight wards bought (pink) | 
+0x106 | 12 80 6B 46 | 0x04 | float | 15072.017578 | Total true damage dealt | 
+0x10A | AD 6A BA 44 | 0x04 | float | 1491.333618 | True damage dealt to champions | 
+0x10E | 11 01 81 44 | 0x04 | float | 1032.033325 | True damage taken | 
+0x112 | 00 00 00 00 | 0x04 | integer | 0 | Turrets destroyed | 
+0x116 | 00 00 00 00 | 0x04 | integer | 0 | Inhibitors destroyed | 
+0x11A | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x11E | 00 00 00 00 | 0x04 | integer | 0 | Wards destroyed | 
+0x122 | 00 00 00 00 | 0x04 | integer | 0 | Wards placed | 
+0x126 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x12A | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x12E | 00 00 | 0x02 | integer | 0 | Padding | 
 
-## Total Gold Earned:
-Float
-- **offset:** ``0x30``
-- **length:** ``0x4``
+- This section actually seems to have constant length of ``0x130``
+  - In some cases, there seems to be some very short sections before or after it
 
-## Total Gold Spent:
-`Sometimes, the total gold spent is greater than the total gold earned, don't know why`
+## Notes
 
-Float
-- **offset:** ``0x34``
-- **length:** ``0x4``
+### Unreal kills
+Need more details on what is meant by "unreal"
 
-## Minions Slain:
-Integer
-- **offset:** ``0x84``
-- **length:** ``0x4``
+### Total gold spent
+Seems to be sometimes unsynchronized, **can be greater than total gold earned**
 
-## Deaths:
-Integer
-- **offset:** ``0x96``
-- **length:** ``0x4``
+### Team id
+Can be `100` for BLUE team or `200` for PURPLE team
 
 ###
 # Abilities
