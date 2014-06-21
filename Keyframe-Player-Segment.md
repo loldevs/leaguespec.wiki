@@ -352,7 +352,7 @@ F7 44 28 01 00 00 45 00 28 01 00 00
 
 ## Data
 
-Offset | Hex | Length | Type | Value | Description | Note
+Offset | Hexadecimal | Length | Type | Value | Description | Note
 ------------ | ------------- | ------------- | ------------- | ------------- | ------------- | -------------
 0x0C | 06 00 00 00 | 0x04 | integer | 6 | Assists | 
 0x10 | 00 00 00 00 | 0x04 | integer | 0 |  | 
