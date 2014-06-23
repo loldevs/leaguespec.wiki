@@ -343,7 +343,7 @@ There are at least 3 possible headers:
 A3 00 !! !! 00 00 45 00 !! 01 00 00
 ```
 **Marker 1:** can be `0x28` or `0x20`  
-**Marker 2:** can be `0x00` or `0x01`
+**Marker 2:** can be `0x00` or `0x01`  
 **Marker 3:** can be `0x28` or `0x20`
 
 ```
