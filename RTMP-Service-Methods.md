@@ -1,6 +1,27 @@
 This is a (probably incomplete) list of the service methods of LoL's RTMP Server. All calls are sent to the destination `my-rtmps`.
 
-##Types
+##Services
+
+- [Login Service](#loginservice)
+- [Account Service](#accountservice)
+- [Client Facade Service](#clientfacadeservice)
+- [Player Preferences Service](#playerpreferencesservice)
+- [Summoner Rune Service](#summonerruneservice)
+- [Spellbook Service](#spellbookservice)
+- [Masterybook Service](#masterybookservice)
+- [Summoner Service](#summonerservice)
+- [Reroll Service](#rerollservice)
+- [Player Stats Service](#playerstatsservice)
+- [Matchmaker Service](#matchmakerservice)
+- [Inventory Service](#inventoryservice)
+- [Summoner Icon Service](#summonericonservice)
+- [Game Service](#gameservice)
+- [Leagues Service](#leaguesservice)
+- [lcds Service Proxy](#lcdsserviceproxy)
+- [lcds Game Invitation Service](#lcdsgameinvitationpservice)
+- [lcds Champion Trade Service](#lcdschampiontradeservice)
+
+##Data Types
 
 Here is a list of some Parameter types which are commonly used on this page.
 
@@ -64,7 +85,7 @@ Note: add the parameter "lang" in the returned URL to change the store language.
 
 ## AccountService
 
-### Methods
+###Methods
 |Service Name       |Method Name                     |Number of Parameters|
 |-------------------|--------------------------------|--------------------| 
 |accountService     |getAccountStateForCurrentSession|0                   |
@@ -313,6 +334,7 @@ Returns:
 Returns: 
 `RollResult`
 ***
+
 ## PlayerStatsService
 
 ###Methods
@@ -406,128 +428,6 @@ Parameters:
 
 Returns: 
 `ChampionStatInfo[]`
-***
-
-## lcdsServiceProxy
-
-###Methods
-|Service Name              |Method Name                   |Number of Parameters|
-|--------------------------|------------------------------|--------------------| 
-|lcdsServiceProxy          |createGroupFinderLobby        |2                   |
-|lcdsServiceProxy          |call                          |4                   |
-|lcdsServiceProxy          |    *acceptCandidateV2        |1                   |
-|lcdsServiceProxy          |    *createGroupV3            |1                   |
-|lcdsServiceProxy          |    *declineCandidateV2       |1                   |
-|lcdsServiceProxy          |    *retrieveFeatureToggles   |0                   |
-|lcdsServiceProxy          |    *pickChampionV2           |1                   |
-|lcdsServiceProxy          |    *specifyAdvertisedRoleV1  |2                   |
-|lcdsServiceProxy          |    *specifyPositionV2        |2                   |
-|lcdsServiceProxy          |    *specifyRoleV2            |2                   |
-|lcdsServiceProxy          |    *startGroupBuildingPhaseV1|0                   |
-|lcdsServiceProxy          |    *startMatchmakingPhaseV1  |0                   |
-|lcdsServiceProxy          |    *retrievePlayerInfoV3     |1                   |
-|lcdsServiceProxy          |    *startSoloSpecPhaseV2     |0                   |
-
-UUID is generated in `ClientLibCommon|com.riotgames.platform.common.utils.GUID`
-
-###Method details
-***createGroupFinderLobby***
-
-Parameters:
-`1. double ??? | ???`
-
-`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
-
-Returns:
-`LobbyStatus`
-
-***
-
-***call***
-
-Parameters:
-`1. String GroupFinderUUID | The generated UUID of the group finder lobby`
-
-`2. String GameMode | The game mode (usually "cap")`
-
-`3. String ProcedureCall | The procedure to call`
-
-`4. String Parameters | The parameters to pass in JSON encoded format`
-
-Returns:
-`null`
-***
-
-_All calls below here in the **lcdsServiceProxy** section are sent through the **call** method. None of them return values through the call but through the **cn** channel._
-
-***acceptCandidateV2***
-
-Parameters:
-`1. double slotId | The location of the candidate you want to accept`
-***
-
-***createGroupV3***
-
-Parameters:
-`1. double queueId | The queue you want to queue up for`
-***
-
-***declineCandidateV2***
-
-Parameters:
-`1. double SlotId | The location of the candidate you want to decline`
-***
-
-***retrieveFeatureToggles***
-
-***
-
-***pickChampionV2***
-
-Parameters:
-`1. double ChampionId | The champion you want to queue up with`
-***
-
-***specifyAdvertisedRoleV1***
-
-Parameters:
-`1. double slotId | The slot id`
-
-`2. double advertisedRole | The role you want in that slot`
-***
-
-***specifyPositionV2***
-
-Parameters:
-`1. double slotId | The slot id`
-
-`2. double position | The position you want in that slot`
-***
-
-***specifyPositionV2***
-
-Parameters:
-`1. double slotId | The slot id`
-
-`2. double role | The role you want in that slot`
-***
-
-***startGroupBuildingPhaseV1***
-
-***
-
-***startMatchmakingPhaseV1***
-
-***
-
-***retrievePlayerInfoV3***
-
-Parameters:
-`1. Double queueId | The queue id`
-***
-
-***startSoloSpecPhaseV2***
-
 ***
 
 ## MatchmakerService
@@ -673,119 +573,6 @@ Parameters:
 
 Returns:
 `SummonerIconInventoryDTO`
-***
-
-## lcdsGameInvitationService
-
-###Methods
-|Service Name              |Method Name                 |Number of Parameters|
-|--------------------------|----------------------------|--------------------| 
-|lcdsGameInvitationService |createGroupFinderLobby      |2                   |
-|lcdsGameInvitationService |createArrangedTeamLobby     |1                   |
-|lcdsGameInvitationService |createArrangedBotTeamLobby  |2                   |
-|lcdsGameInvitationService |getLobbyStatus              |0                   |
-|lcdsGameInvitationService |getPendingInvitations       |0                   |
-|lcdsGameInvitationService |grantInvitePrivileges       |1                   |
-|lcdsGameInvitationService |invite                      |1                   |
-|lcdsGameInvitationService |leave                       |0                   |
-|lcdsGameInvitationService |transferOwnership           |1                   |
-|lcdsGameInvitationService |accept                      |1                   |
-|lcdsGameInvitationService |decline                     |1                   |
-
-##Method details
-
-***createGroupFinderLobby***
-
-Parameters:
-`1. double GameMode | The game mode being used (61)`
-
-`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
-
-Returns:
-`LobbyStatus`
-***
-
-***createArrangedTeamLobby***
-
-Parameters:
-`1. double QueueId | A queue Id`
-
-Returns:
-`LobbyStatus`
-***
-
-***createArrangedBotTeamLobby***
-
-Parameters:
-`1. double ??? | ???`
-
-`2. String Difficulty | ???`
-
-Returns:
-`LobbyStatus`
-***
-
-***getLobbyStatus***
-
-Returns:
-`LobbyStatus`
-***
-
-***getPendingInvitations***
-
-Returns:
-`???[]`
-***
-
-***grantInvitePrivileges***
-
-Parameters:
-`1. double Summoner_ID | A summoner id`
-
-Returns:
-`null`
-***
-
-***transferOwnership***
-
-Parameters:
-`1. double Summoner_ID | A summoner id`
-
-Returns:
-`null`
-***
-
-***invite***
-
-Parameters:
-`1. double Summoner_ID | A summoner id`
-
-Returns:
-`null`
-***
-
-***leave***
-
-Returns:
-`null`
-***
-
-***accept***
-
-Parameters:
-`1. String Invitation_ID | An invitation ID, looks like INVID158928100`
-
-Returns:
-`LobbyStatus`
-***
-
-***decline***
-
-Parameters:
-`1. String Invitation_ID | An invitation ID, looks like INVID158928100`
-
-Returns:
-`null`
 ***
 
 ## GameService
@@ -974,6 +761,259 @@ Returns:
 `???`
 ***
 
+## LeaguesService
+
+###Methods
+|Service Name           |Method Name         |Number of Parameters|
+|-----------------------|--------------------|--------------------| 
+|leaguesServiceProxy    |getLeagueForPlayer  |1                   |
+
+###Method details
+
+**getLeagueForPlayer**
+
+Parameters:
+
+`1. int AccountId | An Account ID`
+
+Returns: 
+`List[LeagueDto]` (see [Riot API](http://developer.riotgames.com/api/methods#!/741/2640))
+***
+
+## lcdsServiceProxy
+
+###Methods
+|Service Name              |Method Name                   |Number of Parameters|
+|--------------------------|------------------------------|--------------------| 
+|lcdsServiceProxy          |createGroupFinderLobby        |2                   |
+|lcdsServiceProxy          |call                          |4                   |
+|lcdsServiceProxy          |    *acceptCandidateV2        |1                   |
+|lcdsServiceProxy          |    *createGroupV3            |1                   |
+|lcdsServiceProxy          |    *declineCandidateV2       |1                   |
+|lcdsServiceProxy          |    *retrieveFeatureToggles   |0                   |
+|lcdsServiceProxy          |    *pickChampionV2           |1                   |
+|lcdsServiceProxy          |    *specifyAdvertisedRoleV1  |2                   |
+|lcdsServiceProxy          |    *specifyPositionV2        |2                   |
+|lcdsServiceProxy          |    *specifyRoleV2            |2                   |
+|lcdsServiceProxy          |    *startGroupBuildingPhaseV1|0                   |
+|lcdsServiceProxy          |    *startMatchmakingPhaseV1  |0                   |
+|lcdsServiceProxy          |    *retrievePlayerInfoV3     |1                   |
+|lcdsServiceProxy          |    *startSoloSpecPhaseV2     |0                   |
+
+UUID is generated in `ClientLibCommon|com.riotgames.platform.common.utils.GUID`
+
+###Method details
+***createGroupFinderLobby***
+
+Parameters:
+`1. double ??? | ???`
+
+`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
+
+Returns:
+`LobbyStatus`
+
+***
+
+***call***
+
+Parameters:
+`1. String GroupFinderUUID | The generated UUID of the group finder lobby`
+
+`2. String GameMode | The game mode (usually "cap")`
+
+`3. String ProcedureCall | The procedure to call`
+
+`4. String Parameters | The parameters to pass in JSON encoded format`
+
+Returns:
+`null`
+***
+
+_All calls below here in the **lcdsServiceProxy** section are sent through the **call** method. None of them return values through the call but through the **cn** channel._
+
+***acceptCandidateV2***
+
+Parameters:
+`1. double slotId | The location of the candidate you want to accept`
+***
+
+***createGroupV3***
+
+Parameters:
+`1. double queueId | The queue you want to queue up for`
+***
+
+***declineCandidateV2***
+
+Parameters:
+`1. double SlotId | The location of the candidate you want to decline`
+***
+
+***retrieveFeatureToggles***
+
+***
+
+***pickChampionV2***
+
+Parameters:
+`1. double ChampionId | The champion you want to queue up with`
+***
+
+***specifyAdvertisedRoleV1***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double advertisedRole | The role you want in that slot`
+***
+
+***specifyPositionV2***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double position | The position you want in that slot`
+***
+
+***specifyPositionV2***
+
+Parameters:
+`1. double slotId | The slot id`
+
+`2. double role | The role you want in that slot`
+***
+
+***startGroupBuildingPhaseV1***
+
+***
+
+***startMatchmakingPhaseV1***
+
+***
+
+***retrievePlayerInfoV3***
+
+Parameters:
+`1. Double queueId | The queue id`
+***
+
+***startSoloSpecPhaseV2***
+***
+
+## lcdsGameInvitationService
+
+###Methods
+|Service Name              |Method Name                 |Number of Parameters|
+|--------------------------|----------------------------|--------------------| 
+|lcdsGameInvitationService |createGroupFinderLobby      |2                   |
+|lcdsGameInvitationService |createArrangedTeamLobby     |1                   |
+|lcdsGameInvitationService |createArrangedBotTeamLobby  |2                   |
+|lcdsGameInvitationService |getLobbyStatus              |0                   |
+|lcdsGameInvitationService |getPendingInvitations       |0                   |
+|lcdsGameInvitationService |grantInvitePrivileges       |1                   |
+|lcdsGameInvitationService |invite                      |1                   |
+|lcdsGameInvitationService |leave                       |0                   |
+|lcdsGameInvitationService |transferOwnership           |1                   |
+|lcdsGameInvitationService |accept                      |1                   |
+|lcdsGameInvitationService |decline                     |1                   |
+
+##Method details
+
+***createGroupFinderLobby***
+
+Parameters:
+`1. double GameMode | The game mode being used (61)`
+
+`2. String GroupFinderUUID | The generated UUID of the group finder lobby`
+
+Returns:
+`LobbyStatus`
+***
+
+***createArrangedTeamLobby***
+
+Parameters:
+`1. double QueueId | A queue Id`
+
+Returns:
+`LobbyStatus`
+***
+
+***createArrangedBotTeamLobby***
+
+Parameters:
+`1. double ??? | ???`
+
+`2. String Difficulty | ???`
+
+Returns:
+`LobbyStatus`
+***
+
+***getLobbyStatus***
+
+Returns:
+`LobbyStatus`
+***
+
+***getPendingInvitations***
+
+Returns:
+`???[]`
+***
+
+***grantInvitePrivileges***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***transferOwnership***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***invite***
+
+Parameters:
+`1. double Summoner_ID | A summoner id`
+
+Returns:
+`null`
+***
+
+***leave***
+
+Returns:
+`null`
+***
+
+***accept***
+
+Parameters:
+`1. String Invitation_ID | An invitation ID, looks like INVID158928100`
+
+Returns:
+`LobbyStatus`
+***
+
+***decline***
+
+Parameters:
+`1. String Invitation_ID | An invitation ID, looks like INVID158928100`
+
+Returns:
+`null`
+***
+
 ## LcdsChampionTradeService
 
 ###Methods
@@ -985,7 +1025,7 @@ Returns:
 
 ###Method details
 
-**attemptTrade***
+***attemptTrade***
 
 Parameters:
 `1. String Summoner_Internal_Name | The internal name of a summoner you are attempting/accepting a trade to/from`
