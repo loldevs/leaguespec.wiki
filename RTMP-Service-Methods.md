@@ -926,7 +926,7 @@ Parameters:
 |lcdsGameInvitationService |leave                       |0                   |
 |lcdsGameInvitationService |transferOwnership           |1                   |
 |lcdsGameInvitationService |accept                      |1                   |
-|lcdsGameInvitationService |decline                     |1                   |
+|lcdsGameInvitationService |decline                     |0                   |
 
 ##Method details
 
