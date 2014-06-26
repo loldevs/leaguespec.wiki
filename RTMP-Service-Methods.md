@@ -597,6 +597,7 @@ Returns:
 |gameService      |retrieveInProgressSpectatorGameInfo|1                   |
 |gameService      |getSkinUnlockPrice          |1                   |
 |gameService      |unlockSkinsForTeam          |1                   |
+|gameService      |joinOrCreatePracticeGame    |1                   |
 
 ###Methods
 
@@ -759,6 +760,15 @@ Parameters:
 
 Returns:
 `???`
+***
+
+***joinOrCreatePracticeGame***
+
+Parameters:
+`1. PracticeGameConfig config | The game configuration (name, password, mode, etc.)`
+
+Returns:
+`GameDTO`
 ***
 
 ## LeaguesService
