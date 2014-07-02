@@ -37,7 +37,10 @@
 - **offset:** ``0x00``
 - **length:** ``0x17`` or ``0x20``
 
-There are 4 possible sequences for the beginning of the header.
+There are 5 possible sequences for the beginning of the header.
+```
+B3 00 C3 4C 00
+```
 ```
 B3 00 C3 4B 00
 ```
