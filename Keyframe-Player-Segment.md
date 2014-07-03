@@ -393,8 +393,8 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0x84 | 17 00 00 00 | 0x04 | integer | 23 | Total minions killed | 
 0x88 | 00 00 | 0x02 | integer | 0 | Padding | 
 0x8A | 4B 00 00 00 | 0x04 | integer | 75 | Total neutral minions killed | 
-0x8E | 05 00 00 00 | 0x04 | integer | 5 | Neutral minnions killed in enemy jungle | 
-0x92 | 46 00 00 00 | 0x04 | integer | 70 | Neutral minions killed in team jungle | 
+0x8E | 05 00 00 00 | 0x04 | integer | 5 | Neutral minnions killed in enemy jungle | [view](#wiki-jungle-data)
+0x92 | 46 00 00 00 | 0x04 | integer | 70 | Neutral minions killed in team jungle | [view](#wiki-jungle-data)
 0x96 | 04 00 00 00 | 0x04 | integer | 4 | Deaths | 
 0x9A | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x9E | 8B AA AF 47 | 0x04 | float | 89941.085938 | Total physical damage dealt | 
@@ -448,6 +448,9 @@ Seems to be sometimes unsynchronized, **can be greater than total gold earned**
 
 ### Team id
 Can be `100` for BLUE team or `200` for PURPLE team
+
+### Jungle data
+This jungle data is not present in the keyframe on a map without jungle, like ARAM (Howling Abyss) and Dominion (The Crystal Scar) modes
 
 ###
 # Abilities
