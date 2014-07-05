@@ -33,8 +33,8 @@ If the player is ranked then include this in the status:
 ```xml
     <queueType />
     <rankedLeagueName>Urgot's Patriots</rankedLeagueName>
-    <rankedLeagueDivision>SILVER</rankedLeagueDivision>
-    <rankedLeagueTier>I</rankedLeagueTier>
+    <rankedLeagueDivision>I</rankedLeagueDivision>
+    <rankedLeagueTier>SILVER</rankedLeagueTier>
     <rankedLeagueQueue>RANKED_SOLO_5x5</rankedLeagueQueue>
     <rankedWins>999</rankedWins>
 ```
