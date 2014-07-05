@@ -35,24 +35,16 @@
 # Header
 
 - **offset:** ``0x00``
-- **length:** ``0x17`` or ``0x20``
+- **length:** ``0x17``
 
-There are 5 possible sequences for the beginning of the header.
+There are many possible sequences for the beginning of the header.
 ```
-B3 00 C3 4C 00
+!! !! C3 !! 11 00
 ```
-```
-B3 00 C3 4B 00
-```
-```
-B3 01 C3 4B 00
-```
-```
-93 00 C3 4B 00 00 00 00
-```
-```
-93 01 C3 4B 00 00 00 00
-```
+
+* **Marker #1** : can be `0x93` or `0xB3`  
+* **Marker #2** : can be `0x00` or `0x01`  
+* **Marker #3** : can be `0x4B` or `0x4C`
 
 This is followed by the rest of the header. (the structure of this is consistent)
 
