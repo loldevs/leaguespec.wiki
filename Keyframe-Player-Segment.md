@@ -39,12 +39,14 @@
 
 There are many possible sequences for the beginning of the header.
 ```
-!! !! C3 !! 11 00
+!! !! C3 !! 11 00 [00 00 00]
 ```
 
 * **Marker #1** : can be `0x93` or `0xB3`  
 * **Marker #2** : can be `0x00` or `0x01`  
 * **Marker #3** : can be `0x4B` or `0x4C`
+
+**Note:** when the #1 marker is `0x93`, there is three more `0x00` at the end, example : `93 01 C3 4B 11 00 00 00 00`
 
 This is followed by the rest of the header. (the structure of this is consistent)
 
