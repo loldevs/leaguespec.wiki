@@ -254,7 +254,7 @@ To get the **talentId** from this entry, one can use this formula:
 1E XX !! !! !! FE 00 0C 01
 ```
 
-* **Marker #1** : can be `0xB3` or `0xFF`
+* **Marker #1** : can be `0xB3` or `0xFF` or `0x70`
 * **Marker #2** : can be `0x00` or `0x01`
 * **Marker #3** : can be `0x70` or `0x98`
 
