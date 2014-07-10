@@ -105,7 +105,7 @@ Retrieves a key frame for the given game.
 
 ## Server Names & Ports
 * **NA**:  spectator.na.lol.riotgames.com:80
-* **EUW**:  spectator.eu.lol.riotgames.com:8088
+* **EUW**:  spectator.euw1.lol.riotgames.com:80
 * **EUNE**:  spectator.eu.lol.riotgames.com:8088
 * **BR**:  spectator.br.lol.riotgames.com:80
 * **LAN**:  spectator.br.lol.riotgames.com:80
