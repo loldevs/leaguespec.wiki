@@ -260,6 +260,8 @@ To get the **talentId** from this entry, one can use this formula:
 
 ## Item Entry
 
+*Item entries are empty the two first keyframes, all items ID are set to zero*
+
 - **offset:** ``0x09``
 - **length:** ``0x07``
 - **quantity:** 10
