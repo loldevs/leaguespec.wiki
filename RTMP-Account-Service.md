@@ -7,7 +7,6 @@
 
 ##Method details
 
-***
 ###getAccountStateForCurrentSession
 
 Parameters: 
