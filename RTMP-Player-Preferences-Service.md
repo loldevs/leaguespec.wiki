@@ -17,7 +17,7 @@ Parameters:
 | 2   | double  | ???                             |
 | 3   | boolean | ???                             |
 
-Returns: 
+Returns:
 `???`
 
 ##savePreferences
@@ -28,7 +28,7 @@ Parameters:
 |-----|----------------------|---------------------------------|
 | 1   | PlayerPreferencesDto | ???                             |
 
-Returns: 
+Returns:
 `void`
 
 ##setEnabled
@@ -40,7 +40,5 @@ Parameters:
 | 1   | String | ???         |
 | 2   | double | ???         |
 
-Returns: 
+Returns:
 `???`
-
-***
