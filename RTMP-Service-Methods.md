@@ -3,8 +3,8 @@ This is a (probably incomplete) list of the service methods of LoL's RTMP Server
 ##Services
 
 - [[Login Service|RTMP Login Service]]
-- [Account Service](#accountservice)
-- [Client Facade Service](#clientfacadeservice)
+- [[Account Service|RTMP Account Service]]
+- [[Client Facade Service|RTMP Client Facade Service]]
 - [Player Preferences Service](#playerpreferencesservice)
 - [Summoner Rune Service](#summonerruneservice)
 - [Spellbook Service](#spellbookservice)
@@ -35,46 +35,6 @@ All types that are not on this list are League of Legends specific classes, that
 |boolean |true or false|
 |String  |UTF8 encoded String|
 |null    |nothing|
-
-## AccountService
-
-###Methods
-|Service Name       |Method Name                     |Number of Parameters|
-|-------------------|--------------------------------|--------------------| 
-|accountService     |getAccountStateForCurrentSession|0                   |
-
-###Method details
-**getAccountStateForCurrentSession**
-
-Returns: 
-`String`
-***
-
-## ClientFacadeService
-
-###Methods
-|Service Name       |Method Name              |Number of Parameters|
-|-------------------|-------------------------|--------------------| 
-|clientFacadeService|getLoginDataPacketForUser|0                   |
-|clientFacadeService|callKudos                |1                   |
-
-###Method details
-
-**getLoginDataPacketForUser**
-
-Returns: 
-`LoginDataPacket`
-***
-
-**callKudos**
-
-Parameters:
-
-`1. String  JSONInformation | JSON formatted kudos data`
-
-Returns:
-`LcdsResponseString`
-***
 
 ## PlayerPreferencesService
 
