@@ -5,8 +5,8 @@ This is a (probably incomplete) list of the service methods of LoL's RTMP Server
 - [[Login Service|RTMP Login Service]]
 - [[Account Service|RTMP Account Service]]
 - [[Client Facade Service|RTMP Client Facade Service]]
-- [Player Preferences Service](#playerpreferencesservice)
-- [Summoner Rune Service](#summonerruneservice)
+- [[Player Preferences Service|RTMP Player Preferences Service]]
+- [[Summoner Rune Service|RTMP Summoner Rune Service]]
 - [Spellbook Service](#spellbookservice)
 - [Masterybook Service](#masterybookservice)
 - [Summoner Service](#summonerservice)
