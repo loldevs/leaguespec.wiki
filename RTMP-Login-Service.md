@@ -1,15 +1,13 @@
-# LoginService
-
-##Methods
+#Methods
 | Method Name                                   | # of Parameters | Return type |
 |-----------------------------------------------|-----------------|-------------|
 | [login](#login)                               | 1               | Session     |
 | [performLCDSHeartBeat](#performlcdsheartbeat) | 4               | ???         |
 | [getStoreUrl](#getstoreurl)                   | 0               | String      |
 
-##Method details
+#Method details
 
-###login
+##login
 
 Parameters:
 
@@ -20,8 +18,7 @@ Parameters:
 Returns:
 `Session`
 
-***
-###performLCDSHeartBeat
+##performLCDSHeartBeat
 
 Periodically called every 2 minutes.
 
@@ -34,11 +31,10 @@ Parameters:
 | 3   | int    | Incrementing count of the amount of beats                                  |
 | 4   | string | The current time in 'ddd MMM d yyyy HH:mm:ss', ex.: "GMT-0700" or "GMT+0200" |
 
-Returns: 
+Returns:
 `Integer as String` `???`
 
-***
-###getStoreUrl
+##getStoreUrl
 
 Parameters:
 `none`
@@ -47,5 +43,3 @@ Returns:
 `String`
 
 Note: add the parameter "lang" in the returned URL to change the store language. Lang must be to ISO format, example "fr_FR, en_US, ..." : `...&lang=fr_FR`
-
-***
