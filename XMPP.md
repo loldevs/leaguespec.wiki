@@ -168,12 +168,12 @@ An example chatroom JID for the groupFinderId `e4bee347-c536-4ca7-a758-f47fef771
 ## Game Lobby Chatrooms
 
 ```
-This section requires use of RTMPS to acquire the invitationId and chatKey. This section doesn't work yet!!!!!!!!
+This section requires use of RTMPS to acquire the invitationId and chatKey
 ```
 
-Todo... why riot why. Hidden somewhere in JoinInviteChatRoomAction/mod_ivi
-
 When creating a game lobby, RTMPS returns a `com.riotgames.platform.gameinvite.contract.LobbyStatus` item that contains a `chatKey` and `invitationId`.
+
+The Game Lobby Chatroom is created by converting the `invitationId's` `INVID` to `invid` and Obfuscating it and adding the prefix `ag~` and the sufix `@sec.pvp.net`. The The chatKey, is the room's password
 
 For example, with the `chatKey` `h0HrnkNvAm` and `invitationId` `INVID2137627`, the room would be `ag~96f56bc2e656062772f07b676e6e890c9bf5ed20@sec.pvp.net`.
 
