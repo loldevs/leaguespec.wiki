@@ -2,7 +2,7 @@ This is a (probably incomplete) list of the service methods of LoL's RTMP Server
 
 ##Services
 
-- [Login Service](#loginservice)
+- [[Login Service|RTMP Login Service]]
 - [Account Service](#accountservice)
 - [Client Facade Service](#clientfacadeservice)
 - [Player Preferences Service](#playerpreferencesservice)
@@ -35,53 +35,6 @@ All types that are not on this list are League of Legends specific classes, that
 |boolean |true or false|
 |String  |UTF8 encoded String|
 |null    |nothing|
-
-## LoginService
-
-###Methods
-|Service Name           |Method Name         |Number of Parameters|
-|-----------------------|--------------------|--------------------| 
-|loginService           |login               |1                   |
-|loginService           |performLCDSHeartBeat|4                   |
-|loginService           |getStoreUrl         |0                   |
-
-###Method details
-
-**login**
-
-Parameters:
-
-`1. AuthenticationCredentials LoginCredentials | The credentials of the user logging in`
-
-Returns: 
-`Session`
-***
-
-**performLCDSHeartBeat**
-
-Periodically called every 2 minutes.
-
-Parameters:
-
-`1. int AccountId | An Account ID`
-
-`2. String SessionToken | The current users SessionToken`
-
-`3. int HeartbeatCount | Incrementing count of amount of beats`
-
-`4. String CurrentTime | The current time in ddd MMM d yyyy HH:mm:ss, connected user GMT format (examples : "GMT-0700" or "GMT+0200")`
-
-Returns: 
-`Integer as String` `???`
-***
-
-**getStoreUrl**
-
-Returns: 
-`String`
-
-Note: add the parameter "lang" in the returned URL to change the store language. Lang must be to ISO format, example "fr_FR, en_US, ..." : `...&lang=fr_FR`
-***
 
 ## AccountService
 
