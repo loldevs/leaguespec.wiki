@@ -1,23 +1,20 @@
-#ClientFacadeService
-
-##Methods
+#Methods
 | Method Name                                             | # of Parameters | Return type        |
 |---------------------------------------------------------|-----------------|--------------------|
 | [getLoginDataPacketForUser](#getlogindatapacketforuser) | 0               | LoginDataPacket    |
 | [callKudos](#callkudos)                                 | 1               | LcdsResponseString |
 
-##Method details
+#Method details
 
-###getLoginDataPacketForUser
+##getLoginDataPacketForUser
 
-Parameters: 
+Parameters:
 `none`
 
-Returns: 
+Returns:
 `LoginDataPacket`
 
-***
-###callKudos
+##callKudos
 
 Parameters:
 
@@ -27,5 +24,3 @@ Parameters:
 
 Returns:
 `LcdsResponseString`
-
-***
