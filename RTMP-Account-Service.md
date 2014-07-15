@@ -1,18 +1,14 @@
-# AccountService
-
-##Methods
+#Methods
 | Method Name                                                            | # of Parameters | Return type |
 |------------------------------------------------------------------------|-----------------|-------------|
 | [getAccountStateForCurrentSession](#getaccountstateforcurrentsession ) | 0               | String      |
 
-##Method details
+#Method details
 
-###getAccountStateForCurrentSession
+##getAccountStateForCurrentSession
 
-Parameters: 
+Parameters:
 `none`
 
-Returns: 
+Returns:
 `String`
-
-***
