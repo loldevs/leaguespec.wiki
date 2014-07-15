@@ -1,11 +1,11 @@
 # LoginService
 
 ##Methods
-| Method Name                                   | # of Parameters | Return value type |
-|-----------------------------------------------|-----------------|-------------------|
-| [login](#login)                               | 1               | Session           |
-| [performLCDSHeartBeat](#performlcdsheartbeat) | 4               | ???               |
-| [getStoreUrl](#getstoreurl)                   | 0               | String            |
+| Method Name                                   | # of Parameters | Return type |
+|-----------------------------------------------|-----------------|-------------|
+| [login](#login)                               | 1               | Session     |
+| [performLCDSHeartBeat](#performlcdsheartbeat) | 4               | ???         |
+| [getStoreUrl](#getstoreurl)                   | 0               | String      |
 
 ##Method details
 
