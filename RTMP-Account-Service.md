@@ -10,7 +10,8 @@
 ***
 ###getAccountStateForCurrentSession
 
-Parameters: `none`
+Parameters: 
+`none`
 
 Returns: 
 `String`
