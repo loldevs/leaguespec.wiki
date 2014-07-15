@@ -9,7 +9,6 @@
 
 ##Method details
 
-***
 ###login
 
 Parameters:
