@@ -18,6 +18,9 @@ Come visit us on IRC: `##loldev` (freenode)
    * [Turret Segment](./Keyframe-Turret-Segment)
  * [Chunk Specification](./Chunk-Specification)
 
+### Example of data structure
+ * [A game in Summoner Rift mode (with graphic update) - 4.13 (PBE)](http://snk.to/f-cti0bs5p)
+
 ## License ![cc-by-sa](http://i.creativecommons.org/l/by-sa/3.0/88x31.png) more information : [licence.txt](https://github.com/loldevs/leaguespec/blob/master/license.txt)
 
 ### You are free to:
