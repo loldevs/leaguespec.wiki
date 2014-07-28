@@ -14,9 +14,10 @@ The time will be all zero for champion select / loading chunks.
 # Item Purchase Segment
 
 ```
-08 6F 19 00 00 40 XX XX 00 00 YY ZZ ZZ 40 ??
+08 6F PP 00 00 40 XX XX 00 00 YY ZZ ZZ 40 ??
 ```
 
+* **PP** Summoner ID
 * **XX** Seems to be the item ID
 * **YY** Seems to be the Slot ID
 * **ZZ** Seems to be the total item count on the given Slot
