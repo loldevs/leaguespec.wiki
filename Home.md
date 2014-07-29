@@ -6,6 +6,7 @@ Come visit us on IRC: `##loldev` (freenode)
 
  * [Chat](./XMPP)
  * [RTMPS Methods](./RTMP-Service-Methods)
+ * [RTMPS Client API List](./RTMP-Client-API-List)
  * [REST Service](./Lobby-REST-Service)
 
 ## Spectating
