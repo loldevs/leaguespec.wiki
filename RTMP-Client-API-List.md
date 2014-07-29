@@ -1,5 +1,3 @@
-# RTMP - Client API List
-
 Riot has released an **official API** at the end of 2013. There is **some limitations** (trafic and available methods) but to understand how it works : it seems to be the best way to start.  
 In the other hand, many developers has released **unofficial RTMP API without any limitation**, in some different languages.
 
