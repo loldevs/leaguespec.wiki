@@ -5,6 +5,22 @@ In the other hand, many developers has released **unofficial RTMP API without an
 
 This list shows all known API, if they have a rich documentation or not and if they have an asynchronous system (several simultaneous connections for faster processing).
 
+--------------
+**Official API**
+* [Riot Games API](#riot-games-api)
+
+**Unofficial API**
+* [Java](#java)
+ * [LoLRTMPS Client](#lolrtmps-client)
+ * [LeagueLib](#leaguelib)
+* [PHP](#php)
+ * [EloGank - LoL PHP API](#elogank---lol-php-api)
+ * [phpLoL](#phplol)
+* [C#](#c-sharp)
+ * [LibOfLegends](#liboflegends)
+
+--------------
+
 ## Offical API
 
 ### Riot Games API
