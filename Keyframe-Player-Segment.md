@@ -53,7 +53,7 @@ This is followed by the rest of the header. (the structure of this is consistent
 ```
 ++ ++ ++ 40                 // Entity ID
 !! 00 00 00                 // Player number
-40 00 XX 00
+40 XX XX 00
 XX FF XX 00
 00 00
 ```
