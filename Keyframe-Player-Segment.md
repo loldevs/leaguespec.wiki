@@ -100,10 +100,10 @@ XX FF XX 00
 - **length:** ``0x2C``
 
 ```
-00 A6 94 XX
+00 XX XX XX
 !! XX XX XX  XX XX XX XX        // Marker #1
 XX XX XX XX  XX XX XX XX
-00 60 96 XX  XX XX XX XX
+00 XX XX XX  XX XX XX XX
 XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 02 00 00 29  ++ ++ ++ 40        // Entity ID
 ```
