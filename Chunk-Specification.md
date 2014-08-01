@@ -14,15 +14,22 @@ The time will be all zero for champion select / loading chunks.
 # Item Purchase Segment
 
 ```
-08 6F PP 00 00 40 XX XX 00 00 YY ZZ ZZ 40
-or
-08 6F 00 XX XX 00 00 YY ZZ ZZ 40
+08 6F PP XX XX 00 00 YY ZZ ZZ 40
 ```
 
-* **PP** Entity ID
+* **PP** Entity ID, it might be 1 or 4 bytes, it varies if it is inside an action block or not.
 * **XX** Item ID
 * **YY** Slot ID (starts at 0)
 * **ZZ** Total item count on the given Slot
 * **??** Not certain about it, it seems to range from 90-96 but sometimes it is a completely different value.
 
-The second segment happens whenever the action is inside an action block related to a single player.
+# Champion Ability Spending Segment
+
+```
+03 15 PP XX XX XX ...
+```
+
+* **PP** Entity ID, it might be 1 or 4 bytes, it varies if it is inside an action block or not.
+* **XX** Ability ID
+
+_PS: it may contains more bytes, to be more precise, 12 bytes, but this is the most important part._
