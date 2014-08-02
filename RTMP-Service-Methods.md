@@ -756,7 +756,7 @@ Parameters:
 |lcdsGameInvitationService |createGroupFinderLobby      |2                   |
 |lcdsGameInvitationService |createArrangedTeamLobby     |1                   |
 |lcdsGameInvitationService |createArrangedBotTeamLobby  |2                   |
-|lcdsGameInvitationService |getLobbyStatus              |0                   |
+|lcdsGameInvitationService |getLobbyStatus              |1                   |
 |lcdsGameInvitationService |getPendingInvitations       |0                   |
 |lcdsGameInvitationService |grantInvitePrivileges       |1                   |
 |lcdsGameInvitationService |invite                      |1                   |
@@ -800,6 +800,7 @@ Returns:
 
 ***getLobbyStatus***
 
+//This is no longer used. Riot has removed getLobbyStatus because it is also sent by accept
 Returns:
 `LobbyStatus`
 ***
