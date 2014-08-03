@@ -1,0 +1,24 @@
+# Sunday, August 3, 2014
+* Keep single-repo model; centralization is good for now
+* Reference implementation: yes
+    * C, C++, Java considered
+    * Explicit goal: portability/reusability
+    * Low-profile C++ (i.e. minimal dependencies, avoid crazy magic)
+    * Return to the question if unforeseen complexities arise
+* Try to get more people involved?
+    * Focus on reference implementation
+    * Have something to show for the effort before fostering more interest
+* Chat logs:
+    * Summaries public
+    * Detailed discussion: you're welcome to lurk moar
+* Does working on this stuff put us at risk?
+    * Probably not
+    * Expectation that if Riot has issues they won't swiftly and unexpectedly bring down the banhammer
+* License:
+    * Decision not final until we've had a chance to discuss this on a GH issue
+    * Code: MIT? ISC? BSD?
+        * MIT
+    * Docs: "whatever you want"? GPL? No license (except not holding liable)? Other?
+        * Not a lot of people really know the detailed legal implications, some abstentions
+        * GPL, and an obligatory beer if you meet up with one of the devs
+* Not hacking - knowledge
