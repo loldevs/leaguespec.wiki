@@ -1,5 +1,7 @@
 Come visit us on IRC: `##loldev` (freenode)
 
+Read our [meeting summaries](./Meeting-Summaries)  here
+
 # Entries
 
 ## PVP.Net Lobby Client
