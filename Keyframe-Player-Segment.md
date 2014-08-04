@@ -408,9 +408,9 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0xCE | 13 00 00 00 | 0x04 | integer | 13 |  | 
 0xD2 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0xD6 | 64 00 00 00 | 0x04 | integer | 100 | Team id | [view](#wiki-team-id)
-0xDA | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xDA | DC C3 C4 44 | 0x04 | float | 1574.1206054688 |  | 
 0xDE | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0xE2 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xE2 | 40 9F D3 41 | 0x04 | float | 26.452758789062 |  | 
 0xE6 | 7B 7F D4 47 | 0x04 | float | 108798.960938 | Total damage dealt | 
 0xEA | CB 6F 5D 46 | 0x04 | float | 14171.948242 | Total damage dealt to champions | 
 0xEE | EA 77 86 46 | 0x04 | float | 17211.957031 | Total damage taken | 
