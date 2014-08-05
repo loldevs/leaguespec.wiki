@@ -361,25 +361,25 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0x0C | 06 00 00 00 | 0x04 | integer | 6 | Assists | 
 0x10 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x14 | 07 00 00 00 | 0x04 | integer | 7 | Kills | 
-0x18 | 0F 00 00 00 | 0x04 | integer | 15 | Current killing spree | 
+0x18 | 0F 00 00 00 | 0x04 | integer | 15 |  | 
 0x1C | 01 00 00 00 | 0x04 | integer | 1 | Double kills | 
-0x20 | 00 00 00 00 | 0x04 | integer | 0 | Triple kills | 
-0x24 | 00 00 00 00 | 0x04 | integer | 0 | Quadra kills | 
-0x28 | 00 00 00 00 | 0x04 | integer | 0 | Penta kills | 
+0x20 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x24 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x28 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x2C | 00 00 00 00 | 0x04 | integer | 0 | Unreal kills | [view](#wiki-unreal-kills)
 0x30 | F8 26 1C 46 | 0x04 | float | 9993.742188 | Total gold earned
 0x34 | 00 6C 02 46 | 0x04 | float | 8347 | Total gold spent | [view](#wiki-total-gold-spent)
-0x38 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x3C | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x40 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x44 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x48 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x4C | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x50 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0x54 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0x38 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x3C | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x40 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x44 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x48 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x4C | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x50 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x54 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x58 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x5C | 1F 00 00 00 | 0x04 | integer | 31 |  | 
-0x60 | 03 00 00 00 | 0x04 | integer | 3 |  | 
+0x60 | 03 00 00 00 | 0x04 | integer | 3 | Current killing spree | 
 0x64 | 93 85 30 43 | 0x04 | float | 176.521774 | Largest critical strike | 
 0x68 | 03 00 00 00 | 0x04 | integer | 3 | Largest killing spree | 
 0x6C | 02 00 00 00 | 0x04 | integer | 2 | Largest multi kill | 
@@ -394,14 +394,14 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0x8E | 05 00 00 00 | 0x04 | integer | 5 | Neutral minnions killed in enemy jungle | [view](#wiki-jungle-data)
 0x92 | 46 00 00 00 | 0x04 | integer | 70 | Neutral minions killed in team jungle | [view](#wiki-jungle-data)
 0x96 | 04 00 00 00 | 0x04 | integer | 4 | Deaths | 
-0x9A | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x9A | 00 00 00 00 | 0x04 | integer | 0 | Penta kills | 
 0x9E | 8B AA AF 47 | 0x04 | float | 89941.085938 | Total physical damage dealt | 
 0xA2 | 48 23 42 46 | 0x04 | float | 12424.820312 | Physical damage dealt to champions | 
 0xA6 | CF 45 0A 46 | 0x04 | float | 8849.452148 | Physical damage taken | 
-0xAA | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0xAE | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0xB2 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0xB6 | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
+0xAA | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xAE | 00 00 00 00 | 0x04 | integer | 0 | Quadra kills | 
+0xB2 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xB6 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0xBA | 3E 00 00 00 | 0x04 | integer | 62 |  | 
 0xBE | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0xC2 | 44 00 00 00 | 0x04 | integer | 68 |  | 
@@ -410,17 +410,17 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0xCE | 13 00 00 00 | 0x04 | integer | 13 |  | 
 0xD2 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0xD6 | 64 00 00 00 | 0x04 | integer | 100 | Team id | [view](#wiki-team-id)
-0xDA | DC C3 C4 44 | 0x04 | float | 1574.1206054688 |  | 
-0xDE | 00 00 00 00 | 0x04 | integer | 0 | Padding ? | 
-0xE2 | 40 9F D3 41 | 0x04 | float | 26.452758789062 |  | 
+0xDA | DC C3 C4 44 | 0x04 | float | 1574.120605 |  | 
+0xDE | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xE2 | 40 9F D3 41 | 0x04 | float | 26.452758 |  | 
 0xE6 | 7B 7F D4 47 | 0x04 | float | 108798.960938 | Total damage dealt | 
 0xEA | CB 6F 5D 46 | 0x04 | float | 14171.948242 | Total damage dealt to champions | 
 0xEE | EA 77 86 46 | 0x04 | float | 17211.957031 | Total damage taken | 
 0xF2 | B1 09 00 00 | 0x04 | integer | 2481 | Total heal | 
 0xF6 | CD 04 BE 43 | 0x04 | float | 380.037506 | Total time crowd control dealt | 
 0xFA | 18 4B 00 43 | 0x04 | float | 128.293335 | Total time spent dead | 
-0xFE | 01 00 00 00 | 0x04 | integer | 1 | Vision wards bought (green) | 
-0x102 | 00 00 00 00 | 0x04 | integer | 0 | Sight wards bought (pink) | 
+0xFE | 01 00 00 00 | 0x04 | integer | 1 | Total unit healed | 
+0x102 | 00 00 00 00 | 0x04 | integer | 0 | Triple kills | 
 0x106 | 12 80 6B 46 | 0x04 | float | 15072.017578 | Total true damage dealt | 
 0x10A | AD 6A BA 44 | 0x04 | float | 1491.333618 | True damage dealt to champions | 
 0x10E | 11 01 81 44 | 0x04 | float | 1032.033325 | True damage taken | 
