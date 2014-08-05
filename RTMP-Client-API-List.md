@@ -19,7 +19,7 @@ This list shows all known API, if they have a rich documentation or not and if t
 
 --------------
 
-## Offical API
+## Official API
 
 ### Riot Games API
 
