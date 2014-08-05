@@ -2,6 +2,7 @@ This page should have been created a long time ago. People tend to use different
 
 | GitHub                 | IRC                    | Timezone |
 |------------------------|------------------------|----------|
+| astralfoxy             | astralfoxy             | GMT+11   |
 | jaagupkymmel           | Kymps/Kympe            |          |
 | frostycpu              | antropod               | GMT+2    |
 | honux                  | honux                  | GMT-3    |
