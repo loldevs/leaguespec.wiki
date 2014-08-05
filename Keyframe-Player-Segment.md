@@ -117,7 +117,9 @@ XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 - **offset:** ``0xD3``
 - **length:** ``0x78``
 
-- sometimes the runes appear out of order (needs to be confirmed)
+- sometimes the runes appear out of order (maybe because the player hasn't the required level to have all runes)
+- the two first bytes are the rune ID (integer)
+- the two last bytes seems to be a padding
 
 ## Marks
 
