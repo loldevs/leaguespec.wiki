@@ -5,7 +5,7 @@ This page should have been created a long time ago. People tend to use different
 | astralfoxy             | astralfoxy             | GMT+11   |
 | frostycpu              | antropod               | GMT+2    |
 | honux                  | honux                  | GMT-3    |
-| jaagupkymmel           | Kymps/Kympe            |          |
+| jaagupkymmel           | Kymps/Kympe            | GMT+3    |
 | lukegb                 | lukegb                 | GMT      |
 | Nicka101               | Nicka101               |          | 
 | Snowl                  | Snowl                  |          |
