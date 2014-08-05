@@ -3,9 +3,10 @@ This page should have been created a long time ago. People tend to use different
 | GitHub                 | IRC                    | Timezone |
 |------------------------|------------------------|----------|
 | jaagupkymmel           | Kymps/Kympe            |          |
-| themasch               | masch                  | GMT+2    |
 | frostycpu              | antropod               | GMT+2    |
+| honux                  | honux                  | GMT-3    |
 | Nicka101               | Nicka101               |          | 
 | Snowl                  | Snowl                  |          |
+| Tastefull              | Tastefull              | GMT+1    |
+| themasch               | masch                  | GMT+2    |
 | tyscorp                | Amec                   |          |
-| honux                  | honux                  | GMT-3    |
