@@ -111,6 +111,7 @@ XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 - **Marker #1** can only be ``0x00`` or ``0x01``
 - **Marker #2** can only be ``0x00`` or ``0x02``
 - **Marker #3** can only be ``0x00`` or ``0x01``
+- Note: Part of this unknown block may be a header for the rune page below
 
 # Rune Page
 
