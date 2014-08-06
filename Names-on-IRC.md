@@ -8,7 +8,7 @@ This page should have been created a long time ago. People tend to use different
 | jaagupkymmel           | Kymps/Kympe            | GMT+3    |
 | lukegb                 | lukegb                 | GMT      |
 | Nicka101               | Nicka101               |          | 
-| Snowl                  | Snowl                  |          |
+| Snowl                  | Snowl                  | GMT+10   |
 | Tastefull              | Tastefull              | GMT+2    |
 | themasch               | masch                  | GMT+2    |
 | tyscorp                | Amec                   |          |
