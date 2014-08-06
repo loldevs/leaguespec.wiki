@@ -1,8 +1,8 @@
 # Table of content:
   - [Notes](#wiki-notes)
   - [Header](#wiki-header)
-  - [Summoner name](#wiki-summoner-name)
-  - [Champion name](#wiki-champion-name)
+    - [Summoner name](#wiki-summoner-name)
+    - [Champion name](#wiki-champion-name)
   - [Unknown data](#wiki-unknown-data)
   - [Runes](#wiki-rune-page)
     - **9** [Marks](#wiki-marks)
@@ -63,7 +63,7 @@ XX FF XX 00
 - Ordering of **player number** is unknown
 - Further **offsets** will be calculated assuming header length of ``0x17`` bytes
 
-# Summoner Name
+## Summoner Name
 
 - **offset:** ``0x17``
 - **length:** ``0x80``
@@ -83,7 +83,7 @@ XX FF XX 00
 
 - bytes after first ``0x00`` byte are meaningless
 
-# Champion Name
+## Champion Name
 
 - **offset:** ``0x97``
 - **length:** ``0x10``
