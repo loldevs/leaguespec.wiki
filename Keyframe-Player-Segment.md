@@ -118,8 +118,10 @@ XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 - **offset:** ``0xD3``
 - **length:** ``0x78``
 
-- sometimes the runes appear out of order (maybe because the player hasn't the required level to have all runes)
-- the rune ID is a 32-bit integer, example : `83 14 00 00` >>> `5251`
+- The rune page consists of 30 rune IDs
+- A rune ID is a 32-bit integer, example : `83 14 00 00` >>> `5251`
+- Empty rune slots are represented by the rune ID **0**
+- Sometimes the runes appear out of order (maybe because the player hasn't the required level to have all runes)
 
 ## Marks
 
