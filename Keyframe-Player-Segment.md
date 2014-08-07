@@ -249,6 +249,8 @@ To get the **talentId** from this entry, one can use this formula:
 - **offset:** ``0x2E3``
 - **length:** ``0x77``
 
+**Important note :** items are saved only on the `keyframe + 1`. For example, I'm on the first minute (00:xx) of the game, so purchased items should be saved on `the keyframe 2` (01:00), but they will be saved on the `keyframe 3` (02:00). Be careful.
+
 ## Header
 
 - **offset:** ``0x00``
