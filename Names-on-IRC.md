@@ -13,3 +13,4 @@ This page should have been created a long time ago. People tend to use different
 | themasch               | masch                  | GMT+2    |
 | tyscorp                | Amec                   |          |
 | toulouse               | toulouse               | GMT-7    |
+| Boreeas                | Boreeas                | CE(S)T   |
