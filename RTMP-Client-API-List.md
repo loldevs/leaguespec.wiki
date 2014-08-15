@@ -11,6 +11,7 @@ This list shows all known API, if they have a rich documentation or not and if t
 * [Java](#java)
  * [LoLRTMPS Client](#lolrtmps-client)
  * [LeagueLib](#leaguelib)
+ * [RiotApi](#riotapi)
 * [PHP](#php)
  * [EloGank - LoL PHP API](#elogank---lol-php-api)
  * [phpLoL](#phplol)
@@ -51,6 +52,13 @@ Febuary 2013 | Yes | Few | Yes | [Github](https://github.com/achimala/leaguelib)
 
 Built on top of LoLRTMPS Client and used by LoLTeam and LoLTalk projects, it implements more features than LoLRTMPS Client.  
 This API seems to be followed by many developers.
+
+#### RiotApi 
+Release Date | Asynchronous | Documentation | Maintained | Website | License
+------------ | ------------- | ------------- | ------------- | ------------- | ------------
+August 2014 | Yes | [Here](https://github.com/loldevs/riotapi/wiki/rtmp) | Yes | [Github](https://github.com/loldevs/riotapi) | Apache 2.0
+
+Heavily inspired by rtmpsharp, the rtmp module is a part of the RiotApi project and offers both async and sync methods. RiotApi is build on top of a full RTMP/AMF serialization module and aims to reduce the use of untyped key-value maps.
 
 ### PHP
 
