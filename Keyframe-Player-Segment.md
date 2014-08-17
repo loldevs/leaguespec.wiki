@@ -499,23 +499,16 @@ Each of the ability entries starts with 4 bytes
 
 The first 3 abilities have two different (discovered thus far) structures, depending on the value of the first byte.
 
-**F3**:
 ```
 F3 00 03
 ```
-**73**:
 ```
 73 XX XX XX XX 03
 ```
-
-- the ```XX XX XX XX``` is a float
-
-**33**:
 ```
-33 61 02 61 44 20
+33 XX XX XX XX ??
 ```
-
-- not sure if it's always the same
+- the ```XX XX XX XX``` are floats, which seem to always contain the timestamp of the current keyframe
 
 With the last ability always ending in
 ```
