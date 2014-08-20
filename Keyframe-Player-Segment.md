@@ -17,6 +17,8 @@
     - [Header](#wiki-header-2)
     - **10** [Item entries](#wiki-item-entry)
     - **10** [Item cooldown](#wiki-item-cooldown)
+    - **10** [Item base cooldown](#wiki-item-base-cooldown)
+    - [(Item replacements)](#wiki-item-replacements)
   - [Player data](#wiki-player-data)
     - [Header](#wiki-header-3)  
     - [Data](#wiki-data)  
@@ -357,6 +359,23 @@ D1 07 00 00
 ```
 
 - Represents the **base cooldown** for each item that is currently on cooldown as a float in seconds.
+
+## (Item replacements)
+This section is only sometimes present.
+- **offset:** ``0x96``
+- **length:** ``0xE``
+- **quantity:** 1
+
+**Example:**
+
+```
+F3 00 0A 00
+1C 01
+D3 07 00 00 // 2003 (Item ID of Health Potion)
+DA 07 00 00 // 2010 (Item ID of Total Biscuit of Rejuvenation)
+```
+
+- This probably means that Health Potions should be replaced with Biscuits.
 
 # Player data
 
