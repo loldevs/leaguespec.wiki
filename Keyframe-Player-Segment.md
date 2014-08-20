@@ -335,6 +335,29 @@ D1 07 00 00
 - Represents the **cooldown timer** for each item as a float in seconds. 
 - **-1.0** seems to mean "item ready"
 
+## Item base cooldown
+
+- **offset:** ``0x6E``
+- **length:** ``0x04``
+- **quantity:** 10
+
+**Example:**
+
+```
+00 00 70 42 // 60.0 (Gunblade)
+00 00 B4 42 // 90.0 (Zhonyas)
+00 00 00 00
+00 00 00 00
+00 00 00 00
+00 00 00 00
+00 00 F0 42 // 120.0 (Yellow Trinket)
+00 00 00 00
+00 00 00 00
+00 00 00 00
+```
+
+- Represents the **base cooldown** for each item that is currently on cooldown as a float in seconds.
+
 # Player data
 
 - **offset:** ``0x34F``
