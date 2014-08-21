@@ -37,7 +37,7 @@ Bit 1: Time format
 
 Bit 2: Include blocktype byte
  * 0 => yes
- * 1 => no
+ * 1 => no (probably means that it has the same blocktype as the previous block)
 
 Bit 3: Blockdata length
  * 0 => 4 bytes
