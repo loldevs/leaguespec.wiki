@@ -516,13 +516,14 @@ This jungle data is not present in the keyframe on a map without jungle, like AR
 - **offset:** ``0x00``
 - **length:** ``0x04``
 
-One of the following
+One of
 ```
 B3 00 03 15
 ```
 ```
 B3 01 03 15
 ```
+or the following, which are probably cut off:
 ```
 7F 44 03 15 
 ```
@@ -532,6 +533,11 @@ B3 01 03 15
 ```
 F0 43 03 15
 ```
+They should look like:
+```
+?? XX XX XX XX 03 15
+```
+with XX XX XX XX being a float.
 
 ## Ability entry
 
@@ -560,12 +566,6 @@ F3 00 03
 33 XX XX XX XX ??
 ```
 - the ```XX XX XX XX``` are floats, which seem to always contain the timestamp of the current keyframe
-
-With the last ability always ending in
-```
-B3 00 09
-```
-- not sure if the ```B3 00 09``` is part of the next section or not; it kinda looks like a header.
 
 **Example:**
 ```
