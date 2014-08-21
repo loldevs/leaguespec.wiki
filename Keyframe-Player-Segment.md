@@ -34,10 +34,10 @@
 - Offsets are relative to their parent sections/segments.
 - **Patch 4.8**: this patch introduce a new item (10th).
 
-# Header
-
+# Playersegment Header Block
 - **offset:** ``0x00``
 - **length:** ``0x17``
+- **blocktype:** ``0x4C`` or ``0x4B``
 
 There are many possible sequences for the beginning of the header.
 ```
@@ -99,33 +99,41 @@ XX FF XX 00
 # Unknown data
 
 - **offset:** ``0xA7``
-- **length:** ``0x2C``
+- **length:** ``0x21``
 
 ```
 00 XX XX XX
 !! XX XX XX  XX XX XX XX        // Marker #1
 XX XX XX XX  XX XX XX XX
 00 XX XX XX  XX XX XX XX
-XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
-02 00 00 29  ++ ++ ++ 40        // Entity ID
+XX XX XX XX  !!                 // Marker #2
 ```
 
 - **Marker #1** can only be ``0x00`` or ``0x01``
 - **Marker #2** can only be ``0x00`` or ``0x02``
-- **Marker #3** can only be ``0x00`` or ``0x01``
-- Note: Part of this unknown block may be a header for the rune page below
 
-# Rune Page
+# Runes, Summoners and Masteries Block
+- **blocktype:** ``0x2A``
+- **blockdata:** Entity ID
 
-- **offset:** ``0xD3``
+Example
+```
+83
+00
+12 02 00 00 // [contentlength]
+2A // [blocktype]
+19 00 00 40 // Entity ID [blockdata]
+[... 0x212 bytes ...]
+```
+
+## Rune Page
 - **length:** ``0x78``
-
 - The rune page consists of 30 rune IDs
 - A rune ID is a 32-bit integer, example : `83 14 00 00` >>> `5251`
 - Empty rune slots are represented by the rune ID **0**
 - Sometimes the runes appear out of order (maybe because the player hasn't the required level to have all runes)
 
-## Marks
+### Marks
 
 **Example:**
 
@@ -141,7 +149,7 @@ XX XX XX XX  !! 83 !! 12        // Marker #2; Marker #3
 85 14 00 00
 ```
 
-## Seals
+### Seals
 
 **Example:**
 
@@ -157,7 +165,7 @@ A9 14 00 00
 A9 14 00 00
 ```
 
-## Glyphs
+### Glyphs
 
 **Example:**
 
@@ -173,7 +181,7 @@ C9 14 00 00
 C9 14 00 00
 ```
 
-## Quints
+### Quints
 
 **Example:**
 
@@ -183,30 +191,29 @@ D7 14 00 00
 24 15 00 00
 ```
 
-# Mastery Page
+## Summoner spells
+- **length:** `0x4`
+- **quantity:** 2
 
-- **offset:** ``0x14B``
-- **length:** ``0x194``
+Example
+``` 
+24 4F 36 06 // Ignite
+A8 6E 49 06 // Flash
+```
 
-## Header
+``` 
+A8 6E 49 06 // Flash
+24 4F 36 06 // Ignite
+```
+
+See [this comment](https://github.com/loldevs/leaguespec/issues/27#issuecomment-52846156) for a list of spells.
+
+## Mastery Page
+- **length:** ``0x194 - 0x8``
+
+### Mastery Entry
 
 - **offset:** ``0x00``
-- **length:** ``0x08``
-
-``` 
-24 4F 36 06
-A8 6E 49 06
-```
-
-
-``` 
-A8 6E 49 06
-24 4F 36 06
-```
-
-## Mastery Entry
-
-- **offset:** ``0x08``
 - **length:** ``0x05``
 
 ```
@@ -240,16 +247,17 @@ A8 6E 49 06
 To get the **talentId** from this entry, one can use this formula: 
 ``(4100 + (secondByte - 0x74) * 0x64 + ((firstByte >> 4) - 0x03) * 0x0A + (firstByte & 0x0F)``
 
-## Padding
+### Padding
 
 ```
-00 00 00 00 ...
+00 00 00 00 ... 1E XX
 ```
 
-# Items 
+# Item Block
 
 - **offset:** ``0x2E3``
 - **length:** ``0x77``
+- **blocktype:** ``0xFE``
 
 **Important note :** items are saved only on the `keyframe + 1`. For example, I'm on the first minute (00:xx) of the game, so purchased items should be saved on `the keyframe 2` (01:00), but they will be saved on the `keyframe 3` (02:00). Be careful.
 
@@ -258,13 +266,15 @@ To get the **talentId** from this entry, one can use this formula:
 - **offset:** ``0x00``
 - **length:** ``0x09``
 
+Example
 ```
-1E XX !! !! !! FE 00 0C 01
+B3
+00
+98 // [contentlength]
+FE // [blocktype]
+00 // [blockdata]
+0C 01 // unknown (part of blockcontent)
 ```
-
-* **Marker #1** : can be `0xB3` or `0xFF` or `0x70` or `0xD2`
-* **Marker #2** : can be `0x00` or `0x01` or `0x43` or `0x44`
-* **Marker #3** : can be `0x70` or `0x98`
 
 ## Item Entry
 
