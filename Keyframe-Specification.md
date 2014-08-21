@@ -7,10 +7,12 @@
 Note: everything is in little endian.
 # KeyFrame Header
 ```
-03 XX XX XX     // Timestamp, in seconds, as float        
-XX 02 00 00
-00 61 00 00
-00 00 00 00
+03
+XX XX XX XX // Timestamp, in seconds, as float        
+02 00 00 00 // Block length
+61 or 62 // Block type 
+00 00 00 00 // ?
+00 00 // Block contents
 ```
 
 # Player segment
