@@ -250,7 +250,9 @@ To get the **talentId** from this entry, one can use this formula:
 ### Padding
 
 ```
-00 00 00 00 ... 1E XX
+00 00 00 00 ...
+1E // 30: Probably summoner level or points spent 
+XX
 ```
 
 # Item Block
