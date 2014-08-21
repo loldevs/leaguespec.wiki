@@ -572,7 +572,7 @@ B3 00 09
 00 00 00 01  F3 00 03
 00 01 00 01  F3 00 03
 00 02 00 01  F3 00 03
-00 03 00 01  B3 00 15
+00 03 00 01
 ```
 
 **Example:**
@@ -580,7 +580,7 @@ B3 00 09
 00 00 01 00  73 F0 0F 70 42 03
 00 01 00 00  F3 00 03
 00 02 00 00  F3 00 03
-00 03 00 00  B3 00 09
+00 03 00 00 
 ```
 
 # String data
@@ -588,25 +588,33 @@ B3 00 09
 - **offset:** ``N/A``
 - **length:** ``variable``
 
+It is encoded as an [dynamic array](https://github.com/loldevs/leaguespec/wiki/General-Binary-Format#dynamic-array).
+
 **Example:** 
 
 ```
-17 00 2C 01
+B3 00 11 17 00
+2C 01
 6C 75 63 69 61 6E 72 6D 69 73 73 69 6C 65 00 // "lucianrmissile"
-F3 00 1E 00 32 01
+F3 00 1E 00
+32 01
 63 72 65 73 74 6F 66 74 68 65 61 6E 63 69 65 6E 74 67 6F 6C 65 6D 6C 69 6E 65 73 00 // "crestoftheancientgolemlines"
-F3 00 10 00 33 01
-6C 75 63 69 61 6E 71 64 61 6D 61 67 65 00
+F3 00 10 00
+33 01
+6C 75 63 69 61 6E 71 64 61 6D 61 67 65 00 // "lucianqdamage"
 ```
 
 **Example:**
 
 ```
-17 00 01 01
+B3 00 06 17 00 
+01 01
 76 69 77 00 // "viw"
-F3 00 0A 00 2F 01
+F3 00 0A 00
+2F 01
 76 69 72 64 75 6E 6B 00 // "virdunk"
-F3 00 17 00 32 01
+F3 00 17 00
+32 01
 69 74 65 6D 70 6C 61 63 65 6D 65 6E 74 6D 69 73 73 69 6C 65 00 // "itemplacementmissile"
 ```
 
