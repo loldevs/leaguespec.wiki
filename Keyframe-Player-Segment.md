@@ -645,8 +645,7 @@ B3 00 09 84
 00 00 80 BF  F3  00 09 00 0A  00 DA 1E 40
 00 00 80 BF  F3  00 09 00 40  D0 CE B8 42
 00 00 80 BF  F3  00 09 00 41  80 BB 1F 42
-00 00 80 BF  B3  00 01 EF 00  01 93 00 07
-FE 00 00 
+00 00 80 BF  B3  00 01 EF 00  01
 ```
 
 **Example:**
@@ -655,20 +654,24 @@ FE 00 00
 B3 00 09 84
 00 40 E0 85 2E 43
 00 00 80 BF  F3  00 09 00 41  58 B1 85 43
-00 00 80 BF  B3  00 01 EF 00  01 93 00 07
-FE 00 00
+00 00 80 BF
+B3 00 01 EF 00 
+01
 ```
 
 - Many of these seem to be floats
-- ``07 FE 00 00`` may signal end of section
 
 # Footer
-
 - **offset:** ``N/A``
-- **length:** ``0x09``
+- **blocktype:** ``0xFE``
 
 ```
-00 00 15 01  
-++ ++ ++ 40  //Entity ID
+93
+00
+07
+FE
+00 00 00 00
+15 01 
+19 00 00 40 // Entity ID
 00
 ```
