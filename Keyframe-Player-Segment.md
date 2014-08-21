@@ -388,14 +388,23 @@ DA 07 00 00 // 2010 (Item ID of Total Biscuit of Rejuvenation)
 - **length:** ``0x0C`` or ``0x0F``
 There are at least 3 possible headers:
 ```
-A3 00 !! !! 00 00 !! 00 !! 01 00 00
+A3 00 XX XX XX XX !! 00 XX XX XX XX
+                       |p1
 ```
-**Marker 1 AND 4:** can be `0x28` or `0x20` or `0x24`  
-**Marker 2:** can be `0x00` or `0x01`  
-**Marker 3:** can be `0x45` or `0x46`  
+**XX XX XX XX** is the length of the playerData section starting from p1.
+
+Length | Reason
+----------- | ------
+0x128 | All data present
+0x120 | No jungle data
+0x124 | ?
+
+**Marker 1:** can be `0x45` or `0x46`  
 
 ```
-F7 44 28 01 00 00 45 00 28 01 00 00 
+23 
+09 01 FF 44 // float: 2040.8 
+28 01 00 00 46 00 28 01 00 00 // same as with A3
 ```
 
 - Further **offsets** will be calculated assuming header length of ``0x0C`` bytes
