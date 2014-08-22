@@ -48,7 +48,7 @@ Bit 4: Bytes reserved for the contentlength
  * 1 => 1 byte
 
 Bits 5-8:
- * seem to be constant in keyframes but can differ in chunks.
+ * unknown, but they don't affect size
    
 ## Block structure
 
