@@ -115,7 +115,7 @@ XX XX XX XX  !!                 // Marker #2
 
 # Runes, Summoners and Masteries Block
 - **blocktype:** ``0x2A``
-- **blockdata:** Entity ID
+- **blockparam:** Entity ID
 
 Example
 ```
@@ -123,7 +123,7 @@ Example
 00
 12 02 00 00 // [contentlength]
 2A // [blocktype]
-19 00 00 40 // Entity ID [blockdata]
+19 00 00 40 // Entity ID [blockparam]
 [... 0x212 bytes ...]
 ```
 
@@ -275,7 +275,7 @@ B3
 00
 98 // [contentlength]
 FE // [blocktype]
-00 // [blockdata]
+00 // [blockparam]
 0C 01 // unknown (part of blockcontent)
 ```
 
@@ -600,8 +600,6 @@ F3 00 03
 
 - **offset:** ``N/A``
 - **length:** ``variable``
-
-It is encoded as an [dynamic array](https://github.com/loldevs/leaguespec/wiki/General-Binary-Format#dynamic-array).
 
 **Example:** 
 
