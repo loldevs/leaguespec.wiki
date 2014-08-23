@@ -11,6 +11,6 @@ This page should have been created a long time ago. People tend to use different
 | Snowl                  | Snowl                  | GMT+10   |
 | Tastefull              | Tastefull              | GMT+2    |
 | themasch               | masch                  | GMT+2    |
-| tyscorp                | Amec                   |          |
+| tyscorp                | Amec                   | GMT+10   |
 | toulouse               | toulouse               | GMT-7    |
 | Boreeas                | Boreeas                | CE(S)T   |
