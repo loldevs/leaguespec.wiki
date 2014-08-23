@@ -252,7 +252,7 @@ To get the **talentId** from this entry, one can use this formula:
 
 ```
 00 00 00 00 ...
-1E // 30: Probably summoner level or points spent 
+1E // 30: Summoner level
 XX
 ```
 
