@@ -1,10 +1,10 @@
 # Table of content:
   - [Notes](#wiki-notes)
-  - [Player Segment Header Block](#wiki-playersegment-header-block)
+  - [Player Header](#wiki-player-header)
     - [Summoner name](#wiki-summoner-name)
     - [Champion name](#wiki-champion-name)
     - [Unknown data](#wiki-unknown-data)
-  - [Runes, Summoners and Masteries Block](#wiki-runes-summoners-and-masteries-block)
+  - [Summoner Data](#wiki-summoner-data)
     - [Runes](#wiki-rune-page)
       - **9** [Marks](#wiki-marks)
       - **9** [Seals](#wiki-seals)
@@ -13,45 +13,30 @@
     - [Summoner Spells](#wiki-summoner-spells)
     - [Masteries](#wiki-mastery-page)
       - **n** [Mastery entries](#wiki-mastery-entry)
-      - [Padding](#wiki-padding)  
-  - [Items](#wiki-item-block)
-    - [Header](#wiki-header-2)
+      - [Padding](#wiki-padding)
+    - [Summoner level](#wiki-summoner-level)
+  - [Inventory](#wiki-inventory)
+    - [Header](#wiki-header-1)
     - **10** [Item entries](#wiki-item-entry)
     - **10** [Item cooldown](#wiki-item-cooldown)
     - **10** [Item base cooldown](#wiki-item-base-cooldown)
     - [(Item replacements)](#wiki-item-replacements)
-  - [Player data](#wiki-player-data)
-    - [Header](#wiki-header-3)  
+  - [Player stats](#wiki-player-stats)
+    - [Header](#wiki-header-2)  
     - [Data](#wiki-data)  
     - [Notes](#wiki-notes-1)  
-  - [Abilities](#wiki-abilities)
-    - [Header](#wiki-header-4)
-    - [Ability entities](#wiki-ability-entry)
+  - **4** [Abilities](#wiki-abilities)
   - [String data](#wiki-string-data)
   - [Unknown data](#wiki-unknown-data-2)
   - [Footer](#wiki-footer)
 
 # Notes
-- Offsets are relative to their parent sections/segments.
+- Offsets are relative to their block.
 - **Patch 4.8**: this patch introduce a new item (10th).
 
-# Playersegment Header Block
-- **offset:** ``0x00``
-- **length:** ``0x17``
+# Player Header
 - **blocktype:** ``0x4C`` or ``0x4B``
-
-There are many possible sequences for the beginning of the header.
-```
-!! !! C3 !! 00 [00 00 00]
-```
-
-* **Marker #1** : can be `0x93` or `0xB3`  
-* **Marker #2** : can be `0x00` or `0x01`  
-* **Marker #3** : can be `0x4B` or `0x4C`
-
-**Note:** when the #1 marker is `0x93`, there is three more `0x00` at the end, example : `93 01 C3 4B 00 00 00 00`
-
-This is followed by the rest of the header. (the structure of this is consistent)
+- **length:** ``0xC3``
 
 ```
 ++ ++ ++ 40                 // Entity ID
@@ -64,12 +49,12 @@ XX FF XX 00
 - **Entity ID** is usually increased by **1** for each player, however, some IDs may be skipped for unknown reasons
 - **Player number** is a unique number assigned to each player, ranging from ``0x00`` to ``0x09`` for a 5v5 game
 - Ordering of **player number** is unknown
-- Further **offsets** will be calculated assuming header length of ``0x17`` bytes
 
 ## Summoner Name
 
-- **offset:** ``0x17``
+- **offset:** ``0x12``
 - **length:** ``0x80``
+- **encoding:** UTF-8
 
 **Example:**
 
@@ -88,7 +73,7 @@ XX FF XX 00
 
 ## Champion Name
 
-- **offset:** ``0x97``
+- **offset:** ``0x92``
 - **length:** ``0x10``
 
 ```
@@ -97,9 +82,9 @@ XX FF XX 00
 
 - bytes after first ``0x00`` byte are meaningless
 
-# Unknown data
+## Unknown data
 
-- **offset:** ``0xA7``
+- **offset:** ``0xA3``
 - **length:** ``0x21``
 
 ```
@@ -113,8 +98,9 @@ XX XX XX XX  !!                 // Marker #2
 - **Marker #1** can only be ``0x00`` or ``0x01``
 - **Marker #2** can only be ``0x00`` or ``0x02``
 
-# Runes, Summoners and Masteries Block
+# Summoner Data
 - **blocktype:** ``0x2A``
+- **length:** ``0x212``
 - **blockparam:** Entity ID
 
 Example
@@ -128,6 +114,7 @@ Example
 ```
 
 ## Rune Page
+- **offset:** ``0x0``
 - **length:** ``0x78``
 - The rune page consists of 30 rune IDs
 - A rune ID is a 32-bit integer, example : `83 14 00 00` >>> `5251`
@@ -193,8 +180,25 @@ D7 14 00 00
 ```
 
 ## Summoner spells
-- **length:** `0x4`
-- **quantity:** 2
+- **offset:** ``0x78``
+- **length:** `0x8`
+- A summoner spell is represented by a 32-bit value:
+
+Value | Spell
+--- | ---
+244f3606 | Ignite
+a86e4906 | Flash
+1caf6403 | Heal
+95865e06 | Smite
+64134f00 | Teleport
+e4baa808 | Exhaust
+82b9cf0c | Barrier
+21746503 | Clarity
+95cc4a06 | Ghost
+eeaf870d | Garrison
+65678909 | Clairvoyance
+94204d06 | Cleanse
+a5b3c805 | Revive
 
 Example
 ``` 
@@ -207,14 +211,11 @@ A8 6E 49 06 // Flash
 24 4F 36 06 // Ignite
 ```
 
-See [this comment](https://github.com/loldevs/leaguespec/issues/27#issuecomment-52846156) for a list of spells.
-
 ## Mastery Page
-- **length:** ``0x194 - 0x8``
+- **offset:** ``0x80``
+- **length:** ``0x190``
 
 ### Mastery Entry
-
-- **offset:** ``0x00``
 - **length:** ``0x05``
 
 ```
@@ -251,23 +252,25 @@ To get the **talentId** from this entry, one can use this formula:
 ### Padding
 
 ```
-00 00 00 00 ...
-1E // 30: Summoner level
-XX
+... 00 00 00 00 ...
 ```
 
-# Item Block
+## Summoner level
+- **offset:** 0x210
 
-- **offset:** ``0x2E3``
-- **length:** ``0x77``
+```
+1E // 30
+XX // unknown
+```
+
+# Inventory
 - **blocktype:** ``0xFE``
+- **length:** ``0x98``
+- This block is also used for towers, and maybe other entities.
 
 **Important note :** items are saved only on the `keyframe + 1`. For example, I'm on the first minute (00:xx) of the game, so purchased items should be saved on `the keyframe 2` (01:00), but they will be saved on the `keyframe 3` (02:00). Be careful.
 
 ## Header
-
-- **offset:** ``0x00``
-- **length:** ``0x09``
 
 Example
 ```
@@ -276,19 +279,19 @@ B3
 98 // [contentlength]
 FE // [blocktype]
 00 // [blockparam]
-0C 01 // unknown (part of blockcontent)
+0C 01 // container type (?)
 ```
 
 ## Item Entry
 
 *Item entries are empty the two first keyframes, all items ID are set to zero*
 
-- **offset:** ``0x09``
+- **offset:** ``0x02``
 - **length:** ``0x07``
 - **quantity:** 10
 
 ```
-++ ++ 00 00             // Item ID
+++ ++ ++ ++             // Item ID
 !!                      // Index (slot)
 !!                      // Quantity
 !!                      // Charges
@@ -328,7 +331,7 @@ D1 07 00 00
 
 ## Item cooldown
 
-- **offset:** ``0x46``
+- **offset:** ``0x48``
 - **length:** ``0x04``
 - **quantity:** 10
 
@@ -352,7 +355,7 @@ D1 07 00 00
 
 ## Item base cooldown
 
-- **offset:** ``0x6E``
+- **offset:** ``0x70``
 - **length:** ``0x04``
 - **quantity:** 10
 
@@ -374,37 +377,34 @@ D1 07 00 00
 - Represents the **base cooldown** for each item that is currently on cooldown as a float in seconds.
 
 ## (Item replacements)
-This section is only sometimes present.
-- **offset:** ``0x96``
-- **length:** ``0xE``
-- **quantity:** 1
+This block sometimes follows the inventory.
+- **length:** ``0xA``
 
 **Example:**
 
 ```
 F3 00 0A 00
-1C 01
+1C 01 // Same as inventory
 D3 07 00 00 // 2003 (Item ID of Health Potion)
 DA 07 00 00 // 2010 (Item ID of Total Biscuit of Rejuvenation)
 ```
 
 - This probably means that Health Potions should be replaced with Biscuits.
 
-# Player data
-
-- **offset:** ``0x34F``
-- **length:** ``L1`` (variable)
+# Player stats
+- **blocktype:** ``0x46`` or ``0x45``
+- **length:** ``0x128`` or ``0x120``
 
 ## Header
 
-- **offset:** ``0x00``
-- **length:** ``0x0C`` or ``0x0F``
-There are at least 3 possible headers:
+**Example:**
+
 ```
-A3 00 XX XX XX XX !! 00 XX XX XX XX
-                       |p1
+A3 00 
+28 10 00 00 // [contentlength]
+46 // [blocktype]
+00 // [blockparam]
 ```
-**XX XX XX XX** is the length of the playerData section starting from p1.
 
 Length | Reason
 ----------- | ------
@@ -412,17 +412,14 @@ Length | Reason
 0x120 | No jungle data
 0x124 | ?
 
-**Marker 1:** can be `0x45` or `0x46`  
+The first 4 bytes are always the contentlength again:
 
 ```
-23 
-09 01 FF 44 // float: 2040.8 
-28 01 00 00 46 00 28 01 00 00 // same as with A3
+28 01 00 00
 ```
-
-- Further **offsets** will be calculated assuming header length of ``0x0C`` bytes
 
 ## Data
+- **offset:** ``0x4``
 
 Offset | Hexadecimal | Length | Type | Value | Description | Note
 ------------ | ------------- | ------------- | ------------- | ------------- | ------------- | -------------
@@ -501,9 +498,6 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0x12A | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0x12E | 00 00 | 0x02 | integer | 0 | Padding | 
 
-- This section actually seems to have constant length of ``0x130``
-  - In some cases, there seems to be some very short sections before or after it
-
 ## Notes
 
 ### Unreal kills
@@ -518,48 +512,11 @@ Can be `100` for BLUE team or `200` for PURPLE team
 ### Jungle data
 This jungle data is not present in the keyframe on a map without jungle, like ARAM (Howling Abyss) and Dominion (The Crystal Scar) modes
 
-###
 # Abilities
+- **blocktype:** ``0x15``
+- **length:** ``0x3``
 
-- **offset:** ``0x34F + L1``
-- **length:** ``N/A``
-
-## Header
-
-- **offset:** ``0x00``
-- **length:** ``0x04``
-
-One of
-```
-B3 00 03 15
-```
-```
-B3 01 03 15
-```
-or the following, which are probably cut off:
-```
-7F 44 03 15 
-```
-```
-70 44 03 15 
-```
-```
-F0 43 03 15
-```
-They should look like:
-```
-?? XX XX XX XX 03 15
-```
-with XX XX XX XX being a float.
-
-## Ability entry
-
-- **offset:** ``0x04``
-- **length:** ``0x07`` or ``0x0A``
-
-Each of the ability entries starts with 4 bytes
-```
-00  
+```  
 !!  // Ability number
 !!  // Ability level
 00
@@ -567,39 +524,21 @@ Each of the ability entries starts with 4 bytes
 - **Ability number** refers to ability number, ranging from ``0x00`` to ``0x03``
 - **Ability level** refers to ability level
 
-The first 3 abilities have two different (discovered thus far) structures, depending on the value of the first byte.
-
-```
-F3 00 03
-```
-```
-73 XX XX XX XX 03
-```
-```
-33 XX XX XX XX ??
-```
-- the ```XX XX XX XX``` are floats, which seem to always contain the timestamp of the current keyframe
-
 **Example:**
 ```
-00 00 00 01  F3 00 03
-00 01 00 01  F3 00 03
-00 02 00 01  F3 00 03
-00 03 00 01
-```
-
-**Example:**
-```
-00 00 01 00  73 F0 0F 70 42 03
-00 01 00 00  F3 00 03
-00 02 00 00  F3 00 03
-00 03 00 00 
+B3 00 03 15 00
+00 00 01 // Q
+F3 00 03 00
+01 00 01 // W
+F3 00 03 00
+02 00 01 // E
+F3 00 03 00
+03 00 01 // R
 ```
 
 # String data
 
-- **offset:** ``N/A``
-- **length:** ``variable``
+- **blocktype:** ``0x17``
 
 **Example:** 
 
@@ -663,16 +602,16 @@ B3 00 01 EF 00
 - Many of these seem to be floats
 
 # Footer
-- **offset:** ``N/A``
 - **blocktype:** ``0xFE``
+- **length:** ``0x7``
 
 ```
 93
 00
-07
-FE
-00 00 00 00
-15 01 
+07 // [contentlength]
+FE // [blocktype]
+00 00 00 00 // [blockparam]
+15 01 // container type (?)
 19 00 00 40 // Entity ID
 00
 ```
