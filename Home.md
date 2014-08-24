@@ -16,6 +16,7 @@ Read our [meeting summaries](./Meeting-Summaries)  here
  * [REST Service](./REST-Service)
 
 ### Data Structure
+ * [General Binary Format](./General-Binary-Format)
  * [Keyframe Specification](./Keyframe-Specification)
    * [Player Segment](./Keyframe-Player-Segment)
    * [Turret Segment](./Keyframe-Turret-Segment)
