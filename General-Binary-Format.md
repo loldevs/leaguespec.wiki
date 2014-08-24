@@ -67,7 +67,6 @@ F3 [00] [03] [00] ...
 
 ## Notes
  * The blocktype ``0xFE`` seems to be a container for various different types, determined by the first 2 bytes of the content. (They probably ran out of types with only 1 byte for type.)
- * Block order matters, e.g. the Playeritems block does not contain an entityId or playerId, so its owner has to be determined by order.
 
 
 # Example keyframe
