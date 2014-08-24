@@ -11,17 +11,21 @@
 
 The time will be all zero for champion select / loading chunks. 
 
-# Item Purchase Segment
+# Item Purchase
+- **blocktype:** ``0x6F``
+- **length:** ``0x8``
 
 ```
-08 6F PP XX XX 00 00 YY ZZ ZZ 40
+13
+3F 89 29 42 // time
+08 // length
+6F // blocktype
+19 00 00 40 // Entity ID
+E9 03 00 00 // Item ID
+00 // Slot ID
+01 00 // Item count on slot
+40
 ```
-
-* **PP** Entity ID, it might be 1 or 4 bytes, it varies if it is inside an action block or not.
-* **XX** Item ID
-* **YY** Slot ID (starts at 0)
-* **ZZ** Total item count on the given Slot
-* **??** Not certain about it, it seems to range from 90-96 but sometimes it is a completely different value.
 
 # Champion Ability Spending Segment
 
