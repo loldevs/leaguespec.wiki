@@ -40,7 +40,7 @@ _PS: it may contains more bytes, to be more precise, 12 bytes, but this is the m
 
 # Experience Gain
 - **blocktype:** ``0x22``
-- **length:** ``0x12``
+- **length:** ``12``
 
 ```
 22
