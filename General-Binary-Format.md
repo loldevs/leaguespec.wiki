@@ -61,13 +61,39 @@ F3 [00] [03] [00] ...
 93 [00] [07] (FE) [00 00 00 00] ..
 73 [XX XX XX XX] [03] [00] ...
 ```
- * time => Makes sense in chunks, not so much in keyframes (hence it's zero most of the time)
- * blocktype => What type of block it is
- * blockparam => Block-specific
 
-## Notes
+### Blocktype
+ * A blocktype is a certain kind of message, or packet
+ * They usually have the same size, or at least share structure
+ * They are shared across keyframes and chunks
  * The blocktype ``0xFE`` seems to be a container for various different types, determined by the first 2 bytes of the content. (They probably ran out of types with only 1 byte for type.)
 
+### Time
+ * In Gametime, specifies when the block (like an event) occurred and should be replayed.
+ * It does not (significantly) change in a keyframe.
+
+### Blockparam
+ * Most of the time, the 32-bit values are entity IDs
+ * At least in some cases, the 8-bit values are, like with time, relative to the previous entity ID.
+
+Example: Towers(0x9b) in a keyframe
+```
+[0x7ce]	marker: 0x93	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x40000001
+[0x820]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0x8bd]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0x90c]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0x9a9]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0x9f8]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0xa95]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0xae4]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0xb81]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0xbd0]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0xc6d]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0xcbc]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[0xd59]	marker: 0xb3	time: 0.000801043s	size: 0x4a	type: 0x9d	param: 0x1
+[0xda8]	marker: 0xb3	time: 0.000801043s	size: 0x98	type: 0xfe	param: 0x0
+[etc...]
+```
 
 # Example keyframe
 ## Keyframe header
