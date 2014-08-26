@@ -52,6 +52,7 @@ _PS: it may contains more bytes, to be more precise, 12 bytes, but this is the m
 # Gold gain
 - **blocktype:** ``0xE4``
 - **length:** ``0x8``
+
 This is sent at least 2 times every 0.5sec for each player. One contains minion gold (?) and one GP5.
 
 ```
