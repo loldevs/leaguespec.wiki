@@ -37,3 +37,14 @@ E9 03 00 00 // Item ID
 * **XX** Ability ID
 
 _PS: it may contains more bytes, to be more precise, 12 bytes, but this is the most important part._
+
+# Experience Gain
+- **blocktype:** ``0x22``
+- **length:** ``0x12``
+
+```
+22
+19 00 00 40 // Player Entity ID
+19 00 00 40 // Entity ID that died giving XP
+00 00 96 43 // XP gained as a float
+```
