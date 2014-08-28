@@ -80,3 +80,16 @@ F3 00 08 00 // Block header
 ?? // camp id
 ??????????????? // ASCII chars for Jungle Creep name
 ```
+
+# Start Deathtimer
+- **blocktype:** ``0x5E``
+- **length:** ``0x12``
+
+```
+B3 00 12 5E 00 // Block header
+1A 00 00 40 // Player entity ID
+00 00 00 00
+07 00 00 00
+00 00 70 41 // 15.0, deathtimer in seconds
+00 4C
+```
