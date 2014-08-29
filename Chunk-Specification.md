@@ -94,8 +94,9 @@ B3 00 12 5E 00 // Block header
 00 4C
 ```
 
-# Movement commands (Waypoints) - shows unit location when they start a new movement, and the location they are headed
-# Mostly useful for extracting position data but isn't updated constantly, i.e. when someone clicks to move across the map and waits the entire time to arrive (though you could calculate this given the movement speed)
+# Movement commands (Waypoints)
+- **Shows unit location when they start a new movement, and the location they are headed**
+- **Mostly useful for extracting position data but isn't updated constantly, i.e. when someone clicks to move across the map and waits the entire time to arrive (though you could calculate this given the movement speed)**
 
 - **blocktype:** ``0x61``
 
