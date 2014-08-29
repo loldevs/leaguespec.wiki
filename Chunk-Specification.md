@@ -93,3 +93,32 @@ B3 00 12 5E 00 // Block header
 00 00 70 41 // 15.0, deathtimer in seconds
 00 4C
 ```
+
+# Movement commands (Waypoints) - shows unit location when they start a new movement, and the location they are headed
+# Mostly useful for extracting position data but isn't updated constantly, i.e. when someone clicks to move across the map and waits the entire time to arrive (though you could calculate this given the movement speed)
+
+- **blocktype:** ``0x61``
+
+```
+// x and y coords are relative to the center of the map (i.e. the middle of the map is x=0, y=0)
+ff ff ff ff // time as a float from game begin
+01 // number of units associated with this packet (numUnits)
+00 // magic zero?, or maybe will populate if the number of units > 0xff somehow
+// repeated struct : numUnits
+  02 // number of coordinates for unit (numCoords)
+     // if 3 coords, 2 coords expected?
+     // if odd number of coords (besides 3), first bitmask byte will be 0xff and will not start with lsb, but numCoords%8 lsb (so if 5 coordinates, will start with the 5th lsb), corner case, may be incorrect
+  19 00 00 40 // entity id
+  // repeated struct : (floor((numCoords - 2)/8))
+    ff // bit mask for absolute or relative position
+  ff ff // starting x coords, signed 2byte
+  ff ff // starting y coords. signed 2byte
+  // repeated struct : numCoords/2 (really repeats : numCoords times, but each coord alternates between x and y, so struct is twice as big, and there may be a spare coord at the end in odd cases)
+    ff, ff ff // x coord, dependant on bitmap
+    ff, ff ff // y coord, dependant on bitmap
+              // if bitmask bit is 1, relative position (signed 1 byte)
+              // if bitmask bit is 0, absolution position (signed 2 bytes)
+              // bitmask starts with (first byte after entity id, lsb -> msb) -> (following bytes, lsb -> msb)
+  // if numCoords is odd (besides 3), will have extra coord that doesn't belong to x or y, see not from previous struct
+  ff, ff ff // unknown coord, dependant on bitmap
+```
