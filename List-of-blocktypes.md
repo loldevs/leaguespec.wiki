@@ -14,5 +14,6 @@ ID | Size | Size Guess | Param | Function | Function Guess | Notes
 0x68 | | | | | Allchat | 
 0x6B | | | | | Cast summoner |
 0x6F | 0x8 | | EntID | Purchase item | |
+0x85 | 0x9 | | | | |
 0x9D | 0x4A | | EntID | Tower header | |
 0xE4 | 0x8 | | 0x0 | Gold gain | |
