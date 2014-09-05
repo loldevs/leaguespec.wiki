@@ -1,0 +1,66 @@
+# Packets
+## Overview
+ID | Purpose | Blockparam | Structure | Size | Notes
+---|---|---|---|---|---
+0x03 | ?Spawn minion | | | |
+0x15 | Ability level | EntID | | 0x3 |
+0x21 | ?Death recap data | | | |
+0x22 | Experience gain | 0 | | 0xC |
+0x2A | Summoner data | EntID | | 0x212 |
+0x46 | Player stats | EntID | | 0x128/0x120 |
+0x4C | Player header | 0 | | 0xC3 |
+0x5B | ?Backport | | | |
+0x5E | Start deathtimer | EntID | | 0x12 |
+0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
+0x63 | Spawn jungle | | | 0x152 |
+0x65 | Take damage | Receiver EntID | [?type-b][receiver-e][dealer-e][amount-f] | 0xD | 
+0x68 | ?Allchat | | | |
+0x6B | ?Cast summoner | | | |
+0x6F | Purchase item | | | 0x8 |
+0x85 | | | | 0x9 |
+0x9D | Tower header | EntID | | 0x4A |
+0xE4 | Gold gain | 0 | | 0x8 |
+
+***Type legend***:
+
+Symbol | Name | Size in bytes
+---|---|---
+b | byte | 1
+i/u8 | (u)int8 | 1
+i/u16 | (u)int16 | 2
+i/u32 | (u)int32 | 4
+f | float | 4
+e | Entity ID | 4
+
+## Extended structure
+
+### 0x61 - Move command
+
+- **Shows unit location when they start a new movement, and the location they are headed**
+- **Mostly useful for extracting position data but isn't updated constantly, i.e. when someone clicks to move across the map and waits the entire time to arrive (though you could calculate this given the movement speed)**
+
+- **blocktype:** ``0x61``
+
+```
+// x and y coords are relative to the center of the map (i.e. the middle of the map is x=0, y=0)
+ff ff ff ff // time as a float from game begin
+01 // number of units associated with this packet (numUnits)
+00 // magic zero?, or maybe will populate if the number of units > 0xff somehow
+// repeated struct : numUnits
+  02 // number of coordinates for unit (numCoords)
+     // if 3 coords, 2 coords expected?
+     // if odd number of coords (besides 3), first bitmask byte will be 0xff and will not start with lsb, but numCoords%8 lsb (so if 5 coordinates, will start with the 5th lsb), corner case, may be incorrect
+  19 00 00 40 // entity id
+  // repeated struct : (floor((numCoords - 2)/8))
+    ff // bit mask for absolute or relative position
+  ff ff // starting x coords, signed 2byte
+  ff ff // starting y coords. signed 2byte
+  // repeated struct : numCoords/2 (really repeats : numCoords times, but each coord alternates between x and y, so struct is twice as big, and there may be a spare coord at the end in odd cases)
+    ff, ff ff // x coord, dependant on bitmap
+    ff, ff ff // y coord, dependant on bitmap
+              // if bitmask bit is 1, relative position (signed 1 byte)
+              // if bitmask bit is 0, absolution position (signed 2 bytes)
+              // bitmask starts with (first byte after entity id, lsb -> msb) -> (following bytes, lsb -> msb)
+  // if numCoords is odd (besides 3), will have extra coord that doesn't belong to x or y, see not from previous struct
+  ff, ff ff // unknown coord, dependant on bitmap
+```
