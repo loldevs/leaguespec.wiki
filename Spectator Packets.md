@@ -1,6 +1,6 @@
 # Packets
 ## Overview
-ID | Purpose | Blockparam | Structure | Size | Notes
+ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
 0x03 | ?Spawn minion | | | |
 0x15 | Ability level | EntID | | 0x3 |
@@ -13,7 +13,7 @@ ID | Purpose | Blockparam | Structure | Size | Notes
 0x5E | Start deathtimer | EntID | | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
 0x63 | Spawn jungle | | | 0x152 |
-0x65 | Take damage | Receiver EntID | [?type-b][receiver-e][dealer-e][amount-f] | 0xD | 
+0x65 | Take damage | Receiver EntID | [?type-b] [receiver-e] [dealer-e] [amount-f] | 0xD | 
 0x68 | ?Allchat | | | |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | | | 0x8 |
