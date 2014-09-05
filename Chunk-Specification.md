@@ -134,3 +134,13 @@ ff ff ff ff // time as a float from game begin
 19 00 00 40 // Damage dealer
 2B EB C2 43 // Amount as a float
 ```
+
+# Ability Level
+- **blocktype:** ``0x15``
+- **length:** ``0x03``
+
+Structure:
+```
+abilityId:  short
+level:      byte
+```
