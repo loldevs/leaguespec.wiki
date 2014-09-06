@@ -15,7 +15,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x5B | ?Backport | | | |
 0x5E | Start deathtimer | EntID | unk1 = 0: i32 <br> unk2 = 7: i32 <br> duration: float <br> unk3 = 0x4c00: u16  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
-0x62 | PKT_S2C_StartSpawn | 0 | | 0x2 |
+0x62 | PKT_S2C_StartSpawn | 0 | unk1: uint16? | 0x2 |
 0x63 | Spawn jungle | | | 0x152 |
 0x65 | Take damage | Receiver EntID | type(?): b <br /> receiver: eid <br /> dealer: eid <br /> amount: float | 0xD | 
 0x68 | Chat message | | | variable |
