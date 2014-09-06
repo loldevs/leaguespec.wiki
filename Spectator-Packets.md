@@ -10,6 +10,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x2A | Summoner data | EntID | | 0x212 |
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
+0x54 | PKT_SynchVersionS2C_s | 0 | | |
 0x5B | ?Backport | | | |
 0x5E | Start deathtimer | EntID | unk1 = 0: i32 <br> unk2 = 7: i32 <br> duration: float <br> unk3 = 0x4c00: u16  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
