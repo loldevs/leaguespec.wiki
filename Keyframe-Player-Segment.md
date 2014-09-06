@@ -309,7 +309,7 @@ D1 07 00 00
 00
 ```
 
-- This **item ID** does not map to any item
+- This is the recall spell in form of an item
 
 **9th:**
 
