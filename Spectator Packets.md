@@ -20,7 +20,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | | (entityId: eid)? <br> itemId: u32 <br> slotId: u8 <br> countOnSlot: u16 <br> unk1: b | 0x8 |
 0x85 | | 0 | counter: u8 <br> unk1: float <br> unk2 = -1: float | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown)
-0x92 | Game ID | 0 | gameId: u64 <br> unk1: b[80] | 0x88 |
+0x92 | Game ID | 0 | gameId: u64 <br> unk1: b[0x80] | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xE4 | Gold gain | 0 | (receivingEntity: eid)? <br /> gain: float | 0x8 |
 
