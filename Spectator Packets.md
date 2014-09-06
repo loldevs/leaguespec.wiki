@@ -3,10 +3,10 @@
 ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
 0x03 | ?Spawn minion | | | |
-0x15 | Ability level | EntID | [abilityId: u16] [level: u8] | 0x3 |
-0x17 | Define Effect | ??? | [effectId(?): u16] [name: cstr] | variable |
+0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
+0x17 | Define Effect | ??? | effectId(?): u16 <br /> name: cstr | variable |
 0x21 | ?Death recap data | | | |
-0x22 | Experience gain | 0 | ([receivingEntity: eid])? [givingEntity: eid] [expGained: f] | 0xC |
+0x22 | Experience gain | 0 | (receivingEntity: eid)? <br /> givingEntity: eid <br /> expGained: float | 0xC |
 0x2A | Summoner data | EntID | | 0x212 |
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
@@ -14,19 +14,20 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x5E | Start deathtimer | EntID | | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
 0x63 | Spawn jungle | | | 0x152 |
-0x65 | Take damage | Receiver EntID | [?type: b] [receiver: eid] [dealer: eid] [amount: f] | 0xD | 
+0x65 | Take damage | Receiver EntID | type(?): b <br /> receiver: eid <br /> dealer: eid <br /> amount: float | 0xD | 
 0x68 | ?Allchat | | | |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | | | 0x8 |
 0x85 | | | | 0x9 |
 0x9D | Tower header | EntID | | 0x4A |
-0xE4 | Gold gain | 0 | ([receivingEntity: eid])? [gain: f] | 0x8 |
+0xE4 | Gold gain | 0 | (receivingEntity: eid)? <br /> gain: float | 0x8 |
 
 ***Type legend***:
+
 Structure:
-[name: type]
-[name(?): type] - Field may have different meaning
-([name: type])? - Structure uncertain, field may not actually be contained in packet
+- name: type
+- name(?): type - Field may have different meaning
+- (name: type)? - Structure uncertain, field may not actually be contained in packet
 
 Symbol | Name | Size in bytes
 ---|---|---
@@ -34,7 +35,7 @@ b | byte | 1
 i/u8 | (u)int8 | 1
 i/u16 | (u)int16 | 2
 i/u32 | (u)int32 | 4
-f | float | 4
+f/float | float | 4
 eid | Entity ID | 4
 cstr | String (null-terminated) | variable
 str | String (length-prefixed) | variable
