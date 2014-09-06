@@ -27,17 +27,6 @@ E9 03 00 00 // Item ID
 40
 ```
 
-# Champion Ability Spending Segment
-
-```
-03 15 PP XX XX XX ...
-```
-
-* **PP** Entity ID, it might be 1 or 4 bytes, it varies if it is inside an action block or not.
-* **XX** Ability ID
-
-_PS: it may contains more bytes, to be more precise, 12 bytes, but this is the most important part._
-
 # Experience Gain
 - **blocktype:** ``0x22``
 - **length:** ``12``
