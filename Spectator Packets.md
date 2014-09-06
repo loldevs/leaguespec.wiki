@@ -78,6 +78,13 @@ ff ff ff ff // time as a float from game begin
   ff, ff ff // unknown coord, dependant on bitmap
 ```
 
+### 0x85 - Unknown 
+
+Offset | Name | Type | Notes
+-------|------|------|------
+0 | counter | u8 | 
+1 | unk1 | float(?) | Usually 0, sometimes values between 0 and ~200
+5 | unk2 | float | Always -1
 
 ## Notes
 
