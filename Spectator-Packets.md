@@ -4,7 +4,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
 0x03 | ?Spawn minion | | | |
 0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
-0x17 | Define Effect | ??? | effectId(?): u16 <br /> name: cstr | variable |
+0x17 | Define Effect | ??? | effectId(?): u16 <br /> name: cstr | variable | Sometimes carries two additional bytes at the end
 0x21 | ?Death recap data | | | |
 0x22 | Experience gain | 0 | (receivingEntity: eid)? <br /> givingEntity: eid <br /> expGained: float | 0xC |
 0x2A | Summoner data | EntID | | 0x212 |
