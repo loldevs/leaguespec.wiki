@@ -11,13 +11,13 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
 0x5B | ?Backport | | | |
-0x5E | Start deathtimer | EntID | | 0x12 |
+0x5E | Start deathtimer | EntID | unk1 = 0: i32 <br> unk2 = 7: i32 <br> duration: float <br> unk3 = 0x4c00: u16  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
 0x63 | Spawn jungle | | | 0x152 |
 0x65 | Take damage | Receiver EntID | type(?): b <br /> receiver: eid <br /> dealer: eid <br /> amount: float | 0xD | 
 0x68 | ?Allchat | | | |
 0x6B | ?Cast summoner | | | |
-0x6F | Purchase item | | | 0x8 |
+0x6F | Purchase item | | (entityId: eid)? <br> itemId: u32 <br> slotId: u8 <br> countOnSlot: u16 <br> unk1: b | 0x8 |
 0x85 | | | | 0x9 |
 0x9D | Tower header | EntID | | 0x4A |
 0xE4 | Gold gain | 0 | (receivingEntity: eid)? <br /> gain: float | 0x8 |
