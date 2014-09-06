@@ -144,3 +144,13 @@ Structure:
 abilityId:  short
 level:      byte
 ```
+
+# Effect Definition
+- **blocktype:** ``0x17``
+- **length:** variable
+
+Structure:
+```
+effectId:    short
+effectName:  string (null-terminated)
+```
