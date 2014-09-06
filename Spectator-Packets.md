@@ -3,6 +3,7 @@
 ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
 0x03 | ?Spawn minion | | | |
+0x11 | PKT_S2C_EndSpawn | | | 0x1 |
 0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
 0x17 | Define Effect | ??? | effectId(?): u16 <br /> name: cstr | variable | Sometimes carries two additional bytes at the end
 0x21 | ?Death recap data | | | |
@@ -10,18 +11,20 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x2A | Summoner data | EntID | | 0x212 |
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
-0x54 | PKT_SynchVersionS2C_s | 0 | | |
+0x54 | PKT_SynchVersionS2C_s | 0 | | |
 0x5B | ?Backport | | | |
 0x5E | Start deathtimer | EntID | unk1 = 0: i32 <br> unk2 = 7: i32 <br> duration: float <br> unk3 = 0x4c00: u16  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
+0x62 | PKT_S2C_StartSpawn | 0 | | 0x2 |
 0x63 | Spawn jungle | | | 0x152 |
 0x65 | Take damage | Receiver EntID | type(?): b <br /> receiver: eid <br /> dealer: eid <br /> amount: float | 0xD | 
-0x68 | ?Allchat | | | |
+0x68 | Chat message | | | variable |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | | (entityId: eid)? <br> itemId: u32 <br> slotId: u8 <br> countOnSlot: u16 <br> unk1: b | 0x8 |
 0x85 | | 0 | counter: u8 <br> unk1: float <br> unk2 = -1: float | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown)
 0x92 | Game ID | 0 | gameId: u64 <br> unk1: b[0x80] | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
+0xC1 | Update gametimer | 0 | timer: float | 0x4 |
 0xE4 | Gold gain | 0 | (receivingEntity: eid)? <br /> gain: float | 0x8 |
 
 ***Type legend***:
