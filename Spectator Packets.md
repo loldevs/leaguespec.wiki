@@ -83,4 +83,4 @@ ff ff ff ff // time as a float from game begin
 ```
 0a 20 68 ce 42 00 00 80 bf
 ```
-- Seems to be <single counter byte> <float> <float = -1>
+- Seems to be [single counter byte] [float = usually 0] [float = -1]
