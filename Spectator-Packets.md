@@ -21,7 +21,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x68 | Chat message | | | variable |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | EntID | (entityId: eid)? <br> itemId: u32 <br> slotId: u8 <br> countOnSlot: u16 <br> unk1: b | 0x8 |
-0x85 | | EntID | counter: u8 <br> unk1: float <br> unk2 = -1: float | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown)
+0x85 | | EntID | [See here](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown) | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown-1)
 0x92 | Game ID | 0 | gameId: u64 <br> unk1: b[0x80] | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xC1 | Update gametimer | 0 | timer: float | 0x4 |
@@ -85,6 +85,14 @@ Offset | Name | Type | Notes
 0 | counter | u8 | 
 1 | unk1 | float(?) | Usually 0, sometimes values between 0 and ~200
 5 | unk2 | float | Always -1
+
+
+### 0xE4 - Gold Gain
+
+Offset | Name | Type | Notes
+-------|------|------|------
+0 | receivingEntitiy | eid | tentative
+4 | gain | float |
 
 ## Notes
 
