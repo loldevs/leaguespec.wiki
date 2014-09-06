@@ -73,3 +73,14 @@ ff ff ff ff // time as a float from game begin
   // if numCoords is odd (besides 3), will have extra coord that doesn't belong to x or y, see not from previous struct
   ff, ff ff // unknown coord, dependant on bitmap
 ```
+
+
+## Notes
+
+### 0x85 - Unknown
+- Usually in the form ``01 00 00 00 00 00 00 80 bf`` with the first byte incrementing
+- Other captured formats:
+```
+0a 20 68 ce 42 00 00 80 bf
+```
+- Seems to be <single counter byte> <float> <float = -1>
