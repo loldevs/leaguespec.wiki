@@ -11,7 +11,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x2A | Summoner data | EntID | | 0x212 |
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
-0x54 | PKT_SynchVersionS2C_s | 0 | | |
+0x54 | Synch Version | 0 | | |
 0x5B | ?Backport | | | |
 0x5E | Start deathtimer | EntID | unk1 = 0: i32 <br> unk2 = 7: i32 <br> duration: float <br> unk3 = 0x4c00: u16  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
@@ -21,11 +21,11 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x68 | Chat message | | | variable |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | EntID | (entityId: eid)? <br> itemId: u32 <br> slotId: u8 <br> countOnSlot: u16 <br> unk1: b | 0x8 |
-0x85 | | EntID | [See here](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown) | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown-1)
-0x92 | Game ID | 0 | gameId: u64 <br> unk1: b[0x80] | 0x88 |
+0x85 | | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown) | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x85---unknown-1)
+0x92 | Game ID | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x92---game-id) | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xC1 | Update gametimer | 0 | timer: float | 0x4 |
-0xE4 | Gold gain | 0 | (receivingEntity: eid)? <br /> gain: float | 0x8 |
+0xE4 | Gold gain | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0xe4---gold-gain) | 0x8 |
 
 ***Type legend***:
 
@@ -86,6 +86,12 @@ Offset | Name | Type | Notes
 1 | unk1 | float(?) | Usually 0, sometimes values between 0 and ~200
 5 | unk2 | float | Always -1
 
+### 0x92 - Game Id
+
+Offset | Name | Type | Notes
+-------|------|------|------
+0 | gameId | u64 |
+8 | unk1 | b[80] |
 
 ### 0xE4 - Gold Gain
 
