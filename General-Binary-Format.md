@@ -53,8 +53,8 @@ Bit 4: Bytes reserved for the contentlength
  * 0 => 4 bytes
  * 1 => 1 byte
 
-Bits 5-8:
- * unknown, but they don't affect size
+Bits 5-8: Channel (?)
+ * as defined [here](https://github.com/spudgy/IntWars/blob/master/common.h#L106)
  * 2 only occurs with 0x76, param is always 0
  * 3 is most common, it may have an entityId as param
  * 4 only occurs with 0x61 and 0xc4, param is always 0
