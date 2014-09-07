@@ -5,7 +5,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x03 | ?Spawn minion | | | | [Notes on structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x03---minion-spawn)
 0x11 | End Spawn | | | 0x1 |
 0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
-0x17 | Define Effect | EntID | effectId(?): u16 <br /> name: cstr | variable | Sometimes carries two additional bytes at the end
+0x17 | Create Effect | EntID |  | variable | Sometimes carries two additional bytes at the end
 0x21 | ?Death recap data | | | |
 0x22 | Experience gain | 0 | (receivingEntity: eid)? <br /> givingEntity: eid <br /> expGained: float | 0xC |
 0x2A | Summoner data | EntID | | 0x212 |
@@ -46,6 +46,13 @@ cstr | String (null-terminated) | variable
 str | String (length-prefixed) | variable
 
 ## Extended structure
+
+### 0x17 - Create Effect
+
+Offset | Name | Type | Notes
+-------|------|------|------
+0 | effectId(?) | u16 | 
+2 | name | cstr | Sometimes, format differs, see notes
 
 ### 0x61 - Move command
 
@@ -111,6 +118,17 @@ e0 00 00 40 40 71 71 b7   ff 00 00 00 00 0a 00 01
 e1 00 00 40 40 e8 00 ba   ff 00 00 00 00 0a 00 01
 e2 00 00 40 40 af c9 5e   ff 00 00 00 00 0a 00 01
 ```
+
+### 0x17 - Create Effect
+- Sometimes, not a plaintext names is transmitted, instead it looks like some floats
+- Sample captures (one line per capture):
+```
+00 06 01 20 00 00 40 
+01 06 01 20 00 00 40
+02 06 01 20 00 00 40
+03 06 01 20 00 00 40
+```
+- Looks like [effect id] [marker byte] [some float]?
 
 ### 0x85 - Unknown
 - Usually in the form ``01 00 00 00 00 00 00 80 bf`` with the first byte incrementing
