@@ -2,7 +2,7 @@
 ## Overview
 ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
-0x03 | ?Spawn minion | | | |
+0x03 | ?Spawn minion | | | | [Notes on structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x03---minion-spawn)
 0x11 | End Spawn | | | 0x1 |
 0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
 0x17 | Define Effect | EntID | effectId(?): u16 <br /> name: cstr | variable | Sometimes carries two additional bytes at the end
