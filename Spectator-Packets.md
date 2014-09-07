@@ -102,6 +102,16 @@ Offset | Name | Type | Notes
 
 ## Notes
 
+### 0x03 - Minion Spawn
+- Sample captures (one line per capture):
+```
+de 00 00 40 40 36 b8 53   ff 00 00 00 00 0a 00 01
+df 00 00 40 40 4c 36 eb   ff 00 00 00 00 0a 00 01
+e0 00 00 40 40 71 71 b7   ff 00 00 00 00 0a 00 01
+e1 00 00 40 40 e8 00 ba   ff 00 00 00 00 0a 00 01
+e2 00 00 40 40 af c9 5e   ff 00 00 00 00 0a 00 01
+```
+
 ### 0x85 - Unknown
 - Usually in the form ``01 00 00 00 00 00 00 80 bf`` with the first byte incrementing
 - Other captured formats:
