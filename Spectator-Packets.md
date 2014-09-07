@@ -118,6 +118,7 @@ e0 00 00 40 40 71 71 b7   ff 00 00 00 00 0a 00 01
 e1 00 00 40 40 e8 00 ba   ff 00 00 00 00 0a 00 01
 e2 00 00 40 40 af c9 5e   ff 00 00 00 00 0a 00 01
 ```
+- Looks like [marker byte] [float] [float?] [float] [short]
 
 ### 0x17 - Create Effect
 - Sometimes, not a plaintext names is transmitted, instead it looks like some floats
