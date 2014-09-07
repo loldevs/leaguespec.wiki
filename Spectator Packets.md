@@ -5,7 +5,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x03 | ?Spawn minion | | | | [Notes on structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x03---minion-spawn)
 0x11 | End Spawn | | | 0x1 |
 0x15 | Ability level | EntID | abilityId: u16 <br /> level: u8 | 0x3 |
-0x17 | Create Effect | EntID |  | variable | Sometimes carries two additional bytes at the end
+0x17 | Create Effect | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x17---create-effect)  | variable | Has two structures, see [notes](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x17---create-effect-1)
 0x21 | ?Death recap data | | | |
 0x22 | Experience gain | 0 | (receivingEntity: eid)? <br /> givingEntity: eid <br /> expGained: float | 0xC |
 0x2A | Summoner data | EntID | | 0x212 |
