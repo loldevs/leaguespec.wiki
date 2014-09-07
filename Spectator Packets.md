@@ -25,6 +25,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x92 | Game ID | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0x92---game-id) | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xC1 | Update gametimer | 0 | timer: float | 0x4 |
+0xC4 | Char Stats | 0 | | variable |
 0xE4 | Gold gain | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Spectator-Packets#0xe4---gold-gain) | 0x8 |
 
 ***Type legend***:
