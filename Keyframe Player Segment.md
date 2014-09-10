@@ -33,6 +33,7 @@
 # Notes
 - Offsets are relative to their block.
 - **Patch 4.8**: this patch introduce a new item (10th).
+- **Patch 4.16**: this patch introduce two new rows in the player data (`0x96` and `0xE6`).
 
 # Player Header
 - **blocktype:** ``0x4C`` or ``0x4B``
@@ -458,8 +459,9 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0x8A | 4B 00 00 00 | 0x04 | integer | 75 | Total neutral minions killed | 
 0x8E | 05 00 00 00 | 0x04 | integer | 5 | Neutral minnions killed in enemy jungle | [view](#wiki-jungle-data)
 0x92 | 46 00 00 00 | 0x04 | integer | 70 | Neutral minions killed in team jungle | [view](#wiki-jungle-data)
-0x96 | 04 00 00 00 | 0x04 | integer | 4 | Deaths | 
-0x9A | 00 00 00 00 | 0x04 | integer | 0 | Penta kills | 
+0x96 | 00 00 00 00 | 0x04 | integer | 0 |  |
+0x9A | 04 00 00 00 | 0x04 | integer | 4 | Deaths | 
+0x9E | 00 00 00 00 | 0x04 | integer | 0 | Penta kills | 
 0x9E | 8B AA AF 47 | 0x04 | float | 89941.085938 | Total physical damage dealt | 
 0xA2 | 48 23 42 46 | 0x04 | float | 12424.820312 | Physical damage dealt to champions | 
 0xA6 | CF 45 0A 46 | 0x04 | float | 8849.452148 | Physical damage taken | 
@@ -475,28 +477,29 @@ Offset | Hexadecimal | Length | Type | Value | Description | Note
 0xCE | 13 00 00 00 | 0x04 | integer | 13 |  | 
 0xD2 | 00 00 00 00 | 0x04 | integer | 0 |  | 
 0xD6 | 64 00 00 00 | 0x04 | integer | 100 | Team id | [view](#wiki-team-id)
-0xDA | DC C3 C4 44 | 0x04 | float | 1574.120605 |  | 
-0xDE | 00 00 00 00 | 0x04 | integer | 0 |  | 
-0xE2 | 40 9F D3 41 | 0x04 | float | 26.452758 |  | 
-0xE6 | 7B 7F D4 47 | 0x04 | float | 108798.960938 | Total damage dealt | 
-0xEA | CB 6F 5D 46 | 0x04 | float | 14171.948242 | Total damage dealt to champions | 
-0xEE | EA 77 86 46 | 0x04 | float | 17211.957031 | Total damage taken | 
-0xF2 | B1 09 00 00 | 0x04 | integer | 2481 | Total heal | 
-0xF6 | CD 04 BE 43 | 0x04 | float | 380.037506 | Total time crowd control dealt | 
-0xFA | 18 4B 00 43 | 0x04 | float | 128.293335 | Total time spent dead | 
-0xFE | 01 00 00 00 | 0x04 | integer | 1 | Total unit healed | 
-0x102 | 00 00 00 00 | 0x04 | integer | 0 | Triple kills | 
-0x106 | 12 80 6B 46 | 0x04 | float | 15072.017578 | Total true damage dealt | 
-0x10A | AD 6A BA 44 | 0x04 | float | 1491.333618 | True damage dealt to champions | 
-0x10E | 11 01 81 44 | 0x04 | float | 1032.033325 | True damage taken | 
-0x112 | 00 00 00 00 | 0x04 | integer | 0 | Turrets destroyed | 
-0x116 | 00 00 00 00 | 0x04 | integer | 0 | Inhibitors destroyed | 
-0x11A | 00 00 00 00 | 0x04 | integer | 0 |  | 
-0x11E | 00 00 00 00 | 0x04 | integer | 0 | Wards destroyed | 
-0x122 | 00 00 00 00 | 0x04 | integer | 0 | Wards placed | 
-0x126 | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0xDA | DC C3 C4 44 | 0x04 | float | 1574.120605 | Not sure | 
+0xDE | 00 00 00 00 | 0x04 | integer | 0 | Not sure | 
+0xE2 | 40 9F D3 41 | 0x04 | float | 26.452758 | Not sure | 
+0xE6 | 00 00 00 00 | 0x04 | integer | 0 | Not sure | 
+0xEA | 7B 7F D4 47 | 0x04 | float | 108798.960938 | Total damage dealt | 
+0xEE | CB 6F 5D 46 | 0x04 | float | 14171.948242 | Total damage dealt to champions | 
+0xF2 | EA 77 86 46 | 0x04 | float | 17211.957031 | Total damage taken | 
+0xF6 | B1 09 00 00 | 0x04 | integer | 2481 | Total heal | 
+0xFA | CD 04 BE 43 | 0x04 | float | 380.037506 | Total time crowd control dealt | 
+0xFE | 18 4B 00 43 | 0x04 | float | 128.293335 | Total time spent dead | 
+0x102| 01 00 00 00 | 0x04 | integer | 1 | Total unit healed | 
+0x106 | 00 00 00 00 | 0x04 | integer | 0 | Triple kills | 
+0x10A | 12 80 6B 46 | 0x04 | float | 15072.017578 | Total true damage dealt | 
+0x10E | AD 6A BA 44 | 0x04 | float | 1491.333618 | True damage dealt to champions | 
+0x112 | 11 01 81 44 | 0x04 | float | 1032.033325 | True damage taken | 
+0x116 | 00 00 00 00 | 0x04 | integer | 0 | Turrets destroyed | 
+0x11A | 00 00 00 00 | 0x04 | integer | 0 | Inhibitors destroyed | 
+0x11E | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x122 | 00 00 00 00 | 0x04 | integer | 0 | Wards destroyed | 
+0x126 | 00 00 00 00 | 0x04 | integer | 0 | Wards placed | 
 0x12A | 00 00 00 00 | 0x04 | integer | 0 |  | 
-0x12E | 00 00 | 0x02 | integer | 0 | Padding | 
+0x12E | 00 00 00 00 | 0x04 | integer | 0 |  | 
+0x132 | 00 00 | 0x02 | integer | 0 | Padding | 
 
 ## Notes
 
