@@ -3,6 +3,7 @@
 ## Topics: 
 * state of libOL *( @toulouse / @satan6 )*
 * introduction & state of jayce  *( ?? @Boreeas can't be there :( )*
+* state of leaguespec *( ?? @satan6 ?)*
 * IRC-Bot: yes, no, what features? *( ?? )*
 * move lol-observer out of loldevs (not good maintained, deprecated, bad quality) *(@themasch)*
 
