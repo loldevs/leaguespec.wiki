@@ -1,3 +1,11 @@
+# Saturday, September 13, 2014
+
+## Topics: 
+* state of libOL *( @toulouse / @satan6 )*
+* introduction & state of jayce  *( ?? @Boreeas can't be there :( )*
+* IRC-Bot: yes, no, what features? *( ?? )*
+* move lol-observer out of loldevs (not good maintained, deprecated, bad quality) *(@themasch)*
+
 # Sunday, August 3, 2014
 * Keep single-repo model; centralization is good for now
 * Reference implementation: yes
