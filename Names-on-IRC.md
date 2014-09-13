@@ -14,3 +14,4 @@ This page should have been created a long time ago. People tend to use different
 | tyscorp                | Amec                   | GMT+10   |
 | toulouse               | toulouse               | GMT-7    |
 | Boreeas                | Boreeas                | CE(S)T   |
+| satan6                 | satan6                 | CE(S)T   |
