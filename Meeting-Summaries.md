@@ -6,6 +6,7 @@
   * Summary since I'm not there: Common file format needed, decision ended up being 7z/LZMA2. File contains metadata as plain json file, plus two directories `chunks` and `keyframes` containing raw decrypted and decompressed files in the form 1.bin, 2.bin, 3.bin, ...
   * jayce implements this on basis of riotapi. Offers cmd-line options (--no-gui, --infile [f], --game "[region] [id] [key]", --featured), plus optional gui, so should be easily usable from outside programs. files are saved as [region]-[gameid].7z. more or less functional (infile not supported yet, gui doesn't actually show any output, but loading games works), but needs a lot of work rounding off the edges.
 * state of leaguespec *( ?? @satan6 ?)*
+  * In particular, figure out a unified way of writing down packets
 * IRC-Bot: yes, no, what features? *( ?? )*
 * move lol-observer out of loldevs (not good maintained, deprecated, bad quality) *(@themasch)*
 
