@@ -98,7 +98,7 @@ D4 00 FF 44 // float: 2040.02 [time]
 00 00 // [blockcontent]
 ```
 
-## Create hero
+## Spawn hero
 ```
 B3
 00 // [time]
