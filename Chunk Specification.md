@@ -256,8 +256,8 @@ Entity ID
 ### Packet Structure
 ```
 Unknown - 2 bytes
-Current Health - Float
 Max Health - Float
+Current Health - Float
 ```
 
 # Entity Status Group
