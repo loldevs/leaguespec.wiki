@@ -146,21 +146,23 @@ Unknown - byte
     [MoveNum]
     Coordinates Number (CoordNum) - byte
     Entity ID - 4 bytes
-        [(floor((CoordNum - 2)/8))]
-        Coordinates BitMask - byte
-        Starting X Position - Short
-        Starting Y Position - Short
+    (CASE: CoordNum is odd)
+        Unknown - 1 byte
+        CoordNum = CoordNum - 1
+    (CASE: CoordNum is greater than 2)
+            [floor((CoordNum - 3) / 8) + 1]
+            Coordinates BitMask - byte
+    Starting X Position - Short
+    Starting Y Position - Short
         [CoordNum/2]
-        (CASE: Coordinates BitMask bit == 1)
+        (CASE: Coordinate BitMask bit is 1)
             X Coord - byte
-            Y Coord - byte
-            (CASE: CoordNum is odd AND CoordNum != 3)
-                Z Coord - byte
-        (CASE: Coordinates BitMask bit == 0)
+        (CASE: Coordinate BitMask bit is 0)
             X Coord - Short
+        (CASE: Coordinate + 1 BitMask bit is 1)
+            Y Coord - byte
+        (CASE: Coordinate + 1 BitMask bit is 0)
             Y Coord - Short
-            (CASE: CoordNum is odd AND CoordNum != 3)
-                Z Coord - Short
 ```
 
 # Make Damage
