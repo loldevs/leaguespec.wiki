@@ -141,8 +141,7 @@ Nothing.
 ### Packet Structure
 ```
 Timestamp in ms from start of game - 4 bytes
-Number of Movement Info (MoveNum) - byte
-Unknown - byte
+Number of Movement Info (MoveNum) - Short
     [MoveNum]
     Coordinates Number (CoordNum) - byte
     Entity ID - 4 bytes
