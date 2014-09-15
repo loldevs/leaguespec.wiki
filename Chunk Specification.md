@@ -140,7 +140,7 @@ Shows unit location when they start a new movement, and the location they are he
 Nothing.
 ### Packet Structure
 ```
-Unknown - 4 bytes
+Timestamp in ms from start of game - 4 bytes
 Number of Movement Info (MoveNum) - byte
 Unknown - byte
     [MoveNum]
