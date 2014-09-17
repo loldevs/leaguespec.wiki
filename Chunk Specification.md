@@ -15,7 +15,7 @@ Data Type | Definition
 0x98 | [Summoner Disconnect](#summoner-disconnect)
 0x9F | [Item Update](#item-update)
 0xAE | [Set Health](#set-health)
-0xC4 | [Entity Status Group](#entity-status-group)
+0xC4 | [Entity Attribute Group](#entity-attribute-group)
 0xE0 | [Set Team](#set-team)
 
 # Entity Ownership
