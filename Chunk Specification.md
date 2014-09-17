@@ -260,9 +260,9 @@ Max Health - Float
 Current Health - Float
 ```
 
-# Entity Status Group
+# Entity Attribute Group
 ### Description
-Defines a status update group, it contains several different data
+Can update multiple attributes of multiple entities.
 ### Data Type
 ```
 0xC4
@@ -271,13 +271,16 @@ Defines a status update group, it contains several different data
 Nothing
 ### Packet Structure
 ```
-Unknown - 4 bytes
+Timestamp - 4 bytes
 Entity Update Count - byte
     [Entity Update Count]
-    Bit Mask Count - byte
+    Bit Mask Group - byte
     Entity ID - 4 bytes
-    Bit Mask Group - 4 bytes
-    Data - Variable
+        [Each Group] 
+        Bit Mask Attributes - 4 bytes
+        Group Size - byte
+            [Each Attribute]
+            Data - variable
 ```
 
 # Set Team
