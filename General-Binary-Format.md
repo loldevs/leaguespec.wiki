@@ -11,22 +11,22 @@
 
 |       | 1 2 3 4 |
 |-------|---------|
-| **0** | 0 0 0 0 |
+|   0   | 0 0 0 0 |
 |   1   | 0 0 0 1 |
-| **2** | 0 0 1 0 |
-| **3** | 0 0 1 1 |
+|   2   | 0 0 1 0 |
+|   3   | 0 0 1 1 |
 |   4   | 0 1 0 0 |
 |   5   | 0 1 0 1 |
 |   6   | 0 1 1 0 |
-| **7** | 0 1 1 1 |
+|   7   | 0 1 1 1 |
 |   8   | 1 0 0 0 |
-| **9** | 1 0 0 1 |
-| **A** | 1 0 1 0 |
-| **B** | 1 0 1 1 |
+|   9   | 1 0 0 1 |
+|   A   | 1 0 1 0 |
+|   B   | 1 0 1 1 |
 |   C   | 1 1 0 0 |
 |   D   | 1 1 0 1 |
 |   E   | 1 1 1 0 |
-| **F** | 1 1 1 1 |
+|   F   | 1 1 1 1 |
 
 |   | 5 6 7 8 | Channel |
 |---|---------|---------|
@@ -75,10 +75,10 @@ F3 [00] [03] [00] ...
 ### Type
  * Specifies the kind of packet the block contains
  * Is the same as the packet type in the normal game protocol
- * The blocktype ``0xFE`` seems to be a container for various different types, determined by the first 2 bytes of the content. (They probably ran out of types with only 1 byte for type.)
+ * The type ``0xFE`` means that the real packet type is the first 2 bytes of the content, allowing types over ``0xFF``.
 
 ### Time
- * In seconds of gametime, specifies when the packet (like an event) occurred and should be replayed.
+ * In seconds of game time, specifies when the packet (like an event) occurred and should be replayed.
  * It does not (significantly) change in a keyframe.
 
 ### Blockparam
