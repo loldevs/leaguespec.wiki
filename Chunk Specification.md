@@ -17,6 +17,7 @@ Data Type | Definition
 0xAE | [Set Health](#set-health)
 0xC4 | [Entity Attribute Group](#entity-attribute-group)
 0xE0 | [Set Team](#set-team)
+0xFE | [Extended Type Packet](#extended-type-packet)
 
 # Entity Ownership
 ### Description
@@ -295,4 +296,19 @@ Entity ID
 ### Packet Structure
 ```
 Team ID - byte
+```
+
+# Extended Type Packet
+### Description
+Contains a packet with a type higher than 0xFF.
+### Data Type
+```
+0xFE
+```
+### Owner
+Owner of the packet
+### Packet Structure
+```
+Packet ID - Short
+Packet Data - (size - 2) bytes
 ```
