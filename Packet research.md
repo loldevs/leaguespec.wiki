@@ -1,4 +1,4 @@
-# Packets
+# Packet Research
 ## Overview
 ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
