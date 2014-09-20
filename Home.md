@@ -17,10 +17,11 @@ Read our [meeting summaries](./Meeting-Summaries)  here
 
 ### Data Structure
  * [General Binary Format](./General-Binary-Format)
+ * [Packet Specifications](./Packet-Specifications)
  * [Keyframe Specification](./Keyframe-Specification)
    * [Player Segment](./Keyframe-Player-Segment)
    * [Turret Segment](./Keyframe-Turret-Segment)
- * [Chunk Specification](./Chunk-Specification)
+ * [Packet Research](./Packet-Research)
 
 ### Example of data structure
  * [A game in Summoner Rift mode (with graphic update) - 4.13 (PBE)](http://snk.to/f-cti0bs5p)
