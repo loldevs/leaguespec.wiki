@@ -5,6 +5,8 @@ Type | Definition
 0x15 | [Set Ability Level](#set-ability-level)
 0x17 | [Effect Definition](#effect-definition)
 0x22 | [Gold Reward](#gold-reward)
+0x2F | [Champion Respawn](#champion-respawn)
+0x3F | [Set Level](#set-level)
 0x40 | [Attention Ping](#attention-ping)
 0x42 | [Play Emote](#play-emote)
 0x5E | [Set Death Timer](#set-death-timer)
@@ -71,6 +73,33 @@ This includes last-hits, kills and assist.
 [4 bytes] - Killer Entity ID (Might be different than the packet owner)
 [4 bytes] - Killed Entity ID
 [float] - Gold Gained
+```
+
+# Champion Respawn
+### Description
+Is sent when a champion respawns.
+
+ * **Packet type:** `0x2F`
+ * **Owner:** The champion
+
+### Packet Structure
+```
+[float] - X
+[float] - Y
+[float] - Current Mana
+```
+
+# Set Level
+### Description
+Sets the level of a unit.
+
+ * **Packet type:** `0x3F`
+ * **Owner:** The unit
+
+### Packet Structure
+```
+[uint8] - Level
+[uint8] - Skill points
 ```
 
 # Attention Ping
