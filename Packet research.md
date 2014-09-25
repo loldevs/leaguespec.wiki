@@ -2,31 +2,31 @@
 ## Overview
 ID | Purpose | Param | Packet Structure | Size | Notes
 ---|---|---|---|---|---
-0x03 | ?Spawn minion | | | | [Notes on structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x03---minion-spawn)
+0x03 | ?Spawn minion | | | | [Notes on structure](#0x03---minion-spawn)
 0x11 | End Spawn | | | 0x1 |
-0x15 | Ability level | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x15---ability-level) | 0x3 |
-0x17 | Create Effect | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x17---create-effect)  | variable | Has two structures, see [notes](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x17---create-effect-1)
+0x15 | [**Set Ability level**](./Packet-Specifications#set-ability-level) | | | |
+0x17 | Create Effect | EntID | [Structure](#0x17---create-effect)  | variable | Has two structures, see [notes](#0x17---create-effect-1)
 0x21 | ?Death recap data | | | |
-0x22 | Experience gain | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x22---experience-gain) | 0xC |
+0x22 | [**Gold Reward**](./Packet-Specifications#gold-reward) | | | |
 0x2A | Summoner data | EntID | | 0x212 |
 0x46 | Player stats | EntID | | 0x128/0x120 |
 0x4C | Player header | 0 | | 0xC3 |
 0x54 | Synch Version | 0 | | |
 0x5B | ?Backport | | | |
-0x5E | Start deathtimer | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x5e---start-deathtimer)  | 0x12 |
+0x5E | Start deathtimer | EntID | [Structure](#0x5e---start-deathtimer)  | 0x12 |
 0x61 | Move command | | [see below](#wiki-0x61---move-command) | 0x152 |
 0x62 | Start Spawn | 0 | unk1: uint16? | 0x2 |
 0x63 | Spawn jungle | | | 0x152 |
-0x65 | Take damage | Receiver EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x65---take-damage) | 0xD | 
+0x65 | [**Damage Done**](./Packet-Specifications#damage-done) | | | | 
 0x68 | Chat message | | | variable |
 0x6B | ?Cast summoner | | | |
-0x6F | Purchase item | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x6f---purchase-item) | 0x8 |
-0x85 | | EntID | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x85---unknown) | 0x9 | Structure tentative, see [notes](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x85---unknown-1)
-0x92 | Game ID | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0x92---game-id) | 0x88 |
+0x6F | Purchase item | EntID | [Structure](#0x6f---purchase-item) | 0x8 |
+0x85 | | EntID | [Structure](#0x85---unknown) | 0x9 | Structure tentative, see [notes](#0x85---unknown-1)
+0x92 | Game ID | 0 | [Structure](#0x92---game-id) | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xC1 | Update gametimer | 0 | timer: float | 0x4 |
 0xC4 | Char Stats | 0 | | variable |
-0xE4 | Gold gain | 0 | [Structure](https://github.com/loldevs/leaguespec/wiki/Packet-research#0xe4---gold-gain) | 0x8 |
+0xE4 | [**Gold gain**](./Packet-Specifications#gold-gain) | | | |
 
 ***Type legend***:
 
@@ -48,27 +48,12 @@ str | String (length-prefixed) | variable
 
 ## Extended structure
 
-### 0x15 - Ability Level
-
-Offset | Name | Type | Notes
--------|------|------|------
-0 | abilityId | u16 | Probably 0 = Q, 1 = W, 2 = E, 3 = R
-2 | level | u8 |
-
 ### 0x17 - Create Effect
 
 Offset | Name | Type | Notes
 -------|------|------|------
 0 | effectId(?) | u16 | 
 2 | name | cstr | Sometimes, format differs, see notes
-
-### 0x22 - Experience Gain
-
-Offset | Name | Type | Notes
--------|------|------|------
-0 | receivingEntity | eid | tentative
-4 | givingEntity | eid |
-8 | expGained | float |
 
 ### 0x5E - Start Deathtimer
 
@@ -110,15 +95,6 @@ ff ff ff ff // time as a float from game begin
   ff, ff ff // unknown coord, dependant on bitmap
 ```
 
-### 0x65 - Take Damage
-
-Offset | Name | Type | Notes
--------|------|------|------
-0 | type(?) | byte | 
-1 | receiver | eid |
-5 | dealer | eid |
-9 | amount | float |
-
 ### 0x6f - Purchase Item
 
 Offset | Name | Type | Notes
@@ -144,13 +120,6 @@ Offset | Name | Type | Notes
 -------|------|------|------
 0 | gameId | u64 |
 8 | unk1 | b[80] |
-
-### 0xE4 - Gold Gain
-
-Offset | Name | Type | Notes
--------|------|------|------
-0 | receivingEntitiy | eid | tentative
-4 | gain | float |
 
 ## Notes
 
