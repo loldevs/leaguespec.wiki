@@ -19,6 +19,7 @@ Type | Definition
 0xAE | [Set Health](#set-health)
 0xC4 | [Attribute Group](#attribute-group)
 0xE0 | [Set Team](#set-team)
+0xE4 | [Gold Gain](#gold-gain)
 0xFE | [Extended Type Packet](#extended-type-packet)
 
 # Set Ownership
@@ -70,7 +71,7 @@ This includes last-hits, kills and assist.
 
 ### Packet Structure
 ```
-[4 bytes] - Killer Entity ID (Might be different than the packet owner)
+[4 bytes] - Receiver Entity ID
 [4 bytes] - Killed Entity ID
 [float] - Gold Gained
 ```
@@ -297,6 +298,20 @@ Sets a team to the given entity.
 ### Packet Structure
 ```
 [byte] - Team ID (0 - Blue, 1 - Purple)
+```
+
+# Gold Gain
+### Description
+Increases the amount of gold a champion has.
+The sum of these packets will be the total gold of the champion.
+
+ * **Packet type:** `0xE4`
+ * **Owner:** 0
+
+### Packet Structure
+```
+[4 bytes] - Receiver Entity ID
+[float] - Amount gained
 ```
 
 # Extended Type Packet
