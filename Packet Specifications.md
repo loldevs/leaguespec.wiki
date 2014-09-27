@@ -13,7 +13,7 @@ Type | Definition
 0x61 | [Movement Group](#movement-group)
 0x65 | [Damage Done](#damage-done)
 0x6F | [Item Purchase](#item-purchase)
-0x85 | [Spell Cooldown](#spell-cooldown)
+0x85 | [Set Cooldown](#set-cooldown)
 0x98 | [Summoner Disconnect](#summoner-disconnect)
 0x9F | [Set Item Stacks](#set-item-stacks)
 0xAE | [Set Health](#set-health)
@@ -211,20 +211,25 @@ Item purchase segment.
 [byte] - Unknown
 ```
 
-# Spell Cooldown
+# Set Cooldown
 ### Description
-Define the spell cooldown of an entity
-### Data Type
-```
-0x85
-```
-### Owner
-Entity ID
+Sets the cooldown of an ability or item. The slots are:
+
+Slot | Spell
+--- | ---
+0 - 3 | Abilities Q - R
+4 - 9 | Item slots 1 - 6 without trinket
+10 | Trinket slot
+
+
+ * **Packet type:** `0x85`
+ * **Owner:** The champion
+
 ### Packet Structure
 ```
-Ability ID - byte
-Unknown - 4 bytes
-Cooldown - Float
+[uint8] - Spell Slot ID
+[float] - Total cooldown or 0.0 if current == total
+[float] - Current cooldown or -1 if not on cooldown
 ```
 
 # Summoner Disconnect
