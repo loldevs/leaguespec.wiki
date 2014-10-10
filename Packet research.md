@@ -21,7 +21,7 @@ ID | Purpose | Param | Packet Structure | Size | Notes
 0x68 | Chat message | | | variable |
 0x6B | ?Cast summoner | | | |
 0x6F | Purchase item | EntID | [Structure](#0x6f---purchase-item) | 0x8 |
-0x85 | | EntID | [Structure](#0x85---unknown) | 0x9 | Structure tentative, see [notes](#0x85---unknown-1)
+0x85 | | EntID | [Structure](#0x85---unknown) | 0x0a | Structure tentative, see [notes](#0x85---unknown-1)
 0x92 | Game ID | 0 | [Structure](#0x92---game-id) | 0x88 |
 0x9D | Tower header | EntID | | 0x4A |
 0xC1 | Update gametimer | 0 | timer: float | 0x4 |
@@ -145,10 +145,6 @@ e2 00 00 40 40 af c9 5e   ff 00 00 00 00 0a 00 01
 ```
 - Looks like [effect id] [marker byte] [some float]?
 
-### 0x85 - Unknown
-- Usually in the form ``01 00 00 00 00 00 00 80 bf`` with the first byte incrementing
-- Other captured formats:
-```
-0a 20 68 ce 42 00 00 80 bf
-```
-- Seems to be [single counter byte] [float = usually 0] [float = -1]
+### 0x85 - Unknown - Probably Cooldown
+- Usually in the form ``01 00 00 00 00 00 00 00 80 bf`` with the first byte incrementing
+- Seems to be [slot] [unk1] [float maxCooldown, 0 if = currentCooldown] [float currentCooldown, = -1 if 0]
