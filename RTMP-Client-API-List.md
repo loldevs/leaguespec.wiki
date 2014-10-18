@@ -58,7 +58,7 @@ Release Date | Asynchronous | Documentation | Maintained | Website | License
 ------------ | ------------- | ------------- | ------------- | ------------- | ------------
 August 2014 | Yes | [Here](https://github.com/loldevs/riotapi/wiki/rtmp) | Yes | [Github](https://github.com/loldevs/riotapi) | Apache 2.0
 
-Heavily inspired by rtmpsharp, the rtmp module is a part of the RiotApi project and offers both async and sync methods. RiotApi is build on top of a full RTMP/AMF serialization module and aims to reduce the use of untyped key-value maps.
+Heavily inspired by rtmpsharp, the rtmp module is a part of the RiotApi project and offers both async and sync methods. RiotApi is build on top of a full RTMP/AMF serialization module and aims to reduce the use of untyped key-value maps by introducing matching classes wherever possible.
 
 ### PHP
 
