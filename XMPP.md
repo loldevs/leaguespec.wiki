@@ -290,7 +290,7 @@ The server for each chat realm is in the following format. You must resolve the 
  * BR: `br`
  * EUN: `eun1`
  * EUW: `eu`
- * NA: `na1`
+ * NA: `na2`
  * KR: `kr`
  * OCE: `oc1`
  * RU: `ru`
