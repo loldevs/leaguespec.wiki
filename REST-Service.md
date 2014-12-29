@@ -75,6 +75,21 @@ Return some information about the last avaiable chunk:
 * **endGameChunkId**: last chunk of the actual game (or 0 if game still running),
 * **duration**: Number of ms this chunks information represents
 
+####getLastKeyFrameInfo(platformId, gameId) > JSON
+URL: **.../consumer/getLastKeyFrameInfo/&lt;platformId&gt;/&lt;gameId&gt;/1/token**
+
+Returns some information about the last available key frame.  It re-uses the last chunk datastructure, so some of the field names do not align with the actual contents.
+
+* **chunkId**: ID of the last available key frame,
+* **availableSince**: 0,
+* **nextAvailableChunk**: 0,
+* **keyFrameId**: 0,
+* **nextChunkId**: first chunk in this key frame,
+* **endStartupChunkId**: chunk that determinates the end of pick&ban phase,
+* **startGameChunkId**: 0,
+* **endGameChunkId**: 0,
+* **duration**: 0
+
 #### endOfGameStats(platformId, gameId) > base64 encoded AMF Data
 URL: **.../consumer/endOfGameStats/&lt;platformId&gt;/&lt;gameID&gt;/null** (!)
 
