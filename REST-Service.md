@@ -70,7 +70,7 @@ Return some information about the last avaiable chunk:
 * **nextAvailableChunk**: Number of ms until the next chunk is available (?),
 * **keyFrameId**: key frame that belongs to this chunk,
 * **nextChunkId**: chunk that directly follows this key frame,
-* **endStartupChunkId**: chunk that determinates the end of pick&ban phase,
+* **endStartupChunkId**: chunk that determines the end of pick&ban phase,
 * **startGameChunkId**: fist chunk of the actual game,
 * **endGameChunkId**: last chunk of the actual game (or 0 if game still running),
 * **duration**: Number of ms this chunks information represents
@@ -84,8 +84,8 @@ Returns some information about the last available key frame.  It re-uses the las
 * **availableSince**: 0,
 * **nextAvailableChunk**: 0,
 * **keyFrameId**: 0,
-* **nextChunkId**: first chunk in this key frame,
-* **endStartupChunkId**: chunk that determinates the end of pick&ban phase,
+* **nextChunkId**: chunk immediately following this key frame,
+* **endStartupChunkId**: chunk that determines the end of pick&ban phase,
 * **startGameChunkId**: 0,
 * **endGameChunkId**: 0,
 * **duration**: 0
