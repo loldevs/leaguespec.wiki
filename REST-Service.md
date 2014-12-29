@@ -38,7 +38,8 @@ http://<REST host:port>/observer-mode/rest/consumer/<method>/<platformId>/<gameI
 
 * **host:port**: there are currently 9 REST services running for the different regions. A list of these servers exists at the end of this document.
 * **method**: Name of the method you want to call. See "*Methods*".
-* **platformId**/**gameID**: Every game is uniquely identified by its platform ID and a numeric game ID.  The platform ID maps directly to the observer IP/port the game is hosted on, see mapping below.
+* **platformId**: The platform ID maps to the observer host the game is hosted on.  You can do a DNS lookup on the hosts (see list below) to get the IPs of the various hosts and then use the observer IP/port to lookup the correct platform ID for a given observer IP (using the table below for the mapping).
+* **gameID**: Every game is uniquely (per platform ID) identified by this number.
 * **parameter**: The methods first and single parameter (aside of gameid/platformId). If a method doesn't require an additional parameter this value is '1'
 
 ### Methods
@@ -108,21 +109,21 @@ URL: **.../consumer/getKeyFrame/&lt;platformId&gt;/&lt;gameID&gt;/&lt;keyFrameId
 Retrieves a key frame for the given game.
 
 ## Platform IDs
-| Name                 | PlatformID | URL                                   | Time Zone |IP                 |
-|----------------------|------------|---------------------------------------|-----------|-------------------|
-| North America        | NA1        | spectator.na.lol.riotgames.com:8088   | Pacific   |192.64.174.163:80  |
-| Europe West          | EUW1       | spectator.euw1.lol.riotgames.com:8088 | UTC       |185.40.64.163:80   |
-| Eurpoe Nordic & East | EUN1       | spectator.eu.lol.riotgames.com:8088   | Pacific   |95.172.65.26:8088  |
-| Brazil               | BR1        | spectator.br.lol.riotgames.com:80     | Pacific   |66.151.33.19:80    |
-| Latin America North  | LA1        | spectator.br.lol.riotgames.com:80     | Pacific   |66.151.33.19:80    |
-| Latin America South  | LA2        | spectator.br.lol.riotgames.com:80     | Pacific   |66.151.33.19:80    |
-| Russia               | RU         | spectator.tr.lol.riotgames.com:80     | Pacific   |95.172.65.242:80   |
-| Turkey               | TR1        | spectator.tr.lol.riotgames.com:80     | Pacific   |95.172.65.242:80   |
-| Korea                | KR         | QFKR1PROXY.kassad.in:8088             | Pacific   |110.45.191.11:8088 |
-| Taiwan               | TW         | QFTW1PROXY.kassad.in:8088             | China     |112.121.84.194:8088|
-| Oceania              | OC1        | qfsea1proxy.kassad.in:8088            | China     |95.172.65.242:80   |
-| Singapore            | SG         | qfsea1proxy.kassad.in:8088            | China     |?                  |
-| Public Beta Env.     | PBE1       | spectator.pbe1.lol.riotgames.com:8088 | Pacific   |69.88.138.29:8088  |
+| Name                 | PlatformID | Observer Host/Port                    | Time Zone |
+|----------------------|------------|---------------------------------------|-----------|
+| North America        | NA1        | spectator.na.lol.riotgames.com:8088   | Pacific   |
+| Europe West          | EUW1       | spectator.euw1.lol.riotgames.com:8088 | UTC       |
+| Eurpoe Nordic & East | EUN1       | spectator.eu.lol.riotgames.com:8088   | Pacific   |
+| Brazil               | BR1        | spectator.br.lol.riotgames.com:80     | Pacific   |
+| Latin America North  | LA1        | spectator.br.lol.riotgames.com:80     | Pacific   |
+| Latin America South  | LA2        | spectator.br.lol.riotgames.com:80     | Pacific   |
+| Russia               | RU         | spectator.tr.lol.riotgames.com:80     | Pacific   |
+| Turkey               | TR1        | spectator.tr.lol.riotgames.com:80     | Pacific   |
+| Korea                | KR         | QFKR1PROXY.kassad.in:8088             | Pacific   |
+| Taiwan               | TW         | QFTW1PROXY.kassad.in:8088             | China     |
+| Oceania              | OC1        | qfsea1proxy.kassad.in:8088            | China     |
+| Singapore            | SG         | qfsea1proxy.kassad.in:8088            | China     |
+| Public Beta Env.     | PBE1       | spectator.pbe1.lol.riotgames.com:8088 | Pacific   |
 
 ## Sources
 
