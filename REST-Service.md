@@ -32,7 +32,7 @@ Chunks and Keyframes are encrypted and compressed. The algorithm used for crypto
 
 Most of the REST URLs look like this:
 ```
-http://<REST host:port>/observer-mode/rest/consumer/<method>/<platformId>/<gameID>/<parameter>/token'
+http://<REST host:port>/observer-mode/rest/consumer/<method>/<platformId>/<gameID>/<parameter>/token
 ```
 **Parameters**
 
