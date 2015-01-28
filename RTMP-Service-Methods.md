@@ -756,6 +756,7 @@ Parameters:
 |lcdsGameInvitationService |createGroupFinderLobby      |2                   |
 |lcdsGameInvitationService |createArrangedTeamLobby     |1                   |
 |lcdsGameInvitationService |createArrangedBotTeamLobby  |2                   |
+|lcdsGameInvitationService |createArrangedRankedTeamLobby|2                  |
 |lcdsGameInvitationService |getLobbyStatus              |1                   |
 |lcdsGameInvitationService |getPendingInvitations       |0                   |
 |lcdsGameInvitationService |grantInvitePrivileges       |1                   |
@@ -793,6 +794,14 @@ Parameters:
 `1. double ??? | ???`
 
 `2. String Difficulty | ???`
+***
+
+***createArrangedRankedTeamLobby***
+
+Parameters:
+`1. double QueueId | A queue Id`
+
+`2. String Team Name | A Team Name`
 
 Returns:
 `LobbyStatus`
