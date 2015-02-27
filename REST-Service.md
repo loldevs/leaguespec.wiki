@@ -111,7 +111,7 @@ Retrieves a key frame for the given game.
 ## Platform IDs
 | Name                 | PlatformID | Observer Host/Port                    | Time Zone |
 |----------------------|------------|---------------------------------------|-----------|
-| North America        | NA1        | spectator.na.lol.riotgames.com:8088   | Pacific   |
+| North America        | NA1        | spectator.na2.lol.riotgames.com:80    | Pacific   |
 | Europe West          | EUW1       | spectator.euw1.lol.riotgames.com:8088 | UTC       |
 | Eurpoe Nordic & East | EUN1       | spectator.eu.lol.riotgames.com:8088   | Pacific   |
 | Brazil               | BR1        | spectator.br.lol.riotgames.com:80     | Pacific   |
