@@ -177,6 +177,20 @@ The Game Lobby Chatroom is created by converting the `invitationId's` `INVID` to
 
 For example, with the `chatKey` `h0HrnkNvAm` and `invitationId` `INVID2137627`, the room would be `ag~96f56bc2e656062772f07b676e6e890c9bf5ed20@sec.pvp.net`.
 
+## Custom Game Chatrooms
+```
+This section requires use of RTMPS to acquire the game name and ID
+```
+
+Upon receiving a lobby status or game info for a custom game, you can construct the (unhashed) game name by concatenating the game name and the game id. Note that game names with more than 50 chars are shortened to 50 chars and three periods are appended
+
+```
+fn room_name(game_name, game_id):
+   if game_name.len() > 50:
+        return game_name[:50] + "..." + game_id
+   return game_name + game_id
+```
+
 ## Chat Subjects
 
 Some special messages are given a `ChatSubject` so the client knows what to do with the message.
