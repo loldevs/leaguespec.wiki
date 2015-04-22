@@ -309,4 +309,5 @@ The server for each chat realm is in the following format. You must resolve the 
  * OCE: `oc1`
  * RU: `ru`
  * TR: `tr`
+ * LAN: `la1`
  * LAS: `la2`
