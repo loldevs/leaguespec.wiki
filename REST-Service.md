@@ -111,17 +111,17 @@ Retrieves a key frame for the given game.
 ## Platform IDs
 | Name                 | PlatformID | Observer Host/Port                    | Time Zone |
 |----------------------|------------|---------------------------------------|-----------|
-| North America        | NA1        | spectator.na2.lol.riotgames.com:80    | Pacific   |
+| North America        | NA1        | spectator.na.lol.riotgames.com:80     | Pacific   |
 | Europe West          | EUW1       | spectator.euw1.lol.riotgames.com:8088 | UTC       |
-| Eurpoe Nordic & East | EUN1       | spectator.eu.lol.riotgames.com:8088   | Pacific   |
+| Europe Nordic & East | EUN1       | spectator.eu.lol.riotgames.com:8088   | Pacific   |
 | Brazil               | BR1        | spectator.br.lol.riotgames.com:80     | Pacific   |
-| Latin America North  | LA1        | spectator.br.lol.riotgames.com:80     | Pacific   |
-| Latin America South  | LA2        | spectator.br.lol.riotgames.com:80     | Pacific   |
-| Russia               | RU         | spectator.tr.lol.riotgames.com:80     | Pacific   |
+| Latin America North  | LA1        | spectator.la1.lol.riotgames.com:80    | Pacific   |
+| Latin America South  | LA2        | spectator.la2.lol.riotgames.com:80    | Pacific   |
+| Russia               | RU         | spectator.ru.lol.riotgames.com:80     | Pacific   |
 | Turkey               | TR1        | spectator.tr.lol.riotgames.com:80     | Pacific   |
+| Oceania              | OC1        | spectator.oc1.lol.riotgames.com:80    | Pacific   |
 | Korea                | KR         | QFKR1PROXY.kassad.in:8088             | Pacific   |
 | Taiwan               | TW         | QFTW1PROXY.kassad.in:8088             | China     |
-| Oceania              | OC1        | qfsea1proxy.kassad.in:8088            | China     |
 | Singapore            | SG         | qfsea1proxy.kassad.in:8088            | China     |
 | Public Beta Env.     | PBE1       | spectator.pbe1.lol.riotgames.com:8088 | Pacific   |
 
