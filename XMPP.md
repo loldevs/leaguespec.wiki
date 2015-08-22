@@ -177,6 +177,12 @@ The Game Lobby Chatroom is created by converting the `invitationId's` `INVID` to
 
 For example, with the `chatKey` `h0HrnkNvAm` and `invitationId` `INVID2137627`, the room would be `ag~96f56bc2e656062772f07b676e6e890c9bf5ed20@sec.pvp.net`.
 
+Example code in c#:
+```C#
+string ObfuscatedName = GetObfuscatedChatroomName(invitationId.ToLower(), "ag");
+string JID = GetChatroomJID(ObfuscatedName, chatKey, false);
+```
+
 ## Custom Game Chatrooms
 ```
 This section requires use of RTMPS to acquire the game name and ID
