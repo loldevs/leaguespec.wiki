@@ -1,6 +1,6 @@
 This is a (probably incomplete) list of the service methods of LoL's RTMP Server. All calls are sent to the destination `my-rtmps`.
 
-##Services
+## Services
 
 - [[Login Service|RTMP Login Service]]
 - [[Account Service|RTMP Account Service]]
@@ -21,7 +21,7 @@ This is a (probably incomplete) list of the service methods of LoL's RTMP Server
 - [lcds Game Invitation Service](#lcdsgameinvitationpservice)
 - [lcds Champion Trade Service](#lcdschampiontradeservice)
 
-##Data Types
+## Data Types
 
 Here is a list of some Parameter types which are commonly used on this page.
 
@@ -38,12 +38,12 @@ All types that are not on this list are League of Legends specific classes, that
 
 ## SpellbookService
 
-###Methods
+### Methods
 |Service Name       |Method Name             |Number of Parameters|
 |-------------------|------------------------|--------------------| 
 |spellBookService   |getSpellBook            |1                   |
 
-###Method details
+### Method details
 
 ***getSpellBook***
 
@@ -54,15 +54,15 @@ Returns:
 `SpellbookDTO`
 ***
 
-##MasterybookService
+## MasterybookService
 
-###Methods
+### Methods
 |Service Name           |Method Name         |Number of Parameters|
 |-----------------------|--------------------|--------------------| 
 |masteryBookService     |getMasteryBook      |1                   |
 |masteryBookService     |saveMasteryBook     |1                   |
 
-###Method details
+### Method details
 
 ***getMasteryBook***
 
@@ -84,7 +84,7 @@ Returns:
 
 ## SummonerService
 
-###Methods
+### Methods
 |Service Name     |Method Name                      |Number of Parameters|
 |-----------------|---------------------------------|--------------------| 
 |summonerService  |getAllSummonerDataByAccount      |1                   |
@@ -94,7 +94,7 @@ Returns:
 |summonerService  |updateProfileIconId              |1                   |
 |summonerService  |getSummonerNames                 |1                   |
 
-###Method details
+### Method details
 
 ***getAllSummonerDataByAccount***
 
@@ -152,13 +152,13 @@ Returns:
 
 ## RerollService
 
-###Methods
+### Methods
 |Service Name       |Method Name             |Number of Parameters|
 |-------------------|------------------------|--------------------| 
 |lcdsRerollService  |getPointsBalance        |0                   |
 |lcdsRerollService  |roll                    |0                   |
 
-###Method details
+### Method details
 
 **getPointsBalance**
 
@@ -174,7 +174,7 @@ Returns:
 
 ## PlayerStatsService
 
-###Methods
+### Methods
 |Service Name       |Method Name                   |Number of Parameters|
 |-------------------|------------------------------|--------------------| 
 |playerStatsService |processEloQuestionaire        |1                   |
@@ -185,7 +185,7 @@ Returns:
 |playerStatsService |getRecentGames                |1                   |
 |playerStatsService |retrieveTopPlayedChampions    |2                   |
 
-###Method details
+### Method details
 
 **processEloQuestionaire**
 
@@ -269,7 +269,7 @@ Returns:
 
 ## MatchmakerService
 
-###Methods
+### Methods
 |Service Name           |Method Name              |Number of Parameters|
 |-----------------------|-------------------------|--------------------| 
 |matchmakerService      |attachToQueues           |1                   |
@@ -283,7 +283,7 @@ Returns:
 |matchmakerService      |isMatchmakingEnabled     |0                   |
 |matchmakerService      |attachTeamToQueues       |1                   |
 
-###Method details
+### Method details
 
 **attachToQueues**
 
@@ -375,13 +375,13 @@ Returns:
 
 ## InventoryService
 
-###Methods
+### Methods
 |Service Name           |Method Name              |Number of Parameters|
 |-----------------------|-------------------------|--------------------| 
 |inventoryService       |getSumonerActiveBoosts   |0                   |
 |inventoryService       |getAvailableChampions    |0                   |
 
-###Method details
+### Method details
 
 **getSumonerActiveBoosts**
 
@@ -397,12 +397,12 @@ Returns:
 
 ## SummonerIconService
 
-###Method details
+### Method details
 |Service Name              |Method Name              |Number of Parameters|
 |--------------------------|-------------------------|--------------------| 
 |summonerIconService       |getSummonerIconInventory |1                   |
 
-###Methods
+### Methods
 ***getSummonerIconInventory***
 
 Parameters:
@@ -414,7 +414,7 @@ Returns:
 
 ## GameService
 
-###Method details
+### Method details
 |Service Name     |Method Name                 |Number of Parameters|
 |-----------------|----------------------------|--------------------| 
 |gameService      |listAllPracticeGames        |0                   |
@@ -436,7 +436,7 @@ Returns:
 |gameService      |unlockSkinsForTeam          |1                   |
 |gameService      |joinOrCreatePracticeGame    |1                   |
 
-###Methods
+### Methods
 
 ***listAllPracticeGames***
 
@@ -610,12 +610,12 @@ Returns:
 
 ## LeaguesService
 
-###Methods
+### Methods
 |Service Name           |Method Name         |Number of Parameters|
 |-----------------------|--------------------|--------------------| 
 |leaguesServiceProxy    |getLeagueForPlayer  |1                   |
 
-###Method details
+### Method details
 
 **getLeagueForPlayer**
 
@@ -629,7 +629,7 @@ Returns:
 
 ## lcdsServiceProxy
 
-###Methods
+### Methods
 |Service Name              |Method Name                   |Number of Parameters|
 |--------------------------|------------------------------|--------------------| 
 |lcdsServiceProxy          |createGroupFinderLobby        |2                   |
@@ -649,7 +649,7 @@ Returns:
 
 UUID is generated in `ClientLibCommon|com.riotgames.platform.common.utils.GUID`
 
-###Method details
+### Method details
 ***createGroupFinderLobby***
 
 Parameters:
@@ -750,7 +750,7 @@ Parameters:
 
 ## lcdsGameInvitationService
 
-###Methods
+### Methods
 |Service Name              |Method Name                 |Number of Parameters|
 |--------------------------|----------------------------|--------------------| 
 |lcdsGameInvitationService |createGroupFinderLobby      |2                   |
@@ -766,7 +766,7 @@ Parameters:
 |lcdsGameInvitationService |accept                      |1                   |
 |lcdsGameInvitationService |decline                     |0                   |
 
-##Method details
+## Method details
 
 ***createGroupFinderLobby***
 
@@ -873,14 +873,14 @@ Returns:
 
 ## LcdsChampionTradeService
 
-###Methods
+### Methods
 |Service Name            |Method Name              |Number of Parameters|
 |------------------------|-------------------------|--------------------| 
 |lcdsChampionTradeService|attemptTrade             |3                   |
 |lcdsChampionTradeService|dismissTrade             |0                   |
 |lcdsChampionTradeService|getPotentialTraders      |0                   |
 
-###Method details
+### Method details
 
 ***attemptTrade***
 
