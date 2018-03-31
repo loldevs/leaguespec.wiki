@@ -1,13 +1,13 @@
-#Methods
+# Methods
 | Method Name                                   | # of Parameters | Return type |
 |-----------------------------------------------|-----------------|-------------|
 | [login](#login)                               | 1               | Session     |
 | [performLCDSHeartBeat](#performlcdsheartbeat) | 4               | ???         |
 | [getStoreUrl](#getstoreurl)                   | 0               | String      |
 
-#Method details
+# Method details
 
-##login
+## login
 
 Parameters:
 
@@ -18,7 +18,7 @@ Parameters:
 Returns:
 `Session`
 
-##performLCDSHeartBeat
+## performLCDSHeartBeat
 
 Periodically called every 2 minutes.
 
@@ -34,7 +34,7 @@ Parameters:
 Returns:
 `Integer as String` `???`
 
-##getStoreUrl
+## getStoreUrl
 
 Parameters:
 `none`
