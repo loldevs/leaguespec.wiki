@@ -6,7 +6,7 @@ This is a specification of the various nuances of the implementation in Riot's o
 
 When logging in to Riot's XMPP servers, SSL must be enabled, but the certificate that is sent is invalid. This is normal and should be accepted anyway.
 
-Username and password for logging in is the same as the user's username and password, except the password is prefixed with `AIR_`. 
+> Riot now uses SASL for authentication. To connect you will need the AccessToken from the TokenEndpoint (in OpenIDConfig)
 
 ## Status
 
