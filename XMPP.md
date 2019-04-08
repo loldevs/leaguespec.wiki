@@ -16,7 +16,7 @@ The various types of statuses that are implemented are:
 * `null` (or anything not listed here) -> This will show your status with a yellow circle
 * `chat` -> This will show your status with a green circle
 * `away`, `dnd`, `xa` -> This will have a red status with the word "Away" and a yellow circle
-* `chatMobile` -> same as null, but presumably implemented later (in client files)
+* `chatMobile` -> mobile chat application (mobile phone)
 
 ## Presence
 
